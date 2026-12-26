@@ -1,80 +1,78 @@
 ---
-import Dibujo from './Dibujo.astro';
-import { parques, TIPOS, lugar, ruta, origenPrecio, CONSULTAR } from '../lib/parques.js';
-import { euros, normalizar } from '../lib/calculo.js';
+import FichaParque from './FichaParque.astro';
+import { parques, TIPOS, CONSULTAR } from '../lib/parques.js';
+import { normalizar } from '../lib/calculo.js';
+
+const ordenados = [...parques].sort((a, b) => (a.precioAdulto ?? Infinity) - (b.precioAdulto ?? Infinity));
+const buscable = (p) => normalizar(`${p.nombre} ${p.ciudad} ${p.zona} ${TIPOS[p.tipo]}`);
 ---
 <div class="filtros">
-  <div class="campo"><label for="buscar">Buscar parque o lugar</label><input type="search" id="buscar" placeholder="Benidorm, Madrid…" /></div>
-  <div class="campo"><label for="orden">Ordenar por</label>
-    <select id="orden"><option value="precio">Precio, de menor a mayor</option><option value="nombre">Nombre, de la A a la Z</option></select></div>
-  <div class="tipos" role="group" aria-label="Tipo de parque">
-    <button type="button" data-tipo="" aria-pressed="true">Todos</button>
-    {Object.entries(TIPOS).map(([k, v]) => <button type="button" data-tipo={k} aria-pressed="false">{v}</button>)}
+  <div class="campo">
+    <label for="buscar">Buscar por nombre o lugar</label>
+    <input type="search" id="buscar" placeholder="Por ejemplo: Benidorm o Madrid" autocomplete="off" />
+  </div>
+  <div class="campo">
+    <label for="orden">Ordenar por</label>
+    <select id="orden">
+      <option value="precio">Precio, de menor a mayor</option>
+      <option value="nombre">Nombre, de la A a la Z</option>
+    </select>
+  </div>
+  <div class="chips" role="group" aria-label="Tipo de parque">
+    <button type="button" class="chip" data-tipo="" aria-pressed="true">Todos</button>
+    {Object.entries(TIPOS).map(([k, v]) => <button type="button" class="chip" data-tipo={k} aria-pressed="false">{v}</button>)}
   </div>
 </div>
-<p id="cuantos" class="suave" role="status"></p>
-<ul class="lista" id="lista">
-  {[...parques].sort((a, b) => (a.precioAdulto ?? Infinity) - (b.precioAdulto ?? Infinity)).map((p) => (
-    <li data-nombre={p.nombre} data-tipo={p.tipo} data-precio={p.precioAdulto ?? ''} data-busca={normalizar(`${p.nombre} ${p.ciudad} ${p.zona} ${TIPOS[p.tipo]}`)}>
-      <div class={`talon ${p.tipo}`}><Dibujo tipo={p.tipo} /></div>
-      <div class="info">
-        <h3><a href={ruta(`parques/${p.id}/`)}>{p.nombre}</a></h3>
-        <p class="suave">{TIPOS[p.tipo]} · {lugar(p)}</p>
-        {p.precioAdulto == null
-          ? <p class="consultar">{CONSULTAR}</p>
-          : <><p class="precio">desde <strong>{euros(p.precioAdulto)}</strong></p><p class="suave pequeno">Adulto · {origenPrecio(p)}</p></>}
-        <button type="button" class="boton secundario" data-calcular={p.id}>Calcular<span class="oculto-visual"> un día en {p.nombre}</span></button>
-      </div>
+<p id="cuantos" class="suave" role="status" aria-live="polite"></p>
+<ul class="rejilla-fichas" id="lista">
+  {ordenados.map((p) => (
+    <li data-nombre={p.nombre} data-tipo={p.tipo} data-precio={p.precioAdulto ?? ''} data-busca={buscable(p)}>
+      <FichaParque p={p} />
     </li>
   ))}
 </ul>
-<div id="nada" hidden><p>No hay ningún parque con esa búsqueda.</p><button type="button" class="boton secundario" id="limpiar">Ver todos los parques</button></div>
+<div id="nada" class="vacio" hidden>
+  <p>No hay ningún parque con esa búsqueda.</p>
+  <button type="button" class="boton secundario chico" id="limpiar">Ver todos los parques</button>
+</div>
 
 <script>
   import { normalizar } from '../lib/calculo.js';
   const $ = (id) => document.getElementById(id);
   const fichas = [...$('lista').children];
-  const botones = [...document.querySelectorAll('.tipos button')];
+  const chips = [...document.querySelectorAll('.chip')];
   let tipo = '';
   function filtrar() {
     const texto = normalizar($('buscar').value);
     let n = 0;
-    for (const f of fichas) { f.hidden = !(f.dataset.busca.includes(texto) && (!tipo || f.dataset.tipo === tipo)); if (!f.hidden) n++; }
+    for (const f of fichas) {
+      const visible = f.dataset.busca.includes(texto) && (!tipo || f.dataset.tipo === tipo);
+      f.hidden = !visible;
+      if (visible) n++;
+    }
     const precio = (f) => (f.dataset.precio === '' ? Infinity : Number(f.dataset.precio));
     const nombre = (a, b) => a.dataset.nombre.localeCompare(b.dataset.nombre, 'es');
-    $('lista').append(...fichas.sort($('orden').value === 'nombre' ? nombre : (a, b) => (precio(a) === precio(b) ? nombre(a, b) : precio(a) - precio(b))));
+    const criterio = $('orden').value === 'nombre' ? nombre : (a, b) => (precio(a) === precio(b) ? nombre(a, b) : precio(a) - precio(b));
+    $('lista').append(...[...fichas].sort(criterio));
     $('cuantos').textContent = n === 1 ? '1 parque' : `${n} parques`;
     $('nada').hidden = n > 0;
-    for (const b of botones) b.setAttribute('aria-pressed', String(b.dataset.tipo === tipo));
+    for (const b of chips) b.setAttribute('aria-pressed', String(b.dataset.tipo === tipo));
   }
   $('buscar').addEventListener('input', filtrar);
   $('orden').addEventListener('change', filtrar);
-  for (const b of botones) b.addEventListener('click', () => { tipo = b.dataset.tipo; filtrar(); });
+  for (const b of chips) b.addEventListener('click', () => { tipo = b.dataset.tipo; filtrar(); });
   $('limpiar').addEventListener('click', () => { $('buscar').value = ''; tipo = ''; filtrar(); $('buscar').focus(); });
   filtrar();
 </script>
 <style>
-  .filtros { display: grid; gap: 1rem; margin-block: 1.5rem 1rem; }
-  .campo { display: grid; gap: .35rem; }
-  .tipos { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .tipos button { min-height: 3rem; padding: .4rem 1.1rem; font: 600 1rem Atkinson, sans-serif; border: 2px solid var(--borde-campo); border-radius: 99px; background: transparent; color: var(--tinta); cursor: pointer; }
-  .tipos button[aria-pressed=true] { background: var(--tinta); border-color: var(--tinta); color: var(--fondo); }
-  .lista { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 1rem; }
-  .lista li { display: grid; grid-template-columns: 5.75rem 1fr; min-width: 0; }
-  .talon { display: grid; place-items: center; color: #1c1838; border-radius: 18px 0 0 18px; }
-  .talon :global(svg) { width: 58px; height: 58px; }
-  .tematico { background: #ff7f1f; } .atracciones { background: #ffc93d; } .acuatico { background: #7cc8f5; }
-  .info { display: grid; gap: .25rem; align-content: start; min-width: 0; background: var(--panel); border-left: 3px dotted var(--fondo); border-radius: 0 18px 18px 0; padding: 1.1rem 1.2rem 1.2rem; }
-  h3 a { color: inherit; display: inline-block; padding-block: .3rem; }
-  .precio strong { font: 800 1.75rem/1.2 var(--titulos); }
-  .consultar { font-weight: 600; }
-  .info .boton { justify-self: start; margin-top: auto; }
-  .info > :nth-last-child(2) { margin-bottom: .7rem; }
-  #nada { display: grid; gap: 1rem; justify-items: start; }
-  @media (min-width: 48rem) {
-    .filtros { grid-template-columns: 1.4fr 1fr; }
-    .tipos { grid-column: 1 / -1; }
-    .lista { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-  }
-  @media (min-width: 68rem) { .filtros { grid-template-columns: 1.2fr 1.1fr auto; align-items: end; } .tipos { grid-column: auto; } }
+  .filtros { display: grid; gap: 1rem; margin-bottom: 1rem; }
+  .campo { display: grid; gap: .4rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chip { min-height: 2.75rem; padding: .4rem 1.1rem; border-radius: 999px; border: 1.5px solid var(--borde-campo); background: transparent; color: var(--tinta); font: 700 .95rem var(--titulos); cursor: pointer; }
+  .chip:hover { background: var(--fondo-suave); }
+  .chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  #cuantos { margin-top: .25rem; }
+  .vacio { display: grid; gap: 1rem; justify-items: start; padding-block: 2rem; }
+  @media (min-width: 40rem) { .filtros { grid-template-columns: 1fr 1fr; } .chips { grid-column: 1 / -1; } }
+  @media (min-width: 66rem) { .filtros { grid-template-columns: 1.4fr 1fr; } }
 </style>

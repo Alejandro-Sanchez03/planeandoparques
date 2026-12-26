@@ -56,6 +56,10 @@ La tarjeta, la página y la calculadora se crean solas.
 
 En la carpeta `src/guias`, copia la que hay y ponle otro nombre, que será su dirección. Cambia los datos de arriba y el texto. Los precios de la tabla salen de `data/parques.json`, así que no los escribas en el texto.
 
+## Cambiar el menú
+
+Los botones del menú de arriba están en `src/layouts/Base.astro`, en la lista `menu`. Para cambiar un nombre, edita esa lista. Para añadir una pestaña, crea primero su página dentro de `src/pages` y después añádela a la lista.
+
 ## Publicar por primera vez
 
 1. Completa tus datos legales en `configuracion.mjs` y revisa los textos.

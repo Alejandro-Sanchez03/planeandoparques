@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import Tarjetas from '../../components/Tarjetas.astro';
+import { configuracion as c } from '../../../configuracion.mjs';
+---
+<Base titulo={`Parques de España y Europa: precios y cómo llegar | ${c.nombre}`} descripcion="Compara parques temáticos, de atracciones y acuáticos. Precio «desde» con su fuente y su fecha de revisión.">
+  <section class="cabecera-pagina">
+    <div class="ancho">
+      <p class="eyebrow">Parques</p>
+      <h1>Parques de España y Europa</h1>
+      <p class="lead">Precio «desde» de la entrada de adulto, con su fuente y su fecha. Si no tenemos un precio fiable, lo decimos.</p>
+    </div>
+  </section>
+  <section class="seccion">
+    <div class="ancho"><Tarjetas /></div>
+  </section>
+</Base>

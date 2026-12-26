@@ -1,0 +1,42 @@
+---
+import Icono from './Icono.astro';
+import { ruta, lugar, origenPrecio, sinConfirmar, CONSULTAR, TIPOS } from '../lib/parques.js';
+import { euros } from '../lib/calculo.js';
+
+const { p } = Astro.props;
+const dibujo = { tematico: 'castillo', atracciones: 'noria', acuatico: 'ola' }[p.tipo];
+---
+<article class="ficha">
+  <div class="ficha-cabecera">
+    <span class={`tipo-icono ${p.tipo}`} aria-hidden="true"><Icono nombre={dibujo} tamano={26} /></span>
+    <span class="etiqueta">{TIPOS[p.tipo]}</span>
+  </div>
+  <h3><a href={ruta(`parques/${p.id}/`)}>{p.nombre}</a></h3>
+  <p class="suave">{lugar(p)}</p>
+  {p.precioAdulto == null
+    ? <p class="sin-precio">{CONSULTAR}</p>
+    : <p class="precio"><small>desde</small> <strong>{euros(p.precioAdulto)}</strong></p>}
+  {p.precioAdulto != null && (
+    <p class="pequeno suave">Adulto. {origenPrecio(p)}{sinConfirmar(p) && '. Sin confirmar en la web oficial'}.</p>
+  )}
+  <div class="ficha-acciones">
+    <a class="boton chico" href={ruta(`calculadora/?parque=${p.id}`)}>Calcular mi día</a>
+    <a class="boton chico secundario" href={ruta(`parques/${p.id}/`)}>Ver ficha</a>
+  </div>
+</article>
+<style>
+  .ficha { display: grid; gap: .55rem; align-content: start; height: 100%; padding: 1.35rem; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 22px; box-shadow: var(--sombra); }
+  .ficha-cabecera { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .4rem; }
+  .tipo-icono { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 14px; }
+  .tipo-icono.tematico { background: light-dark(#fff0e4, #3b2414); color: light-dark(#b84a00, #ffb27a); }
+  .tipo-icono.atracciones { background: light-dark(#fff6d6, #3a3010); color: light-dark(#7a5600, #ffd27a); }
+  .tipo-icono.acuatico { background: light-dark(#e3f3fc, #10303f); color: light-dark(#0b5a85, #8fd3f5); }
+  .etiqueta { font: 800 .75rem/1 var(--titulos); letter-spacing: .1em; text-transform: uppercase; color: var(--suave); }
+  .ficha h3 a { color: var(--tinta); text-decoration: none; }
+  .ficha h3 a:hover { text-decoration: underline; }
+  .precio { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .45rem; font-family: var(--titulos); }
+  .precio small { font-size: 1rem; font-weight: 600; color: var(--suave); }
+  .precio strong { font-size: 2.1rem; font-weight: 800; line-height: 1.05; }
+  .sin-precio { font-weight: 700; }
+  .ficha-acciones { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+</style>

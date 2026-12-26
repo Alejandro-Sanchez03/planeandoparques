@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Calculadora from '../components/Calculadora.astro';
+import { configuracion as c } from '../../configuracion.mjs';
+---
+<Base titulo={`Calculadora de tu día de parque | ${c.nombre}`} descripcion="Calcula el coste de tu día en un parque: entradas, parking, comida, transporte y hotel. Con total y precio por persona.">
+  <section class="cabecera-pagina">
+    <div class="ancho">
+      <p class="eyebrow">Calculadora</p>
+      <h1>Calcula cuánto cuesta tu día</h1>
+      <p class="lead">Elige el parque, cuenta quién va y añade los gastos que tengas previstos. El total se actualiza según escribes.</p>
+    </div>
+  </section>
+  <section class="seccion">
+    <div class="ancho"><Calculadora /></div>
+  </section>
+  <section class="seccion alterna">
+    <div class="ancho">
+      <div class="encabezado">
+        <p class="eyebrow">Antes de calcular</p>
+        <h2>Cómo leer el resultado</h2>
+      </div>
+      <div class="rejilla-tres">
+        <article class="tarjeta">
+          <h3>Precios «desde»</h3>
+          <p class="suave">Son el precio más bajo encontrado, con su fuente y su fecha. Tu día puede costar más: cambia los precios por los de tu entrada.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>Sin 0 € engañosos</h3>
+          <p class="suave">Si falta un precio, te lo pedimos. Un gasto que dejas vacío no se suma y aparece como «Sin incluir».</p>
+        </article>
+        <article class="tarjeta">
+          <h3>Compartir sin registro</h3>
+          <p class="suave">El botón crea un enlace con tu cálculo. Los datos viajan dentro del enlace y no los guardamos en ningún sitio.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</Base>

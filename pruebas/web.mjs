@@ -14,7 +14,8 @@ for (const f of paginas) {
   for (const [, destino] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (/^https?:/.test(destino)) continue;
     enlaces++;
-    const [camino, ancla] = destino.split('#');
+    const [enRuta, ancla] = destino.split('#');
+    const camino = enRuta.split('?')[0];
     if (camino && !camino.startsWith(base)) { mal(`enlace fuera de la carpeta de la web: ${destino}`); continue; }
     let archivo = camino ? camino.slice(base.length) : f;
     if (archivo === '' || archivo.endsWith('/')) archivo += 'index.html';
@@ -27,6 +28,9 @@ for (const f of paginas) {
     else if (vistos[k].has(v)) mal(`${k} repetido con ${vistos[k].get(v)}`);
     vistos[k].set(v, f);
   }
+  if (!/<html[^>]*lang="es"/.test(html)) mal('falta lang="es"');
+  if (!html.includes('class="pestanas"')) mal('falta el menú');
+  for (const [img] of html.matchAll(/<img\b[^>]*>/g)) if (!/ alt="/.test(img)) mal('imagen sin texto alternativo');
   if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) mal('debe haber un único h1');
   if (!html.includes(`rel="canonical" href="${origen}${base}`)) mal('canonical incorrecta');
   if (!tieneDominio && !html.includes('content="noindex"')) mal('falta noindex');

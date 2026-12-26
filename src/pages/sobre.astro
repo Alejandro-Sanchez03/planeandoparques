@@ -3,15 +3,15 @@ import Texto from '../layouts/Texto.astro';
 import Dato from '../components/Dato.astro';
 import { ruta } from '../lib/parques.js';
 ---
-<Texto titulo="Sobre la web" descripcion="Qué es Planeando Parques, de dónde salen los precios y cómo se financia esta web independiente.">
-  <p>Planeando Parques ayuda a familias y grupos a saber cuánto cuesta de verdad un día de parque, contando también la comida, el viaje, el parking y el hotel.</p>
+<Texto eyebrow="Sobre la web" titulo="Sobre Planeando Parques" descripcion="Qué es Planeando Parques, de dónde salen los precios y cómo se financia esta web independiente.">
+  <p class="lead">Planeando Parques ayuda a familias y grupos a saber cuánto cuesta de verdad un día de parque, contando también la comida, el viaje, el parking y el hotel.</p>
   <h2>De dónde salen los precios</h2>
   <p>Junto a cada precio verás la fuente y cuándo se revisó. Son precios «desde»: el más bajo encontrado en ese momento, que puede no ser el de tu fecha. Si no tenemos un dato, lo decimos y te enviamos a la web oficial.</p>
   <h2>Cómo se financia</h2>
   <p>Algunos botones de entradas pueden ser enlaces de afiliado. Si compras a través de ellos, recibimos una comisión y a ti te cuesta lo mismo. Siempre lo avisamos junto al botón.</p>
   <h2>Somos independientes</h2>
   <p>Esta web no pertenece a ningún parque ni tiene su respaldo. Los nombres de los parques se usan solo para identificarlos.</p>
-  <h2>¿Has visto un error?</h2>
-  <p>Escríbenos a <Dato de="email" /> y lo revisamos.</p>
-  <p><a href={ruta('#calculadora')}>Ir a la calculadora</a></p>
+  <h2>Contacto</h2>
+  <p>¿Has visto un error o quieres corregir un dato? Escríbenos a <Dato de="email" /> y lo revisamos.</p>
+  <p><a class="boton" href={ruta('calculadora/')}>Ir a la calculadora</a></p>
 </Texto>

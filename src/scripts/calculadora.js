@@ -146,4 +146,9 @@ const vigia = new IntersectionObserver((es) => {
 vigia.observe($('resultado'));
 vigia.observe(formulario.querySelector('.datos'));
 
+const preseleccion = new URLSearchParams(location.search).get('parque');
+if (preseleccion && !location.hash && parques.some((p) => p.id === preseleccion)) {
+  $('parque').value = preseleccion;
+  ponerPrecios();
+}
 if (!abrirEnlace()) pintar();
