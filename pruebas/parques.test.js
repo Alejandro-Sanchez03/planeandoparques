@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const parques = JSON.parse(readFileSync(new URL('../data/parques.json', import.meta.url)));
+const precio = (v) => v === null || (typeof v === 'number' && v > 0);
 
 test('los id no se repiten', () => assert.equal(new Set(parques.map((p) => p.id)).size, parques.length));
 
@@ -13,12 +14,27 @@ for (const p of parques) {
     for (const c of ['nombre', 'ciudad', 'zona']) assert.ok(p[c], `Falta "${c}"`);
     assert.ok(['tematico', 'atracciones', 'acuatico'].includes(p.tipo), 'El tipo debe ser tematico, atracciones o acuatico');
     assert.match(p.webOficial ?? '', /^https:\/\//, 'webOficial debe empezar por https://');
-    if (p.enlaceAfiliado !== null) assert.match(p.enlaceAfiliado, /^https:\/\//, 'enlaceAfiliado debe empezar por https:// o ser null');
-    const precios = ['precioAdulto', 'precioNino', 'parking'].filter((c) => p[c] !== null);
-    for (const c of precios) assert.ok(typeof p[c] === 'number' && p[c] > 0, `"${c}" debe ser un número con punto y sin comillas (29.90), o null si no se sabe`);
-    if (precios.length) {
-      assert.ok(p.fuentePrecio, 'Hay un precio sin "fuentePrecio"');
-      assert.match(p.fechaRevision ?? '', /^20\d\d-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/, 'fechaRevision debe ser como "2026-12" o "2026-12-26"');
+    assert.ok(precio(p.parking), '"parking" debe ser un número con punto (15) o null si no se sabe');
+  });
+
+  test(`entradas de ${p.nombre}`, () => {
+    assert.ok(Array.isArray(p.ofertas) && p.ofertas.length > 0, 'Cada parque necesita al menos una oferta en "ofertas"');
+    assert.ok(p.ofertas.some((o) => o.tipo === 'oficial'), 'Debe haber una oferta de la web oficial, aunque no tenga precio');
+    const vendedores = p.ofertas.map((o) => o.vendedor);
+    assert.equal(new Set(vendedores).size, vendedores.length, 'No repitas un vendedor dentro del mismo parque');
+
+    for (const o of p.ofertas) {
+      assert.ok(o.vendedor, 'Falta "vendedor"');
+      assert.ok(['oficial', 'vendedor'].includes(o.tipo), `${o.vendedor}: "tipo" debe ser oficial o vendedor`);
+      assert.match(o.enlace ?? '', /^https:\/\//, `${o.vendedor}: "enlace" debe empezar por https://`);
+      assert.ok(precio(o.precioAdulto), `${o.vendedor}: "precioAdulto" debe ser un número con punto (26.34) o null. Nunca 0`);
+      assert.ok(precio(o.precioNino), `${o.vendedor}: "precioNino" debe ser un número con punto o null. Nunca 0`);
+      assert.match(o.fecha ?? '', /^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/, `${o.vendedor}: "fecha" debe ser como 2026-12-26`);
+      assert.ok(o.nota && o.nota.trim().length > 0, `${o.vendedor}: falta "nota" que explique el precio`);
+      if (o.afiliado !== undefined) assert.equal(typeof o.afiliado, 'boolean', `${o.vendedor}: "afiliado" debe ser true o false`);
     }
+
+    const alguno = p.ofertas.some((o) => o.precioAdulto !== null);
+    assert.ok(alguno, 'Ninguna oferta tiene precio de adulto: pon al menos una o revisa el parque');
   });
 }

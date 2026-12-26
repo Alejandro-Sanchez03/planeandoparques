@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Calculadora from '../../components/Calculadora.astro';
 import BotonEntradas from '../../components/BotonEntradas.astro';
+import Comparador from '../../components/Comparador.astro';
 import Dibujo from '../../components/Dibujo.astro';
 import Icono from '../../components/Icono.astro';
 import { configuracion as c, origen } from '../../../configuracion.mjs';
@@ -71,6 +72,16 @@ const datos = [
       </article>
     </section>
   </div>
+
+  <section class="seccion" id="comparar" aria-labelledby="comparar-titulo">
+    <div class="ancho">
+      <div class="encabezado">
+        <h2 id="comparar-titulo">Dónde comprar más barato</h2>
+        <p class="suave">Estos son los precios «desde» que muestra cada web para una entrada de un día. El precio final depende del día que elijas: confírmalo antes de pagar. <a href={ruta('sobre/')}>Cómo los comparamos</a>.</p>
+      </div>
+      <Comparador parque={p} />
+    </div>
+  </section>
 
   <section class="seccion" id="calcular" aria-labelledby="calc-titulo">
     <div class="ancho">

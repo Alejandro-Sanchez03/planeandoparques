@@ -1,6 +1,6 @@
 # Planeando Parques
 
-Web para calcular cuánto cuesta de verdad un día en un parque. Esta guía explica los cambios habituales sin saber programar.
+Web para comparar dónde sale más barata la entrada de cada parque y calcular cuánto cuesta de verdad un día en él. Esta guía explica los cambios habituales sin saber programar.
 
 Casi todo se cambia en dos archivos:
 
@@ -9,35 +9,30 @@ Casi todo se cambia en dos archivos:
 
 **Cómo editar un archivo en GitHub:** ábrelo, pulsa el lápiz, haz el cambio y pulsa **Commit changes**. En unos minutos la web se actualiza sola. Puedes ver cómo va en la pestaña **Actions**: verde es publicado, rojo es que hay un error. Si sale rojo, la web publicada no cambia; entra en el aviso y verás qué dato falla.
 
-## Cambiar un precio
+## Cambiar un precio o añadir una web de venta
 
-1. Abre `data/parques.json` y busca el parque.
-2. Cambia el precio. Usa **punto** para los decimales y no pongas comillas ni €:
+Cada parque tiene una lista `ofertas` en `data/parques.json`, con una entrada por web: la oficial y los vendedores. El comparador ordena esas webs por precio y la ficha muestra la más barata. No hay que tocar nada más.
+
+1. Busca el parque y su bloque `"ofertas"`.
+2. Cambia las cifras de la web que corresponda. Usa **punto** para los decimales y no pongas comillas ni €:
 
    ```json
    "precioAdulto": 29.90,
+   "precioNino": 24.90,
    ```
 
-3. Actualiza también de dónde sale y cuándo lo miraste:
+3. Pon la fecha en que lo miraste, como `"fecha": "2027-01-15"`, y en `nota` lo que se ve en la web: condiciones, tarifa según fechas, a qué edad es el precio de niño.
+4. Para añadir una web, copia una entrada entera dentro de `ofertas` y cambia `vendedor`, `tipo` (`oficial` o `vendedor`), `enlace` (la página donde se ve el precio) y las cifras.
 
-   ```json
-   "fuentePrecio": "Web oficial",
-   "fechaRevision": "2027-01-15",
-   ```
+Reglas:
+- Si no sabes un precio, escribe `null`. La web aparecerá como "sin precio" y no contará como la más barata. No escribas 0.
+- Solo cuentan precios que hayas visto en la web. Para la comparación usamos la entrada general de un día, para adulto y para niño. Packs, bonos, combinados y entradas de tarde no van aquí.
+- En empate gana la web que tiene precio de niño y, si sigue el empate, la oficial.
+- El parking es un dato aparte (`parking`). Si no lo sabes, `null`; la web dirá "Consultar en la web oficial".
 
-La fuente y la fecha valen para los tres precios del parque: `precioAdulto`, `precioNino` y `parking`. Si no sabes uno, escribe `null`. La web pondrá "Consultar en la web oficial". No escribas 0.
+## Enlace de afiliado
 
-Si pones "Web oficial" como fuente, desaparece el aviso de "Sin confirmar en la web oficial".
-
-## Poner un enlace de afiliado
-
-En el parque, cambia `null` por tu enlace entre comillas:
-
-```json
-"enlaceAfiliado": "https://ejemplo.com/tu-enlace",
-```
-
-El botón pasa a llamarse "Ver entradas" y el aviso de afiliado aparece solo. Para quitarlo, vuelve a poner `null`.
+En la entrada de `ofertas` de esa web, añade `"afiliado": true` y pon el enlace de afiliado en `enlace`. El botón pasa a llevar `rel="sponsored"` y aparece el aviso de comisión. Para quitarlo, pon `false` o bórralo.
 
 ## Añadir un parque
 
@@ -48,6 +43,7 @@ El botón pasa a llamarse "Ver entradas" y el aviso de afiliado aparece solo. Pa
    - `tipo`: `tematico`, `atracciones` o `acuatico`.
    - `edadesNino`: por ejemplo `"de 4 a 10 años"`.
    - `notaParking`: opcional, una frase sobre el parking si no tienes un precio fiable.
+   - `ofertas`: una entrada por web de venta (ver «Cambiar un precio»). Pon siempre la web oficial, aunque no tenga precio.
    - `temporada`, `comoLlegar`, `consejos` y `preguntas`: los textos de la página. Pon solo lo que hayas comprobado.
 
 La tarjeta, la página y la calculadora se crean solas.

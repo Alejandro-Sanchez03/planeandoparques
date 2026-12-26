@@ -70,7 +70,7 @@ function pintar() {
   const boton = $('r-entradas');
   boton.href = p.afiliado ?? p.web;
   boton.rel = p.afiliado ? 'sponsored noopener' : 'noopener';
-  boton.textContent = p.afiliado ? `Ver entradas de ${p.nombre}` : `Ir a la web oficial de ${p.nombre}`;
+  boton.textContent = p.vendedor ? `Comprar en ${p.vendedor}` : `Ir a la web oficial de ${p.nombre}`;
   $('r-aviso').hidden = !p.afiliado;
   $('r-compartido').textContent = '';
   $('r-enlace').hidden = true;

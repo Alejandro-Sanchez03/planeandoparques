@@ -1,6 +1,6 @@
 ---
 import Icono from './Icono.astro';
-import { ruta, lugar, origenPrecio, sinConfirmar, CONSULTAR, TIPOS } from '../lib/parques.js';
+import { ruta, lugar, fecha, sinConfirmar, CONSULTAR, TIPOS } from '../lib/parques.js';
 import { euros } from '../lib/calculo.js';
 
 const { p } = Astro.props;
@@ -17,7 +17,7 @@ const dibujo = { tematico: 'castillo', atracciones: 'noria', acuatico: 'ola' }[p
     ? <p class="sin-precio">{CONSULTAR}</p>
     : <p class="precio"><small>desde</small> <strong>{euros(p.precioAdulto)}</strong></p>}
   {p.precioAdulto != null && (
-    <p class="pequeno suave">Adulto. {origenPrecio(p)}{sinConfirmar(p) && '. Sin confirmar en la web oficial'}.</p>
+    <p class="pequeno suave">Adulto. Más barato en <strong>{p.fuentePrecio}</strong>, revisado el {fecha(p.fechaRevision)}.{sinConfirmar(p) && ' Sin confirmar en la web oficial.'}</p>
   )}
   <div class="ficha-acciones">
     <a class="boton chico" href={ruta(`calculadora/?parque=${p.id}`)}>Calcular mi día</a>

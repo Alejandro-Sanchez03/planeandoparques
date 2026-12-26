@@ -77,7 +77,7 @@ const otros = [
       <button type="button" class="boton" id="compartir">Compartir este cálculo</button>
       <p class="nota" id="r-compartido" role="status"></p>
       <input id="r-enlace" readonly hidden aria-label="Enlace para copiar" />
-      <p><a id="r-entradas" target="_blank" href={inicial.webOficial} rel="noopener">Ir a la web oficial</a></p>
+      <p><a id="r-entradas" target="_blank" href={inicial.enlaceCompra} rel="noopener">Comprar en {inicial.fuentePrecio ?? 'la web oficial'}</a></p>
       <p class="nota" id="r-aviso" hidden>Enlace de afiliado: si compras, recibimos una comisión y a ti te cuesta lo mismo.</p>
     </div>
   </section>

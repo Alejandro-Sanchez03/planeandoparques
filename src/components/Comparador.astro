@@ -1,0 +1,117 @@
+---
+// Comparador de un parque: cuánto cuesta tu grupo en cada web y dónde sale más barato.
+// Las cifras vienen de data/parques.json (campo ofertas). Al cambiar el grupo, el navegador recalcula el orden.
+import { ordenarOfertas } from '../lib/ofertas.js';
+import { euros } from '../lib/calculo.js';
+import { fecha } from '../lib/parques.js';
+
+const { parque: p } = Astro.props;
+const ADULTOS = 2;
+const NINOS = 0;
+const filas = ordenarOfertas(p.ofertas, ADULTOS, NINOS);
+const primero = filas.find((f) => f.t.valor != null);
+const textoFalta = (t) => (t.falta === 'precioNino' ? 'Falta el precio de niño: no podemos calcular el total.' : 'Sin precio de adulto en esta web.');
+---
+<div class="comparador" data-comparador>
+  <form class="cmp-grupo" data-grupo>
+    <label>Adultos <input name="adultos" type="number" inputmode="numeric" min="0" max="60" value={ADULTOS} /></label>
+    <label>Niños <input name="ninos" type="number" inputmode="numeric" min="0" max="60" value={NINOS} /></label>
+  </form>
+  <p class="error" data-error role="alert" hidden></p>
+  <p class="cmp-resumen" data-resumen aria-live="polite">
+    {primero
+      ? <>Para tu grupo, lo más barato es <strong>{primero.o.vendedor}</strong>: {euros(primero.t.valor / 100)}.</>
+      : 'Todavía no hay precios para este parque.'}
+  </p>
+  <ol class="cmp-lista" data-lista>
+    {filas.map(({ o, t }) => {
+      const mejor = primero?.o === o;
+      return (
+        <li class:list={['cmp-oferta', 'tarjeta', { mejor }]} data-oferta data-vendedor={o.vendedor} data-oficial={o.tipo === 'oficial' ? '1' : '0'} data-adulto={o.precioAdulto ?? ''} data-nino={o.precioNino ?? ''}>
+          <p class="cmp-cabeza">
+            <strong>{o.vendedor}</strong>
+            <span class="etiqueta">{o.tipo === 'oficial' ? 'Web oficial' : 'Vendedor'}</span>
+            <span class="etiqueta destacada" data-mejor hidden={!mejor}>Más barato</span>
+          </p>
+          <p class="cmp-precios">
+            <span>Adulto: <b>{o.precioAdulto != null ? euros(o.precioAdulto) : 'sin precio'}</b></span>
+            <span>Niño: <b>{o.precioNino != null ? euros(o.precioNino) : 'sin precio'}</b></span>
+          </p>
+          <p class="cmp-total" data-total>{t.valor != null ? `Tu grupo: ${euros(t.valor / 100)}` : textoFalta(t)}</p>
+          <p class="pequeno suave">{o.nota} Revisado el {fecha(o.fecha)}.</p>
+          {o.afiliado && <p class="pequeno">Enlace de afiliado: si compras, recibimos una comisión y a ti te cuesta lo mismo.</p>}
+          <a class="boton chico" href={o.enlace} rel={o.afiliado ? 'sponsored noopener' : 'noopener'} target="_blank">
+            Comprar en {o.vendedor}<span class="oculto-visual"> (se abre en otra web)</span>
+          </a>
+        </li>
+      );
+    })}
+  </ol>
+</div>
+
+<script>
+  import { ordenarOfertas } from '../lib/ofertas.js';
+  import { euros, leerPersonas } from '../lib/calculo.js';
+
+  document.querySelectorAll('[data-comparador]').forEach((raiz) => {
+    const lista = raiz.querySelector('[data-lista]');
+    const entradas = [...lista.querySelectorAll('[data-oferta]')];
+    const ofertas = entradas.map((li) => ({
+      vendedor: li.dataset.vendedor,
+      tipo: li.dataset.oficial === '1' ? 'oficial' : 'vendedor',
+      precioAdulto: li.dataset.adulto === '' ? null : Number(li.dataset.adulto),
+      precioNino: li.dataset.nino === '' ? null : Number(li.dataset.nino),
+    }));
+    const adultos = raiz.querySelector('input[name="adultos"]');
+    const ninos = raiz.querySelector('input[name="ninos"]');
+    const error = raiz.querySelector('[data-error]');
+    const resumen = raiz.querySelector('[data-resumen]');
+    raiz.querySelector('[data-grupo]').addEventListener('submit', (e) => e.preventDefault());
+
+    const pintar = () => {
+      const a = leerPersonas(adultos.value);
+      const n = leerPersonas(ninos.value);
+      const fallo = a.error ? `Adultos: ${a.error.toLowerCase()}.` : n.error ? `Niños: ${n.error.toLowerCase()}.` : '';
+      error.hidden = !fallo;
+      error.textContent = fallo;
+      if (fallo) return;
+
+      const orden = ordenarOfertas(ofertas, a.valor, n.valor);
+      const primero = orden.find((x) => x.t.valor != null);
+      orden.forEach(({ indice, t }) => {
+        const li = entradas[indice];
+        lista.appendChild(li);
+        li.classList.toggle('mejor', primero?.indice === indice);
+        li.querySelector('[data-mejor]').hidden = primero?.indice !== indice;
+        li.querySelector('[data-total]').textContent = t.valor != null
+          ? `Tu grupo: ${euros(t.valor / 100)}`
+          : t.vacio ? 'Indica al menos una persona.'
+          : t.falta === 'precioNino' ? 'Falta el precio de niño: no podemos calcular el total.'
+          : 'Sin precio de adulto en esta web.';
+      });
+      resumen.textContent = primero
+        ? `Para tu grupo, lo más barato es ${primero.o.vendedor}: ${euros(primero.t.valor / 100)}.`
+        : 'Ninguna de estas webs tiene precio para este grupo.';
+    };
+    adultos.addEventListener('input', pintar);
+    ninos.addEventListener('input', pintar);
+  });
+</script>
+
+<style>
+  .comparador { display: grid; gap: 1rem; }
+  .cmp-grupo { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; }
+  .cmp-grupo label { display: grid; gap: .35rem; font-weight: 700; }
+  .cmp-grupo input { width: 7rem; min-height: 2.75rem; padding: .4rem .65rem; font: inherit; color: var(--tinta); background: var(--tarjeta); border: 2px solid var(--borde-campo); border-radius: 10px; }
+  .cmp-resumen { margin: 0; font: 700 1.1rem/1.4 var(--titulos); color: var(--tinta); }
+  .cmp-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
+  .cmp-oferta { display: grid; gap: .5rem; }
+  .cmp-oferta.mejor { border: 2px solid var(--naranja); }
+  .cmp-cabeza { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; font-size: 1.1rem; }
+  .cmp-precios { margin: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; }
+  .cmp-total { margin: 0; font-weight: 700; }
+  .cmp-oferta .boton { justify-self: start; }
+  .etiqueta { font-size: .8rem; font-weight: 700; padding: .15rem .6rem; border-radius: 999px; background: var(--fondo-suave); color: var(--tinta); }
+  .etiqueta.destacada { background: var(--naranja); color: var(--navy); }
+  .error { margin: 0; font-weight: 700; color: var(--error); }
+</style>

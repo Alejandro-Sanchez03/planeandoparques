@@ -11,7 +11,7 @@ const canonica = new URL(Astro.url.pathname, origen).href;
 const menu = [
   { nombre: 'Inicio', destino: '', icono: 'casa' },
   { nombre: 'Calculadora', destino: 'calculadora/', icono: 'calculadora' },
-  { nombre: 'Parques', destino: 'parques/', icono: 'mapa' },
+  { nombre: 'Comparador', destino: 'parques/', icono: 'mapa' },
   { nombre: 'Guías', destino: 'guias/', icono: 'libro' },
   { nombre: 'Sobre la web', destino: 'sobre/', icono: 'info' },
 ];
@@ -83,7 +83,7 @@ const anio = new Date().getFullYear();
           <ul>
             <li><a href={ruta()}>Inicio</a></li>
             <li><a href={ruta('calculadora/')}>Calculadora</a></li>
-            <li><a href={ruta('parques/')}>Parques</a></li>
+            <li><a href={ruta('parques/')}>Comparador de entradas</a></li>
             <li><a href={ruta('guias/')}>Guías</a></li>
           </ul>
         </nav>

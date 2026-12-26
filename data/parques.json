@@ -5,8 +5,6 @@
     "ciudad": "Salou y Vila-seca",
     "zona": "Tarragona",
     "tipo": "tematico",
-    "precioAdulto": 42,
-    "precioNino": null,
     "edadesNino": "de 4 a 10 años",
     "parking": null,
     "temporada": {
@@ -15,9 +13,26 @@
       "enlace": "https://www.diaridetarragona.com/costa/276620/portaventura-comenzara-temporada-2027-19-febrero.html"
     },
     "webOficial": "https://www.portaventuraworld.com/",
-    "fuentePrecio": "Taquilla.com",
-    "fechaRevision": "2026-12",
-    "enlaceAfiliado": null,
+    "ofertas": [
+      {
+        "vendedor": "PortAventura World",
+        "tipo": "oficial",
+        "enlace": "https://www.portaventuraworld.com/entradas/portaventura",
+        "precioAdulto": 50,
+        "precioNino": 45,
+        "fecha": "2026-12-26",
+        "nota": "Entrada de 1 día al parque, precio online. Niño: de 4 a 10 años y mayores de 60."
+      },
+      {
+        "vendedor": "Taquilla.com",
+        "tipo": "vendedor",
+        "enlace": "https://www.taquilla.com/entradas/portaventura-park",
+        "precioAdulto": 26,
+        "precioNino": 22.75,
+        "fecha": "2026-12-26",
+        "nota": "Precio online «desde» de su tabla de 2026. En taquilla cuesta 68 €. Otra tarjeta suya, con fecha cerrada, marca 50,40 €."
+      }
+    ],
     "comoLlegar": [
       {
         "medio": "En coche",
@@ -67,15 +82,39 @@
     "ciudad": "San Martín de la Vega",
     "zona": "Madrid",
     "tipo": "tematico",
-    "precioAdulto": 29.9,
-    "precioNino": null,
     "edadesNino": "de 100 a 140 cm de altura",
     "parking": null,
     "temporada": null,
     "webOficial": "https://www.parquewarner.com/",
-    "fuentePrecio": "Taquilla.com",
-    "fechaRevision": "2026-12",
-    "enlaceAfiliado": null,
+    "ofertas": [
+      {
+        "vendedor": "Parque Warner",
+        "tipo": "oficial",
+        "enlace": "https://www.parquewarner.com/comprar-entradas/entradas",
+        "precioAdulto": 32.9,
+        "precioNino": null,
+        "fecha": "2026-12-26",
+        "nota": "Muestra «Entrada online desde 32,90 €» y no indica precio de niño."
+      },
+      {
+        "vendedor": "Taquilla.com",
+        "tipo": "vendedor",
+        "enlace": "https://www.taquilla.com/entradas/parque-warner-madrid",
+        "precioAdulto": 32.9,
+        "precioNino": 32.9,
+        "fecha": "2026-12-26",
+        "nota": "Adulto de más de 140 cm e infantil de 100 a 140 cm."
+      },
+      {
+        "vendedor": "Carrefour Viajes",
+        "tipo": "vendedor",
+        "enlace": "https://www.viajes.carrefour.es/entradas/parque-warner",
+        "precioAdulto": 52.9,
+        "precioNino": 48.9,
+        "fecha": "2026-12-26",
+        "nota": "Tarifa según disponibilidad de fechas. Niño: entrada junior."
+      }
+    ],
     "comoLlegar": [
       {
         "medio": "En coche",
@@ -109,15 +148,30 @@
     "ciudad": "Toledo",
     "zona": "Toledo",
     "tipo": "tematico",
-    "precioAdulto": 20,
-    "precioNino": null,
     "edadesNino": "de 3 a 13 años",
     "parking": null,
     "temporada": null,
     "webOficial": "https://www.puydufou.com/espana/es",
-    "fuentePrecio": "Taquilla.com",
-    "fechaRevision": "2026-12",
-    "enlaceAfiliado": null,
+    "ofertas": [
+      {
+        "vendedor": "Puy du Fou",
+        "tipo": "oficial",
+        "enlace": "https://www.puydufou.com/espana/es",
+        "precioAdulto": null,
+        "precioNino": null,
+        "fecha": "2026-12-26",
+        "nota": "La web oficial anuncia «desde 27 €» sin detallar el tipo de entrada. No lo comparamos todavía."
+      },
+      {
+        "vendedor": "Taquilla.com",
+        "tipo": "vendedor",
+        "enlace": "https://www.taquilla.com/entradas/puy-du-fou-espana",
+        "precioAdulto": 34,
+        "precioNino": 28,
+        "fecha": "2026-12-26",
+        "nota": "Compra con antelación. En taquilla del parque cuesta 42 € (adulto) y 34 € (niño de 3 a 13 años)."
+      }
+    ],
     "notaParking": "Varias webs hablan de aparcamiento gratuito en temporadas anteriores, pero no está confirmado.",
     "comoLlegar": [
       {
@@ -151,15 +205,39 @@
     "ciudad": "Madrid",
     "zona": "Madrid",
     "tipo": "atracciones",
-    "precioAdulto": 19.9,
-    "precioNino": null,
     "edadesNino": "de 100 a 140 cm de altura",
     "parking": null,
     "temporada": null,
     "webOficial": "https://www.parquedeatracciones.es/",
-    "fuentePrecio": "Taquilla.com",
-    "fechaRevision": "2026-12",
-    "enlaceAfiliado": null,
+    "ofertas": [
+      {
+        "vendedor": "Parque de Atracciones de Madrid",
+        "tipo": "oficial",
+        "enlace": "https://www.parquedeatracciones.es/comprar-entradas/entradas",
+        "precioAdulto": null,
+        "precioNino": null,
+        "fecha": "2026-12-26",
+        "nota": "Anuncia entradas desde 22,90 € por Navidad, sin detallar el tipo de entrada. No lo comparamos."
+      },
+      {
+        "vendedor": "Taquilla.com",
+        "tipo": "vendedor",
+        "enlace": "https://www.taquilla.com/entradas/parque-de-atracciones-de-madrid",
+        "precioAdulto": 26.34,
+        "precioNino": 23.9,
+        "fecha": "2026-12-26",
+        "nota": "Precio online de la entrada general (+140 cm) e infantil (100 a 140 cm). Hasta el 31 de diciembre de 2026, una oferta deja la entrada de adulto en 23,90 €."
+      },
+      {
+        "vendedor": "Carrefour Viajes",
+        "tipo": "vendedor",
+        "enlace": "https://www.viajes.carrefour.es/entradas/parque-de-atracciones-madrid",
+        "precioAdulto": 35.9,
+        "precioNino": 29.9,
+        "fecha": "2026-12-26",
+        "nota": "Tarifa según disponibilidad de fechas. Niño: entrada junior."
+      }
+    ],
     "notaParking": "Según Taquilla.com es gratuito y compartido con el Zoo, pero no está confirmado.",
     "comoLlegar": [
       {
@@ -198,15 +276,30 @@
     "ciudad": "Marne-la-Vallée",
     "zona": "Francia",
     "tipo": "tematico",
-    "precioAdulto": 83,
-    "precioNino": null,
     "edadesNino": "de 3 a 11 años",
     "parking": null,
     "temporada": null,
     "webOficial": "https://www.disneylandparis.com/es-es/",
-    "fuentePrecio": "Taquilla.com",
-    "fechaRevision": "2026-12",
-    "enlaceAfiliado": null,
+    "ofertas": [
+      {
+        "vendedor": "Disneyland París",
+        "tipo": "oficial",
+        "enlace": "https://www.disneylandparis.com/es-es/",
+        "precioAdulto": null,
+        "precioNino": null,
+        "fecha": "2026-12-26",
+        "nota": "No hemos podido verificar el precio en la web oficial."
+      },
+      {
+        "vendedor": "Taquilla.com",
+        "tipo": "vendedor",
+        "enlace": "https://www.taquilla.com/entradas/disneyland-paris",
+        "precioAdulto": 84,
+        "precioNino": 79,
+        "fecha": "2026-12-26",
+        "nota": "Entrada de 1 día para los 2 parques. Adulto de 12 años o más y niño de 3 a 11. El precio cambia según la fecha y la temporada."
+      }
+    ],
     "comoLlegar": [
       {
         "medio": "En tren desde París",
@@ -248,8 +341,6 @@
     "ciudad": "Benidorm",
     "zona": "Alicante",
     "tipo": "tematico",
-    "precioAdulto": null,
-    "precioNino": null,
     "edadesNino": "de 4 a 12 años",
     "parking": null,
     "temporada": {
@@ -258,9 +349,26 @@
       "enlace": "https://www.taquilla.com/entradas/terra-mitica"
     },
     "webOficial": "https://www.terramiticapark.com/",
-    "fuentePrecio": null,
-    "fechaRevision": null,
-    "enlaceAfiliado": null,
+    "ofertas": [
+      {
+        "vendedor": "Terra Mítica",
+        "tipo": "oficial",
+        "enlace": "https://www.terramiticapark.com/",
+        "precioAdulto": null,
+        "precioNino": null,
+        "fecha": "2026-12-26",
+        "nota": "No hemos podido verificar el precio en la web oficial."
+      },
+      {
+        "vendedor": "Taquilla.com",
+        "tipo": "vendedor",
+        "enlace": "https://www.taquilla.com/entradas/terra-mitica",
+        "precioAdulto": 35,
+        "precioNino": 30,
+        "fecha": "2026-12-26",
+        "nota": "Entrada de 1 día de la temporada 2026 (adulto de 13 a 64 años, niño de 4 a 12). Para 2027 no hemos podido leer el precio."
+      }
+    ],
     "comoLlegar": [
       {
         "medio": "En coche",
@@ -293,8 +401,6 @@
     "ciudad": "Benidorm",
     "zona": "Alicante",
     "tipo": "acuatico",
-    "precioAdulto": null,
-    "precioNino": null,
     "edadesNino": "de 4 a 12 años",
     "parking": null,
     "temporada": {
@@ -303,9 +409,26 @@
       "enlace": "https://www.taquilla.com/entradas/aqualandia-benidorm"
     },
     "webOficial": "https://www.aqualandiabenidorm.com/",
-    "fuentePrecio": null,
-    "fechaRevision": null,
-    "enlaceAfiliado": null,
+    "ofertas": [
+      {
+        "vendedor": "Aqualandia",
+        "tipo": "oficial",
+        "enlace": "https://www.aqualandiabenidorm.com/prepara-tu-visita/tarifas/",
+        "precioAdulto": 35,
+        "precioNino": 28,
+        "fecha": "2026-12-26",
+        "nota": "Precio online de la entrada de 1 día. Junior de 5 a 12 años y senior de más de 65. En taquilla: 41 € (adulto) y 33 € (junior o senior)."
+      },
+      {
+        "vendedor": "Taquilla.com",
+        "tipo": "vendedor",
+        "enlace": "https://www.taquilla.com/entradas/aqualandia-benidorm",
+        "precioAdulto": 35,
+        "precioNino": 28,
+        "fecha": "2026-12-26",
+        "nota": "Entrada de 1 día de 2026. Junior de 5 a 12 años y senior de más de 65. No comparamos las entradas de tarde."
+      }
+    ],
     "notaParking": "Según Taquilla.com es gratuito, pero no está confirmado.",
     "comoLlegar": [
       {
@@ -344,15 +467,30 @@
     "ciudad": "Tabernas",
     "zona": "Almería",
     "tipo": "tematico",
-    "precioAdulto": null,
-    "precioNino": null,
     "edadesNino": "de 4 a 12 años",
     "parking": null,
     "temporada": null,
     "webOficial": "https://oasysparquetematico.com/",
-    "fuentePrecio": null,
-    "fechaRevision": null,
-    "enlaceAfiliado": null,
+    "ofertas": [
+      {
+        "vendedor": "Oasys Mini Hollywood",
+        "tipo": "oficial",
+        "enlace": "https://oasysparquetematico.com/",
+        "precioAdulto": null,
+        "precioNino": null,
+        "fecha": "2026-12-26",
+        "nota": "No hemos podido verificar el precio en la web oficial."
+      },
+      {
+        "vendedor": "Taquilla.com",
+        "tipo": "vendedor",
+        "enlace": "https://www.taquilla.com/entradas/oasys-parque-tematico-mini-hollywood",
+        "precioAdulto": 28,
+        "precioNino": 18,
+        "fecha": "2026-12-26",
+        "nota": "Entrada general sin buffet. Niño de 4 a 12 años."
+      }
+    ],
     "comoLlegar": [
       {
         "medio": "En coche",

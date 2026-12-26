@@ -23,12 +23,12 @@ const calculadora = ruta('calculadora/');
   <section class="hero">
     <div class="ancho hero-rejilla">
       <div>
-        <p class="eyebrow">Calculadora de tu día de parque</p>
+        <p class="eyebrow">Comparador de entradas de parques</p>
         <h1>{c.eslogan}</h1>
-        <p class="lead">La entrada es solo el principio. Suma parking, comida, viaje y hotel y mira el total antes de salir de casa.</p>
+        <p class="lead">Mira en qué web sale más barata la entrada de cada parque. Después suma comida, parking, viaje y hotel y ve el total de tu día.</p>
         <div class="acciones">
-          <a class="boton" href={calculadora}>Calcular mi día <Icono nombre="flecha" tamano={18} /></a>
-          <a class="boton secundario" href={ruta('parques/')}>Ver los parques</a>
+          <a class="boton" href={ruta('parques/')}>Comparar entradas <Icono nombre="flecha" tamano={18} /></a>
+          <a class="boton secundario" href={calculadora}>Calcular mi día</a>
         </div>
         <ul class="sellos">
           <li><Icono nombre="check" tamano={18} /> Precios con fuente y fecha</li>
