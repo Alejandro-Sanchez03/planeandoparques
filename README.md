@@ -58,12 +58,14 @@ En la carpeta `src/guias`, copia la que hay y ponle otro nombre, que será su di
 
 ## Publicar por primera vez
 
-1. En `configuracion.mjs`, pon tu nombre en `usuarioGithub`.
-2. Sube el proyecto a un repositorio de GitHub llamado `planeandoparques`. Con una cuenta gratuita tiene que ser público.
-3. En el repositorio, entra en **Settings → Pages** y en **Source** elige **GitHub Actions**.
+1. Completa tus datos legales en `configuracion.mjs` y revisa los textos.
+2. Con una cuenta gratuita, el repositorio tiene que ser público: **Settings → General → Change visibility**. Cualquiera podrá ver los archivos.
+3. En **Settings → Pages**, en **Source**, elige **GitHub Actions**.
 4. En la pestaña **Actions**, abre "Publicar la web" y pulsa **Run workflow**.
 
-La web estará en `https://TU-USUARIO.github.io/planeandoparques/`. Google no la mostrará hasta que actives el dominio.
+Hasta que no hagas el paso 3, no se publica nada.
+
+La web estará en `https://alejandro-sanchez03.github.io/planeandoparques/`. Google no la mostrará hasta que actives el dominio.
 
 ## Conectar el dominio planeandoparques.es
 

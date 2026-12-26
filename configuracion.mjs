@@ -7,7 +7,7 @@ export const configuracion = {
   eslogan: 'Calcula cuánto cuesta tu día de parque',
 
   // Tu nombre de usuario de GitHub y el nombre del repositorio.
-  usuarioGithub: 'usuario',
+  usuarioGithub: 'Alejandro-Sanchez03',
   repositorio: 'planeandoparques',
 
   // Déjalo vacío ('') mientras no tengas dominio.
