@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { configuracion as c } from '../../../configuracion.mjs';
+import { ruta } from '../../lib/parques.js';
+const guias = Object.values(import.meta.glob('../../guias/*.md', { eager: true }))
+  .map((g) => ({ id: g.file.split('/').pop().replace('.md', ''), ...g.frontmatter }))
+  .sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+---
+<Base titulo={`Guías para calcular tu día de parque | ${c.nombre}`} descripcion="Ejemplos de presupuesto para ir a parques temáticos, de atracciones y acuáticos en familia o en grupo.">
+  <div class="ancho seccion">
+    <h1>Guías</h1>
+    <p>Casos concretos para saber qué gastos sumar antes de ir.</p>
+    <ul>{guias.map((g) => <li><h2><a href={ruta(`guias/${g.id}/`)}>{g.titulo}</a></h2><p>{g.descripcion}</p></li>)}</ul>
+  </div>
+</Base>
+<style>
+  .ancho { display: grid; gap: 1rem; }
+  ul { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1.25rem; }
+  li { background: var(--panel); border-radius: 22px; padding: clamp(1.25rem, 4vw, 2rem); display: grid; gap: .6rem; }
+  h2 { font-size: 1.6rem; } h2 a { color: inherit; }
+</style>

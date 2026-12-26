@@ -1,0 +1,34 @@
+// ─────────────────────────────────────────────────────────────
+//  CONFIGURACIÓN DE LA WEB: el único archivo que hay que tocar
+//  para pasar de GitHub Pages al dominio propio.
+// ─────────────────────────────────────────────────────────────
+export const configuracion = {
+  nombre: 'Planeando Parques',
+  eslogan: 'Calcula cuánto cuesta tu día de parque',
+
+  // Tu nombre de usuario de GitHub y el nombre del repositorio.
+  usuarioGithub: 'usuario',
+  repositorio: 'planeandoparques',
+
+  // Déjalo vacío ('') mientras no tengas dominio.
+  // Cuando lo compres y lo conectes, escribe: 'planeandoparques.es'
+  dominio: '',
+
+  // Tus datos para las páginas legales. Escríbelos aquí una sola vez.
+  // Lo que siga diciendo [COMPLETAR] se verá resaltado en la web.
+  titular: {
+    nombre: '[COMPLETAR: tu nombre y apellidos o empresa]',
+    nif: '[COMPLETAR: tu NIF]',
+    direccion: '[COMPLETAR: tu dirección]',
+    email: '[COMPLETAR: tu correo de contacto]',
+  },
+};
+
+// A partir de aquí todo se calcula solo. No hace falta tocarlo.
+export const tieneDominio = configuracion.dominio !== '';
+// En GitHub, el usuario se detecta solo.
+const usuario = process.env.GITHUB_REPOSITORY_OWNER || configuracion.usuarioGithub;
+export const origen = tieneDominio
+  ? `https://${configuracion.dominio}`
+  : `https://${usuario.toLowerCase()}.github.io`;
+export const base = tieneDominio ? '/' : `/${configuracion.repositorio}/`;

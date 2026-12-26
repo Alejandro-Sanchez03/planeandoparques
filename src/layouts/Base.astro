@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import letraTitulos from '@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2?url';
+import letraTexto from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
+import { configuracion as c, tieneDominio, origen } from '../../configuracion.mjs';
+import { ruta } from '../lib/parques.js';
+const { titulo, descripcion, datos = [], ocultar = false } = Astro.props;
+const canonica = new URL(Astro.url.pathname, origen).href;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {(!tieneDominio || ocultar) && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonica} />
+    {[letraTitulos, letraTexto].map((l) => <link rel="preload" href={l} as="font" type="font/woff2" crossorigin />)}
+    <link rel="icon" href={ruta('icono.svg')} type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={c.nombre} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={new URL(ruta('compartir.png'), origen).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Planeando Parques: calcula cuánto cuesta tu día de parque" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ff7f1f" />
+    {datos.map((d) => <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...d }).replaceAll('<', '\\u003c')} />)}
+  </head>
+  <body>
+    <a class="salto" href="#contenido">Saltar al contenido</a>
+    <header class="sobre-naranja">
+      <div class="ancho barra">
+        <a class="marca" href={ruta()}>
+          <svg viewBox="0 0 40 28" width="40" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M2 25C9 25 9 4 16 4s6 18 12 18 5-9 10-9" /></svg>
+          {c.nombre}
+        </a>
+        <nav aria-label="Principal"><a class="extra" href={ruta('#calculadora')}>Calculadora</a><a href={ruta('#parques')}>Parques</a><a href={ruta('guias/')}>Guías</a></nav>
+      </div>
+    </header>
+    <main id="contenido"><slot /></main>
+    <footer>
+      <div class="ancho">
+        <p class="nombre">{c.nombre}</p>
+        <p>Web independiente. No pertenece a ningún parque ni tiene su respaldo. Los nombres de los parques son de sus dueños.</p>
+        <p class="suave">Los precios son orientativos. Confirma siempre el precio final en la web donde compres.</p>
+        <nav aria-label="Información"><a href={ruta('sobre/')}>Sobre la web</a><a href={ruta('aviso-legal/')}>Aviso legal</a><a href={ruta('privacidad/')}>Privacidad</a><a href={ruta('cookies/')}>Cookies</a></nav>
+      </div>
+    </footer>
+  </body>
+</html>
+<style>
+  header { background: var(--naranja); color: var(--tinta-fija); }
+  .barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; padding-block: .6rem; }
+  .marca { display: inline-flex; align-items: center; gap: .6rem; min-height: 3rem; font: 800 1.3rem/1 var(--titulos); color: inherit; text-decoration: none; white-space: nowrap; }
+  nav { display: flex; gap: 1.5rem; }
+  nav a { display: inline-flex; align-items: center; min-height: 3rem; color: inherit; font-weight: 600; text-decoration-thickness: 2px; }
+  @media (max-width: 34rem) { .extra { display: none !important; } nav { gap: 1rem; } .marca { font-size: 1.15rem; gap: .45rem; } .marca svg { width: 32px; } }
+  footer { background: var(--panel); padding-block: 2.5rem 3.5rem; }
+  footer nav { flex-wrap: wrap; gap: .25rem 1.5rem; }
+  footer .ancho { display: grid; gap: .6rem; }
+  .nombre { font: 800 1.3rem/1 var(--titulos); }
+</style>

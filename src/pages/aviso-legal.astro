@@ -1,0 +1,25 @@
+---
+import Texto from '../layouts/Texto.astro';
+import Dato from '../components/Dato.astro';
+---
+<Texto borrador titulo="Aviso legal" descripcion="Quién está detrás de Planeando Parques y condiciones de uso de la web.">
+  <h2>Titular de la web</h2>
+  <ul>
+    <li>Titular: <Dato de="nombre" /></li>
+    <li>NIF: <Dato de="nif" /></li>
+    <li>Dirección: <Dato de="direccion" /></li>
+    <li>Contacto: <Dato de="email" /></li>
+  </ul>
+  <h2>Para qué sirve</h2>
+  <p>La web ofrece información y una calculadora para estimar el coste de un día en un parque. No vende entradas ni gestiona reservas.</p>
+  <h2>Precios orientativos</h2>
+  <p>Los precios y datos se publican con su fuente y fecha de revisión, pero pueden cambiar o contener errores. Los resultados son una estimación, no una oferta. El precio válido es el que muestre la web donde compres.</p>
+  <h2>Enlaces de afiliado</h2>
+  <p>La web puede incluir enlaces de afiliado, señalados junto al botón. Si compras a través de ellos, el titular recibe una comisión sin coste añadido para ti. La compra se hace en la web del vendedor y con sus condiciones.</p>
+  <h2>Enlaces a otras webs</h2>
+  <p>Las webs enlazadas son de terceros. No controlamos su contenido ni sus cambios.</p>
+  <h2>Marcas y contenidos</h2>
+  <p>Los nombres de los parques son marcas de sus dueños y se usan solo para identificarlos. No existe relación con ellos. Los textos y dibujos propios de esta web pertenecen a su titular.</p>
+  <h2>Ley aplicable</h2>
+  <p>Se aplica la ley española, sin perjuicio de los derechos que te correspondan como consumidor.</p>
+</Texto>

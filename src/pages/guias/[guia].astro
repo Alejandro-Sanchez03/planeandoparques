@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import Calculadora from '../../components/Calculadora.astro';
+import BotonEntradas from '../../components/BotonEntradas.astro';
+import { configuracion as c, origen } from '../../../configuracion.mjs';
+import { parques, ruta, fecha, origenPrecio, CONSULTAR } from '../../lib/parques.js';
+import { euros } from '../../lib/calculo.js';
+
+export const getStaticPaths = () => Object.values(import.meta.glob('../../guias/*.md', { eager: true }))
+  .map((g) => ({ params: { guia: g.file.split('/').pop().replace('.md', '') }, props: { g } }));
+const { g } = Astro.props;
+const { titulo, descripcion, adultos, ninos, parque } = g.frontmatter;
+const dia = String(g.frontmatter.fecha).slice(0, 10);
+const p = parques.find((x) => x.id === parque);
+if (!p) throw new Error(`La guía "${titulo}" nombra un parque que no existe: ${parque}`);
+const { Content } = g;
+const filas = [['Entradas de adulto', adultos, p.precioAdulto], ['Entradas de niño', ninos, p.precioNino]].filter(([, n]) => n > 0);
+const completo = filas.every(([, , x]) => x != null);
+const suma = filas.reduce((s, [, n, x]) => s + n * Math.round((x ?? 0) * 100), 0) / 100;
+const absoluta = (r) => new URL(r, origen).href;
+const datos = [
+  { '@type': 'Article', headline: titulo, description: descripcion, datePublished: dia, inLanguage: 'es', author: { '@type': 'Organization', name: c.nombre }, mainEntityOfPage: absoluta(Astro.url.pathname) },
+  { '@type': 'BreadcrumbList', itemListElement: [['Inicio', ruta()], ['Guías', ruta('guias/')], [titulo, Astro.url.pathname]].map(([name, r], i) => ({ '@type': 'ListItem', position: i + 1, name, item: absoluta(r) })) },
+];
+---
+<Base titulo={`${titulo} | ${c.nombre}`} descripcion={descripcion} datos={datos}>
+  <article class="ancho">
+    <nav aria-label="Estás en"><a href={ruta()}>Inicio</a> / <a href={ruta('guias/')}>Guías</a></nav>
+    <h1>{titulo}</h1>
+    <p class="suave">Publicada el {fecha(dia)}</p>
+    <table>
+      <caption>Lo que cuestan las entradas</caption>
+      <tbody>{filas.map(([nombre, n, x]) => <tr><th scope="row">{nombre} ({n})</th><td>{x == null ? CONSULTAR : `${n} × desde ${euros(x)}`}</td></tr>)}</tbody>
+      <tfoot><tr><th scope="row">{completo ? 'Total de entradas' : 'Total sin lo que falta por consultar'}</th><td>desde {euros(suma)}</td></tr></tfoot>
+    </table>
+    {p.fuentePrecio && <p class="suave pequeno">Fuente: {origenPrecio(p)}. El resto de gastos depende de vosotros: súmalos aquí abajo.</p>}
+    <section><h2>Calculadlo con vuestros datos</h2><Calculadora elegido={p.id} adultos={adultos} ninos={ninos} /></section>
+    <div class="texto"><Content /></div>
+    <section><h2>Más sobre este parque</h2><p>Cómo llegar, temporada y preguntas frecuentes en la página de <a href={ruta(`parques/${p.id}/`)}>{p.nombre}</a>.</p><BotonEntradas parque={p} /></section>
+  </article>
+</Base>
+<style>
+  article { padding-block: .75rem 4rem; display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+  nav a { display: inline-flex; min-height: 2.75rem; align-items: center; }
+  h1 { max-width: 18ch; font-size: clamp(2.2rem, 1.5rem + 3.4vw, 3.75rem); }
+  table { border-collapse: collapse; max-width: 44rem; width: 100%; margin-top: 1rem; }
+  caption { text-align: left; font: 700 1.25rem/1.3 var(--titulos); padding-bottom: .5rem; }
+  th, td { padding: .8rem 0; border-bottom: 2px solid var(--borde); text-align: left; vertical-align: top; }
+  th { font-weight: 400; padding-right: 1rem; } td { text-align: right; font-weight: 700; }
+  tfoot th, tfoot td { font: 700 1.25rem/1.3 var(--titulos); border: 0; }
+  section { display: grid; gap: 1rem; margin-top: 2rem; grid-template-columns: minmax(0, 1fr); }
+  .texto :global(h2) { font-size: 1.6rem; margin: 2.25rem 0 .6rem; }
+  .texto :global(ul) { padding-left: 1.2rem; max-width: 65ch; }
+  .texto :global(li) { margin-block: .4rem; }
+</style>

@@ -1,0 +1,148 @@
+---
+import { parques, paraCalculadora } from '../lib/parques.js';
+import { paraCampo } from '../lib/calculo.js';
+const { elegido = 'portaventura', adultos = 2, ninos = 0 } = Astro.props;
+const inicial = parques.find((p) => p.id === elegido);
+const otros = [
+  { id: 'parking', nombre: 'Parking', ayuda: 'Total del día', valor: paraCampo(inicial.parking) },
+  { id: 'comida', nombre: 'Comida', ayuda: 'Por persona', valor: '' },
+  { id: 'transporte', nombre: 'Transporte', ayuda: 'Total, ida y vuelta', valor: '' },
+];
+---
+<form class="calc" id="calculadora" novalidate autocomplete="off" aria-label="Calculadora del día de parque">
+  <div class="datos">
+    <div class="campo">
+      <label for="parque">¿A qué parque vais?</label>
+      <select id="parque">{parques.map((p) => <option value={p.id} selected={p.id === elegido}>{p.nombre}</option>)}</select>
+    </div>
+
+    <div class="grupos">
+      {[['adultos', 'Adultos', adultos, 'precioAdulto', 'Precio adulto', inicial.precioAdulto], ['ninos', 'Niños', ninos, 'precioNino', 'Precio niño', inicial.precioNino]].map(([id, nombre, n, idP, nombreP, precio]) => (
+        <fieldset>
+          <legend class="oculto-visual">{nombre}</legend>
+          <div class="campo">
+            <label for={id}>{nombre}</label>
+            <div class="contador">
+              <button type="button" data-suma="-1" data-de={id} aria-label={`Quitar: ${nombre.toLowerCase()}`}>−</button>
+              <input id={id} inputmode="numeric" value={n} aria-describedby={`${id}-error`} maxlength="3" />
+              <button type="button" data-suma="1" data-de={id} aria-label={`Añadir: ${nombre.toLowerCase()}`}>+</button>
+            </div>
+            <p class="error" id={`${id}-error`}></p>
+          </div>
+          <div class="campo">
+            <label for={idP}>{nombreP}</label>
+            <div class="importe"><input id={idP} inputmode="decimal" value={paraCampo(precio)} maxlength="12" aria-describedby={`${idP}-nota ${idP}-error`} /><span aria-hidden="true">€</span></div>
+            <p class="nota" id={`${idP}-nota`}></p>
+            <p class="error" id={`${idP}-error`}></p>
+            {idP === 'precioNino' && <button type="button" class="atajo" id="usar-adulto" hidden></button>}
+          </div>
+        </fieldset>
+      ))}
+    </div>
+
+    <fieldset class="otros">
+      <legend>Otros gastos <span class="suave">(déjalo vacío si no quieres contarlo)</span></legend>
+      {otros.map((o) => (
+        <div class="campo">
+          <label for={o.id}>{o.nombre}</label>
+          <div class="importe"><input id={o.id} inputmode="decimal" value={o.valor} maxlength="12" aria-describedby={`${o.id}-nota ${o.id}-error`} /><span aria-hidden="true">€</span></div>
+          <p class="nota" id={`${o.id}-nota`}>{o.ayuda}</p>
+          <p class="error" id={`${o.id}-error`}></p>
+        </div>
+      ))}
+    </fieldset>
+
+    <div class="hotel">
+      <label class="casilla"><input type="checkbox" id="conHotel" /> Dormimos en un hotel</label>
+      <div class="campo" id="caja-hotel" hidden>
+        <label for="hotel">Precio del hotel</label>
+        <div class="importe"><input id="hotel" inputmode="decimal" maxlength="12" aria-describedby="hotel-nota hotel-error" /><span aria-hidden="true">€</span></div>
+        <p class="nota" id="hotel-nota">Total de la estancia, para todos</p>
+        <p class="error" id="hotel-error"></p>
+      </div>
+    </div>
+  </div>
+
+  <section class="tique" id="resultado" aria-label="Resultado">
+    <div class="arriba">
+      <p class="cual" id="r-parque">{inicial.nombre}</p>
+      <div role="status">
+        <p class="total" id="r-total">…</p>
+        <p class="persona" id="r-persona"></p>
+      </div>
+    </div>
+    <div class="abajo">
+      <dl id="r-lineas"></dl>
+      <p class="nota" id="r-origen"></p>
+      <button type="button" class="boton" id="compartir">Compartir este cálculo</button>
+      <p class="nota" id="r-compartido" role="status"></p>
+      <input id="r-enlace" readonly hidden aria-label="Enlace para copiar" />
+      <p><a id="r-entradas" target="_blank" href={inicial.webOficial} rel="noopener">Ir a la web oficial</a></p>
+      <p class="nota" id="r-aviso" hidden>Enlace de afiliado: si compras, recibimos una comisión y a ti te cuesta lo mismo.</p>
+    </div>
+  </section>
+  <a class="fija" id="fija" href="#resultado" hidden><span id="f-total"></span><span id="f-accion">Ver desglose</span></a>
+  <noscript><p>Para calcular el total necesitas activar JavaScript en tu navegador.</p></noscript>
+</form>
+<script type="application/json" id="datos-parques" set:html={JSON.stringify(paraCalculadora).replaceAll('<', '\\u003c')} />
+<script>import '../scripts/calculadora.js';</script>
+
+<style is:global>
+  .calc { display: grid; gap: 1.5rem; scroll-margin-top: 1rem; }
+  .calc .datos { background: var(--panel); border-radius: 22px; padding: clamp(1.1rem, 4vw, 2rem); display: grid; gap: 1.6rem; align-content: start; min-width: 0; }
+  .calc fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .calc input { scroll-margin-block: 5rem; }
+  .calc .campo { display: grid; gap: .35rem; align-content: start; min-width: 0; }
+  .calc .grupos, .calc .otros { display: grid; gap: 1.4rem; }
+  .calc .grupos fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+  .calc .otros { gap: 1rem .9rem; grid-template-columns: 1fr 1fr; border-top: 2px dashed var(--borde); padding-top: 1.3rem; }
+  .calc .otros legend { float: left; grid-column: 1 / -1; padding: 0; font: 700 1.25rem/1.3 var(--titulos); }
+  .calc .otros legend span { font: 400 .9375rem Atkinson, sans-serif; }
+  .contador { display: grid; grid-template-columns: 3rem 1fr 3rem; }
+  .contador input:not([type=checkbox]) { text-align: center; padding-inline: 0; border-radius: 0; font: 700 1.3rem var(--titulos); min-width: 0; }
+  .contador input:focus-visible, .contador button:focus-visible { position: relative; z-index: 1; }
+  .contador button { min-height: 3.25rem; font: 700 1.5rem/1 var(--titulos); border: 2px solid var(--borde-campo); background: var(--campo); color: var(--tinta); cursor: pointer; touch-action: manipulation; }
+  .contador button:first-child { border-right: 0; border-radius: var(--radio) 0 0 var(--radio); }
+  .contador button:last-child { border-left: 0; border-radius: 0 var(--radio) var(--radio) 0; }
+  .contador button:hover { background: var(--naranja); color: var(--tinta-fija); }
+  .importe { position: relative; }
+  .importe input:not([type=checkbox]) { padding-right: 2.3rem; }
+  .importe span { position: absolute; right: .95rem; top: 50%; translate: 0 -50%; color: var(--suave); }
+  .calc .nota { font-size: .9375rem; line-height: 1.4; color: var(--suave); }
+  .calc .error { font-size: .9375rem; line-height: 1.4; font-weight: 600; color: var(--error); }
+  .calc .nota:empty, .calc .error:empty { display: none; }
+  .atajo { justify-self: start; min-height: 2.75rem; padding: 0; border: 0; background: none; font: 600 .9375rem/1.3 Atkinson, sans-serif; color: var(--enlace); text-decoration: underline; text-underline-offset: .18em; text-align: left; cursor: pointer; }
+  .casilla { display: inline-flex; align-items: center; gap: .75rem; min-height: 3rem; cursor: pointer; }
+  .casilla input { width: 1.6rem; height: 1.6rem; accent-color: var(--naranja); }
+  .hotel { display: grid; gap: .5rem; }
+
+  .tique { align-self: start; min-width: 0; filter: drop-shadow(0 10px 22px rgb(28 24 56 / .16)); scroll-margin-top: 1rem; }
+  .tique .arriba, .tique .abajo { padding: 1.5rem clamp(1.2rem, 4vw, 1.75rem); }
+  .tique .arriba { background: var(--naranja); color: var(--tinta-fija); border-radius: 22px 22px 0 0; -webkit-mask: radial-gradient(circle 13px at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 13px at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat; mask: radial-gradient(circle 13px at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 13px at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat; }
+  .tique .abajo { background: light-dark(#fff, #2a2549); display: grid; gap: .9rem; border-radius: 0 0 22px 22px; -webkit-mask: radial-gradient(circle 13px at 0 0, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 13px at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat; mask: radial-gradient(circle 13px at 0 0, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 13px at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat; position: relative; }
+  .tique .abajo::before { content: ''; position: absolute; inset: 0 22px auto; border-top: 3px dotted var(--borde); }
+  .tique .cual { font-weight: 600; }
+  .tique .total { font: 850 clamp(3rem, 2.2rem + 3vw, 4.25rem)/1.05 var(--titulos); letter-spacing: -.02em; overflow-wrap: anywhere; }
+  .tique .total.aviso { font-size: 1.75rem; letter-spacing: 0; padding-block: .5rem; }
+  .tique .persona { font-weight: 600; }
+  .tique dl { margin: 0; display: grid; gap: .55rem; }
+  .tique dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .tique dt span { display: block; font-size: .9375rem; color: var(--suave); }
+  .tique dd { margin: 0; font: 700 1.125rem/1.4 var(--titulos); text-align: right; }
+  .tique dd.sin { font: inherit; color: var(--suave); }
+  .tique dd.falta { color: var(--error); }
+  .tique .boton { width: 100%; }
+  .tique a { display: inline-flex; min-height: 2.75rem; align-items: center; font-weight: 600; }
+  .fija { position: fixed; inset: auto 0 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3.75rem; padding: .5rem 1.25rem calc(.5rem + env(safe-area-inset-bottom)); background: #1c1838; color: #fff; text-decoration: none; border-top: 3px solid var(--naranja); }
+  .fija #f-total { font: 800 1.4rem/1.1 var(--titulos); }
+  .fija #f-accion { text-decoration: underline; }
+  .fija:focus-visible { outline-color: var(--naranja); outline-offset: -5px; }
+  @media (min-width: 56rem) {
+    .calc { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 2rem; }
+    .calc .otros { grid-template-columns: repeat(3, 1fr); }
+    .tique { position: sticky; top: 1.25rem; }
+    .fija { display: none; }
+    .hotel { grid-template-columns: 1fr 1fr; align-items: start; }
+  }
+  @media (min-width: 72rem) { .calc .grupos { grid-template-columns: 1fr 1fr; gap: 1.75rem; } }
+</style>

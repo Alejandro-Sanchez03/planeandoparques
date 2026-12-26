@@ -1,0 +1,8 @@
+---
+import Texto from '../layouts/Texto.astro';
+import { ruta } from '../lib/parques.js';
+---
+<Texto ocultar titulo="Esta página no existe" descripcion="La página que buscas no existe o ha cambiado de dirección.">
+  <p>Puede que el enlace esté mal escrito o que la página haya cambiado de sitio.</p>
+  <p><a class="boton" href={ruta()}>Volver al inicio</a></p>
+</Texto>

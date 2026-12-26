@@ -1,0 +1,6 @@
+---
+// Muestra un dato del titular y lo resalta si está sin completar.
+import { configuracion } from '../../configuracion.mjs';
+const valor = configuracion.titular[Astro.props.de];
+---
+{valor.includes('[COMPLETAR') ? <mark>{valor}</mark> : valor}

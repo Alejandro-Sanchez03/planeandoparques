@@ -1,0 +1,9 @@
+---
+// Dibujos propios y genéricos, uno por tipo de parque.
+const { tipo } = Astro.props;
+---
+<svg viewBox="0 0 80 80" width="72" height="72" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {tipo === 'tematico' && <><path d="M6 72h68M40 22V8l12 4.500-12 4.500M40 22C32 34 20 40 8 43c0 8 11 8 11 0 0 8 14 8 14 0 0 8 14 8 14 0 0 8 14 8 14 0 0 8 11 8 11 0C60 40 48 34 40 22ZM15 50v22M65 50v22M32 72l8-19 8 19" /></>}
+  {tipo === 'atracciones' && <><circle cx="40" cy="36" r="24" /><path d="M40 12v48M16 36h48M23 19l34 34M57 19 23 53M40 36 26 74M40 36l14 38M20 74h40" /></>}
+  {tipo === 'acuatico' && <><path d="M12 10v44M12 14c26 0 14 22 34 22 10 0 14 6 14 14" /><path d="M4 62c6-6 12-6 18 0s12 6 18 0 12-6 18 0 12 6 18 0M4 74c6-6 12-6 18 0s12 6 18 0 12-6 18 0 12 6 18 0" /></>}
+</svg>

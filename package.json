@@ -1,0 +1,21 @@
+{
+  "name": "planeandoparques",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test pruebas/*.test.js",
+    "comprobar": "npm test && npm run build && node pruebas/web.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
+    "@fontsource-variable/gabarito": "^6.0.0",
+    "astro": "^7.5.3"
+  }
+}

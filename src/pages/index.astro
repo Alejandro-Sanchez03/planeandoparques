@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Calculadora from '../components/Calculadora.astro';
+import Tarjetas from '../components/Tarjetas.astro';
+import { configuracion as c, origen, base } from '../../configuracion.mjs';
+const descripcion = 'Suma entradas, parking, comida, transporte y hotel, y descubre cuánto os cuesta de verdad un día en un parque de España o Europa.';
+
+// Vagones colocados sobre la vía: se recorre la curva de subida y se pone uno cada 58 puntos.
+const [a, b, d, e] = [[700, 130], [850, 130], [900, 60], [1040, 60]];
+const punto = (t) => [0, 1].map((i) => (1 - t) ** 3 * a[i] + 3 * (1 - t) ** 2 * t * b[i] + 3 * (1 - t) * t ** 2 * d[i] + t ** 3 * e[i]);
+const vagones = [];
+let recorrido = 0;
+for (let t = 0.3, antes = punto(0.3); vagones.length < 4 && t < 1; t += 0.002) {
+  const ahora = punto(t);
+  recorrido += Math.hypot(ahora[0] - antes[0], ahora[1] - antes[1]);
+  if (recorrido > 0 && recorrido >= vagones.length * 58) vagones.push({ x: ahora[0], y: ahora[1], giro: (Math.atan2(ahora[1] - antes[1], ahora[0] - antes[0]) * 180) / Math.PI });
+  antes = ahora;
+}
+---
+<Base titulo={`${c.eslogan} | ${c.nombre}`} descripcion={descripcion}
+  datos={[{ '@type': 'WebSite', name: c.nombre, url: origen + base, inLanguage: 'es', description: descripcion }]}>
+  <section class="portada sobre-naranja">
+    <div class="ancho">
+      <h1>{c.eslogan}</h1>
+      <p>La entrada es solo el principio. Suma parking, comida, viaje y hotel antes de salir de casa.</p>
+    </div>
+    <svg class="via" viewBox="0 0 1440 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path class="suelo" d="M0 140C180 140 200 20 360 20s190 110 340 110S900 60 1040 60s180 90 400 70V175H0Z" />
+      <path class="rail" d="M0 140C180 140 200 20 360 20s190 110 340 110S900 60 1040 60s180 90 400 70" />
+      {vagones.map((v) => (
+        <g transform={`translate(${v.x.toFixed(1)} ${v.y.toFixed(1)}) rotate(${v.giro.toFixed(1)})`}>
+          <circle class="cabeza" cx="-10" cy="-44" r="8" /><circle class="cabeza" cx="13" cy="-44" r="8" />
+          <path class="vagon" d="M-25-34h50v14a12 12 0 0 1-12 12h-26a12 12 0 0 1-12-12Z" />
+        </g>
+      ))}
+    </svg>
+  </section>
+  <div class="ancho calculo"><h2 class="oculto-visual">Calculadora</h2><Calculadora /></div>
+  <section class="ancho seccion" id="parques">
+    <h2>Elige tu parque</h2>
+    <Tarjetas />
+  </section>
+</Base>
+<style>
+  .portada { background: var(--naranja); color: var(--tinta-fija); padding-top: clamp(1rem, 2.5vw, 2rem); }
+  .portada .ancho { display: grid; gap: 1rem; }
+  .portada h1 { max-width: 17ch; }
+  .portada p { font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem); max-width: 34ch; line-height: 1.4; }
+  .via { display: block; width: 100%; height: clamp(105px, 12vw, 200px); margin: -.5rem 0 -1px; overflow: visible; }
+  .suelo { fill: var(--fondo); }
+  .rail { fill: none; stroke: var(--tinta-fija); stroke-width: 7; vector-effect: non-scaling-stroke; }
+  .portada { overflow: hidden; }
+  .vagon { fill: #fff; stroke: var(--tinta-fija); stroke-width: 5; stroke-linejoin: round; }
+  .cabeza { fill: var(--tinta-fija); }
+  @media (prefers-color-scheme: dark) { .rail { stroke: #fff; } }
+  .calculo { padding-top: .75rem; }
+  #parques { scroll-margin-top: 0; }
+</style>

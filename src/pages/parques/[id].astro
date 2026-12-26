@@ -1,0 +1,94 @@
+---
+import Base from '../../layouts/Base.astro';
+import Calculadora from '../../components/Calculadora.astro';
+import BotonEntradas from '../../components/BotonEntradas.astro';
+import Dibujo from '../../components/Dibujo.astro';
+import { configuracion as c, origen } from '../../../configuracion.mjs';
+import { parques, TIPOS, CONSULTAR, lugar, ruta, origenPrecio, preguntas, sinConfirmar } from '../../lib/parques.js';
+import { euros } from '../../lib/calculo.js';
+
+export const getStaticPaths = () => parques.map((p) => ({ params: { id: p.id }, props: { p } }));
+const { p } = Astro.props;
+const faq = preguntas(p);
+const absoluta = (r) => new URL(r, origen).href;
+const descripcion = `Calcula cuánto cuesta un día en ${p.nombre}: ${p.precioAdulto == null ? 'entradas' : `entradas desde ${euros(p.precioAdulto)}`}, parking, comida, transporte y hotel. Con consejos y cómo llegar.`;
+const suyas = Object.values(import.meta.glob('../../guias/*.md', { eager: true })).filter((g) => g.frontmatter.parque === p.id);
+const datos = [
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: absoluta(ruta()) },
+    { '@type': 'ListItem', position: 2, name: p.nombre, item: absoluta(ruta(`parques/${p.id}/`)) }] },
+  { '@type': 'AmusementPark', name: p.nombre, url: p.webOficial, address: lugar(p), ...(p.precioAdulto != null && { priceRange: `Desde ${euros(p.precioAdulto)}` }) },
+  { '@type': 'FAQPage', mainEntity: faq.map((q) => ({ '@type': 'Question', name: q.pregunta, acceptedAnswer: { '@type': 'Answer', text: q.respuesta } })) },
+];
+---
+<Base titulo={`${p.nombre}: cuánto cuesta un día | ${c.nombre}`} descripcion={descripcion} datos={datos}>
+  <section class="cabecera sobre-naranja">
+    <div class="ancho">
+      <nav aria-label="Estás en"><a href={ruta()}>Inicio</a> <span aria-hidden="true">/</span> <span aria-current="page">{p.nombre}</span></nav>
+      <div class="titular"><div><h1>{p.nombre}</h1><p>{TIPOS[p.tipo]} · {lugar(p)}</p></div><Dibujo tipo={p.tipo} /></div>
+    </div>
+  </section>
+
+  <div class="ancho">
+    <section class="resumen" aria-label="Precios">
+      <dl>
+        <div class="grande"><dt>Entrada de adulto</dt>
+          {p.precioAdulto == null ? <dd>{CONSULTAR}</dd> : <dd><span class="desde">desde</span> {euros(p.precioAdulto)}<small>{origenPrecio(p)}.{sinConfirmar(p) && ' Sin confirmar en la web oficial.'}</small></dd>}</div>
+        <div><dt>Entrada de niño</dt><dd>{p.precioNino == null ? CONSULTAR : `desde ${euros(p.precioNino)}`}{p.edadesNino && <small>Niños {p.edadesNino}</small>}{p.precioNino != null && <small>{origenPrecio(p)}</small>}</dd></div>
+        <div><dt>Parking</dt><dd>{p.parking == null ? CONSULTAR : `desde ${euros(p.parking)}`}{p.parking != null && <small>{origenPrecio(p)}</small>}</dd></div>
+      </dl>
+      <BotonEntradas parque={p} />
+    </section>
+
+    <section class="bloque"><h2>Calcula vuestro día</h2><Calculadora elegido={p.id} /></section>
+
+    <div class="dos">
+      <section class="bloque"><h2>Temporada</h2>
+        {p.temporada ? <p>{p.temporada.texto} Fuente: <a href={p.temporada.enlace} rel="noopener">{p.temporada.fuente}</a>.</p> : null}
+        <p>Días y horarios: <a href={p.webOficial} rel="noopener">{CONSULTAR.toLowerCase()}</a>.</p>
+      </section>
+      <section class="bloque"><h2>Cómo llegar</h2>
+        {p.comoLlegar ? <dl class="llegar">{p.comoLlegar.map((m) => <div><dt>{m.medio}</dt><dd>{m.texto}</dd></div>)}</dl> : <p>{CONSULTAR}.</p>}
+      </section>
+    </div>
+
+    {p.consejos && <section class="bloque"><h2>Antes de ir</h2>
+      <ul class="consejos">{p.consejos.map((x) => <li><h3>{x.titulo}</h3><p>{x.texto}</p></li>)}</ul></section>}
+
+    <section class="bloque"><h2>Preguntas frecuentes</h2>
+      <div class="faq">{faq.map((q) => <details><summary>{q.pregunta}</summary><p>{q.respuesta}</p></details>)}</div></section>
+
+    {suyas.length > 0 && <section class="bloque"><h2>Guías de este parque</h2><ul>{suyas.map((g) => <li><a href={ruta(`guias/${g.file.split('/').pop().replace('.md', '')}/`)}>{g.frontmatter.titulo}</a></li>)}</ul></section>}
+
+    <section class="bloque final"><h2>¿Ya tenéis fecha?</h2><p>Mira el precio de vuestro día exacto y vuelve a la calculadora para ajustar el total.</p><BotonEntradas parque={p} /></section>
+  </div>
+</Base>
+<style>
+  .cabecera { background: var(--naranja); color: var(--tinta-fija); padding-block: .25rem 2.25rem; }
+  .cabecera nav a { color: inherit; display: inline-flex; min-height: 2.75rem; align-items: center; }
+  .titular { display: flex; justify-content: space-between; align-items: end; gap: 1rem; }
+  .titular :global(svg) { flex: none; width: clamp(72px, 14vw, 150px); height: auto; }
+  @media (max-width: 23rem) { .titular :global(svg) { display: none; } }
+  .titular p { font-size: 1.125rem; margin-top: .5rem; }
+  .resumen { padding-block: 2rem; display: grid; gap: 1.5rem; }
+  .resumen dl { margin: 0; display: grid; gap: 1.1rem; }
+  dt { font-weight: 600; } dd { margin: 0; }
+  .resumen dd { font: 700 1.2rem/1.3 var(--titulos); }
+  .resumen .grande dd { font-size: 3rem; line-height: 1.05; font-weight: 850; }
+  .desde { font-size: 1.25rem; font-weight: 600; }
+  .resumen small { display: block; font: 400 .9375rem/1.45 Atkinson, sans-serif; color: var(--suave); }
+  .bloque { padding-block: 1.75rem; display: grid; gap: 1.1rem; align-content: start; }
+  .llegar { margin: 0; display: grid; gap: .9rem; }
+  .consejos { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem 2.5rem; }
+  .consejos li { display: grid; gap: .35rem; align-content: start; }
+  .faq { border-top: 2px solid var(--borde); max-width: 48rem; }
+  details { border-bottom: 2px solid var(--borde); }
+  summary { min-height: 3.5rem; padding-block: .9rem; font: 700 1.125rem/1.35 var(--titulos); cursor: pointer; }
+  details p { padding-bottom: 1.1rem; }
+  .final { padding-bottom: 4rem; }
+  @media (min-width: 48rem) {
+    .resumen { grid-template-columns: 1fr auto; align-items: center; }
+    .resumen dl { grid-template-columns: 1.3fr 1fr 1fr; align-items: start; }
+    .dos, .consejos { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; }
+  }
+</style>

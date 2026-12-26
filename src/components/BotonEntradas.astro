@@ -1,0 +1,12 @@
+---
+// Botón de entradas: enlace de afiliado con aviso, o web oficial si no lo hay.
+const { parque: p } = Astro.props;
+const afiliado = p.enlaceAfiliado;
+---
+<div class="entradas">
+  <a class="boton" href={afiliado ?? p.webOficial} rel={afiliado ? 'sponsored noopener' : 'noopener'} target="_blank">
+    {afiliado ? 'Ver entradas' : 'Ir a la web oficial'}<span class="oculto-visual"> de {p.nombre} (se abre en otra pestaña)</span>
+  </a>
+  {afiliado && <p class="pequeno">Enlace de afiliado: si compras, recibimos una comisión y a ti te cuesta lo mismo.</p>}
+</div>
+<style>.entradas { display: grid; gap: .6rem; justify-items: start; }</style>

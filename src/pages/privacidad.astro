@@ -1,0 +1,20 @@
+---
+import Texto from '../layouts/Texto.astro';
+import Dato from '../components/Dato.astro';
+---
+<Texto borrador titulo="Privacidad" descripcion="Qué datos trata Planeando Parques: la calculadora funciona en tu dispositivo y no guarda lo que escribes.">
+  <h2>En pocas palabras</h2>
+  <p>No tenemos registro, formularios de contacto ni analítica. Lo que escribes en la calculadora se queda en tu dispositivo.</p>
+  <h2>Responsable</h2>
+  <p><Dato de="nombre" />. Contacto: <Dato de="email" />.</p>
+  <h2>La calculadora y los enlaces compartidos</h2>
+  <p>Al pulsar «Compartir», el parque, el número de personas y los importes se escriben dentro del propio enlace. No los recibimos ni los guardamos. Quien tenga el enlace podrá verlos.</p>
+  <h2>Alojamiento</h2>
+  <p>La web está alojada en GitHub Pages, un servicio de GitHub, Inc. (Estados Unidos). Al visitarla, GitHub puede registrar datos técnicos, como tu dirección IP, por motivos de seguridad. Más información en la <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">declaración de privacidad de GitHub</a>.</p>
+  <h2>Si nos escribes</h2>
+  <p>Usaremos tu correo solo para responderte. No lo cederemos a nadie, salvo obligación legal. <mark>[COMPLETAR: cuánto tiempo guardarás los correos]</mark></p>
+  <h2>Webs externas</h2>
+  <p>Al salir hacia la web de un parque o de un vendedor se aplica su propia política de privacidad.</p>
+  <h2>Tus derechos</h2>
+  <p>Puedes pedir acceso, rectificación, supresión, oposición, limitación o portabilidad de tus datos escribiendo al contacto indicado. También puedes reclamar ante la <a href="https://www.aepd.es/" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
+</Texto>

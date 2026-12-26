@@ -1,0 +1,382 @@
+[
+  {
+    "id": "portaventura",
+    "nombre": "PortAventura Park",
+    "ciudad": "Salou y Vila-seca",
+    "zona": "Tarragona",
+    "tipo": "tematico",
+    "precioAdulto": 42,
+    "precioNino": null,
+    "edadesNino": "de 4 a 10 años",
+    "parking": null,
+    "temporada": {
+      "texto": "La temporada 2027 empieza el 19 de febrero de 2027, según la prensa local. El calendario de días y horarios puede cambiar.",
+      "fuente": "Diari de Tarragona",
+      "enlace": "https://www.diaridetarragona.com/costa/276620/portaventura-comenzara-temporada-2027-19-febrero.html"
+    },
+    "webOficial": "https://www.portaventuraworld.com/",
+    "fuentePrecio": "Taquilla.com",
+    "fechaRevision": "2026-12",
+    "enlaceAfiliado": null,
+    "comoLlegar": [
+      {
+        "medio": "En coche",
+        "texto": "Por la autopista AP-7, salida 35. Desde ahí, sigue las señales hasta el aparcamiento."
+      },
+      {
+        "medio": "En tren",
+        "texto": "El parque tiene estación propia, llamada PortAventura, con trenes de Rodalies. Mira los horarios de vuelta antes de salir de casa."
+      },
+      {
+        "medio": "En avión",
+        "texto": "El aeropuerto de Reus es el más cercano. El de Barcelona queda bastante más lejos, así que cuenta también ese trayecto."
+      }
+    ],
+    "consejos": [
+      {
+        "titulo": "Pon la comida en el presupuesto",
+        "texto": "Las normas de 2025 del parque no permitían entrar con comida ni bebida de fuera. Comprueba si siguen igual y qué excepciones hay por alergias o bebés."
+      },
+      {
+        "titulo": "Mira el precio de tu día exacto",
+        "texto": "El «desde» es el precio más bajo encontrado. Tu fecha puede costar más, así que cámbialo en la calculadora cuando lo sepas."
+      },
+      {
+        "titulo": "Mide a los niños antes de ir",
+        "texto": "Algunas atracciones piden una altura mínima. Consulta la lista oficial con ellos y evitarás disgustos en la cola."
+      },
+      {
+        "titulo": "Comprueba qué parques incluye tu entrada",
+        "texto": "Ferrari Land y el parque acuático están al lado, pero son parques distintos. Este cálculo es solo para PortAventura Park."
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Puedo entrar con mi propia comida?",
+        "respuesta": "Las normas de la temporada 2025 no lo permitían. Consulta en la web oficial si siguen vigentes y qué excepciones hay."
+      },
+      {
+        "pregunta": "¿Qué días abre?",
+        "respuesta": "No abre todos los días del año. Consulta el calendario en la web oficial antes de comprar o reservar hotel."
+      }
+    ]
+  },
+  {
+    "id": "parque-warner",
+    "nombre": "Parque Warner Madrid",
+    "ciudad": "San Martín de la Vega",
+    "zona": "Madrid",
+    "tipo": "tematico",
+    "precioAdulto": 29.9,
+    "precioNino": null,
+    "edadesNino": "de 100 a 140 cm de altura",
+    "parking": null,
+    "temporada": null,
+    "webOficial": "https://www.parquewarner.com/",
+    "fuentePrecio": "Taquilla.com",
+    "fechaRevision": "2026-12",
+    "enlaceAfiliado": null,
+    "comoLlegar": [
+      {
+        "medio": "En coche",
+        "texto": "Por la autovía A-4 hasta la salida 22. Desde ahí, sigue las señales del parque."
+      },
+      {
+        "medio": "En tren y autobús",
+        "texto": "Tren de Cercanías C-3 hasta Pinto y, desde allí, autobús 413 hasta el parque. Comprueba el horario del último autobús de vuelta."
+      }
+    ],
+    "consejos": [
+      {
+        "titulo": "Mide a los niños en casa",
+        "texto": "Aquí el precio de niño depende de la altura, no de la edad. Un niño que pase de 140 cm paga como un adulto."
+      },
+      {
+        "titulo": "No confundas los dos parques",
+        "texto": "Parque Warner Beach, el parque acuático de al lado, tiene sus propias entradas. Este cálculo es solo para Parque Warner."
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Los más pequeños pagan?",
+        "respuesta": "Según Taquilla.com, los niños que miden menos de un metro entran gratis. Confírmalo en la web oficial."
+      }
+    ]
+  },
+  {
+    "id": "puy-du-fou",
+    "nombre": "Puy du Fou España",
+    "ciudad": "Toledo",
+    "zona": "Toledo",
+    "tipo": "tematico",
+    "precioAdulto": 20,
+    "precioNino": null,
+    "edadesNino": "de 3 a 13 años",
+    "parking": null,
+    "temporada": null,
+    "webOficial": "https://www.puydufou.com/espana/es",
+    "fuentePrecio": "Taquilla.com",
+    "fechaRevision": "2026-12",
+    "enlaceAfiliado": null,
+    "notaParking": "Varias webs hablan de aparcamiento gratuito en temporadas anteriores, pero no está confirmado.",
+    "comoLlegar": [
+      {
+        "medio": "En coche",
+        "texto": "Está a las afueras de Toledo. El acceso principal es por la carretera CM-40, salida 13."
+      },
+      {
+        "medio": "En tren",
+        "texto": "Hay trenes de Madrid a Toledo, pero el parque queda fuera de la ciudad. Cuenta también cómo irás desde la estación."
+      }
+    ],
+    "consejos": [
+      {
+        "titulo": "Comprueba qué entrada es el «desde»",
+        "texto": "El precio más bajo puede corresponder a una entrada o fecha concretas. Mira qué incluye antes de darlo por bueno para un día completo."
+      },
+      {
+        "titulo": "Decide si os quedáis por la noche",
+        "texto": "El gran espectáculo nocturno, El Sueño de Toledo, se vende aparte del parque de día. Si queréis verlo, suma esa entrada y quizá una noche de hotel."
+      },
+      {
+        "titulo": "Organiza el día por horarios",
+        "texto": "Aquí lo principal son los espectáculos, no las montañas rusas. Mira el programa de tu fecha para encajar los que más os interesen."
+      }
+    ],
+    "preguntas": []
+  },
+  {
+    "id": "parque-atracciones-madrid",
+    "nombre": "Parque de Atracciones de Madrid",
+    "ciudad": "Madrid",
+    "zona": "Madrid",
+    "tipo": "atracciones",
+    "precioAdulto": 19.9,
+    "precioNino": null,
+    "edadesNino": "de 100 a 140 cm de altura",
+    "parking": null,
+    "temporada": null,
+    "webOficial": "https://www.parquedeatracciones.es/",
+    "fuentePrecio": "Taquilla.com",
+    "fechaRevision": "2026-12",
+    "enlaceAfiliado": null,
+    "notaParking": "Según Taquilla.com es gratuito y compartido con el Zoo, pero no está confirmado.",
+    "comoLlegar": [
+      {
+        "medio": "En metro",
+        "texto": "Línea 10, estación Batán. La salida queda junto a la entrada del parque."
+      },
+      {
+        "medio": "En coche",
+        "texto": "Por la carretera de Extremadura (A-5), siguiendo las señales del Parque de Atracciones."
+      },
+      {
+        "medio": "En autobús",
+        "texto": "Las líneas 33 y 65 de la EMT llegan a la zona. Comprueba el recorrido del día."
+      }
+    ],
+    "consejos": [
+      {
+        "titulo": "Valora ir en metro",
+        "texto": "Si vivís en Madrid o dormís allí, el metro os deja casi en la puerta. Pon el coste de los billetes en «Transporte»."
+      },
+      {
+        "titulo": "Mide a los niños en casa",
+        "texto": "El precio de niño depende de la altura, no de la edad. A partir de 140 cm se paga como adulto."
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Los más pequeños pagan?",
+        "respuesta": "Según Taquilla.com, los niños que miden menos de un metro entran gratis. Confírmalo en la web oficial."
+      }
+    ]
+  },
+  {
+    "id": "disneyland-paris",
+    "nombre": "Disneyland Paris",
+    "ciudad": "Marne-la-Vallée",
+    "zona": "Francia",
+    "tipo": "tematico",
+    "precioAdulto": 83,
+    "precioNino": null,
+    "edadesNino": "de 3 a 11 años",
+    "parking": null,
+    "temporada": null,
+    "webOficial": "https://www.disneylandparis.com/es-es/",
+    "fuentePrecio": "Taquilla.com",
+    "fechaRevision": "2026-12",
+    "enlaceAfiliado": null,
+    "comoLlegar": [
+      {
+        "medio": "En tren desde París",
+        "texto": "Línea A del RER hasta la última parada, Marne-la-Vallée / Chessy. La estación está junto a la entrada."
+      },
+      {
+        "medio": "En tren de alta velocidad",
+        "texto": "A esa misma estación llegan también trenes de alta velocidad desde otras ciudades."
+      },
+      {
+        "medio": "En avión",
+        "texto": "Los aeropuertos más habituales son Charles de Gaulle y Orly. Suma el traslado hasta el parque, que para una familia no es poca cosa."
+      }
+    ],
+    "consejos": [
+      {
+        "titulo": "Suma el viaje completo",
+        "texto": "Desde España, el avión o el tren y el hotel suelen pesar más que la entrada. Ponlos en la calculadora antes de decidir."
+      },
+      {
+        "titulo": "¿Un parque o dos?",
+        "texto": "Hay dos parques, uno al lado del otro. Mira si tu entrada sirve para uno o para ambos, porque el precio cambia."
+      },
+      {
+        "titulo": "El precio depende de la fecha",
+        "texto": "La misma entrada cuesta distinto según el día. Compara varias fechas si podéis elegir."
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Los menores de 3 años pagan?",
+        "respuesta": "Según las webs de venta consultadas, los menores de 3 años entran gratis. Confírmalo en la web oficial."
+      }
+    ]
+  },
+  {
+    "id": "terra-mitica",
+    "nombre": "Terra Mítica",
+    "ciudad": "Benidorm",
+    "zona": "Alicante",
+    "tipo": "tematico",
+    "precioAdulto": null,
+    "precioNino": null,
+    "edadesNino": "de 4 a 12 años",
+    "parking": null,
+    "temporada": {
+      "texto": "En 2026 abrió del 15 de mayo al 1 de noviembre. Sirve como referencia: las fechas de 2027 pueden ser otras.",
+      "fuente": "Taquilla.com",
+      "enlace": "https://www.taquilla.com/entradas/terra-mitica"
+    },
+    "webOficial": "https://www.terramiticapark.com/",
+    "fuentePrecio": null,
+    "fechaRevision": null,
+    "enlaceAfiliado": null,
+    "comoLlegar": [
+      {
+        "medio": "En coche",
+        "texto": "Por la autopista AP-7, salida 65A, que lleva directamente al parque."
+      },
+      {
+        "medio": "En autobús",
+        "texto": "Hay autobuses urbanos desde Benidorm. Consulta la línea y los horarios antes de salir."
+      },
+      {
+        "medio": "En avión",
+        "texto": "El aeropuerto más cercano es el de Alicante-Elche."
+      }
+    ],
+    "consejos": [
+      {
+        "titulo": "Mira el calendario antes de reservar",
+        "texto": "No abre todo el año. Si vas en primavera u otoño, comprueba que tu día está abierto antes de pagar el hotel."
+      },
+      {
+        "titulo": "Compara con las entradas combinadas",
+        "texto": "Terra Mítica, Aqualandia y Mundomar comparten tienda de entradas. Si vais a visitar más de uno, mira si os compensa una combinada."
+      }
+    ],
+    "preguntas": []
+  },
+  {
+    "id": "aqualandia",
+    "nombre": "Aqualandia",
+    "ciudad": "Benidorm",
+    "zona": "Alicante",
+    "tipo": "acuatico",
+    "precioAdulto": null,
+    "precioNino": null,
+    "edadesNino": "de 4 a 12 años",
+    "parking": null,
+    "temporada": {
+      "texto": "En 2026 abrió del 23 de mayo al 27 de septiembre. Sirve como referencia: las fechas de 2027 pueden ser otras.",
+      "fuente": "Taquilla.com",
+      "enlace": "https://www.taquilla.com/entradas/aqualandia-benidorm"
+    },
+    "webOficial": "https://www.aqualandiabenidorm.com/",
+    "fuentePrecio": null,
+    "fechaRevision": null,
+    "enlaceAfiliado": null,
+    "notaParking": "Según Taquilla.com es gratuito, pero no está confirmado.",
+    "comoLlegar": [
+      {
+        "medio": "En coche",
+        "texto": "Por la autopista AP-7, salida Benidorm Levante."
+      },
+      {
+        "medio": "Desde Benidorm",
+        "texto": "El parque está a pocos minutos en coche del centro. También se puede ir en autobús urbano; consulta la línea."
+      }
+    ],
+    "consejos": [
+      {
+        "titulo": "Es un plan solo de verano",
+        "texto": "Al ser un parque acuático, cierra buena parte del año. Comprueba las fechas antes de organizar el viaje."
+      },
+      {
+        "titulo": "Cuenta los extras",
+        "texto": "En un parque acuático es fácil gastar en taquilla para guardar cosas, hamaca o comida. Mira qué se cobra aparte y añádelo."
+      },
+      {
+        "titulo": "Revisa las alturas",
+        "texto": "Varios toboganes tienen límites de edad o altura. Consulta la lista oficial si vais con niños."
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Los menores de 4 años pagan?",
+        "respuesta": "La tienda oficial de entradas indica que entran gratis acompañados de un adulto. Confírmalo antes de ir."
+      }
+    ]
+  },
+  {
+    "id": "oasys-minihollywood",
+    "nombre": "Oasys MiniHollywood",
+    "ciudad": "Tabernas",
+    "zona": "Almería",
+    "tipo": "tematico",
+    "precioAdulto": null,
+    "precioNino": null,
+    "edadesNino": "de 4 a 12 años",
+    "parking": null,
+    "temporada": null,
+    "webOficial": "https://oasysparquetematico.com/",
+    "fuentePrecio": null,
+    "fechaRevision": null,
+    "enlaceAfiliado": null,
+    "comoLlegar": [
+      {
+        "medio": "En coche",
+        "texto": "Está en la carretera N-340a, kilómetro 464, en Tabernas. Desde la A-92, toma la salida 376."
+      },
+      {
+        "medio": "En autobús",
+        "texto": "Hay autobuses de Almería a Tabernas que pasan por la entrada. Hay pocos, así que mira bien la vuelta."
+      }
+    ],
+    "consejos": [
+      {
+        "titulo": "Son varias visitas en una",
+        "texto": "Reúne un poblado del Oeste con espectáculos, una reserva de animales y una zona de piscinas en verano. Mira qué estará abierto en tu fecha."
+      },
+      {
+        "titulo": "Prepárate para el desierto",
+        "texto": "En verano el calor aprieta y hay bastante zona al aire libre. Lleva gorra, protección solar y calzado cómodo."
+      },
+      {
+        "titulo": "Consulta la hora de los espectáculos",
+        "texto": "Los horarios pueden cambiar sin aviso. Compruébalos el mismo día para no perderte el del Oeste."
+      }
+    ],
+    "preguntas": []
+  }
+]
