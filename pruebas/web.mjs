@@ -1,6 +1,6 @@
 // Revisa la web ya generada (carpeta dist): enlaces internos, títulos y avisos.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { base, origen, tieneDominio } from '../configuracion.mjs';
+import { base, origen, configuracion } from '../configuracion.mjs';
 
 const fallos = [];
 const paginas = readdirSync('dist', { recursive: true }).filter((f) => f.endsWith('.html'));
@@ -33,7 +33,7 @@ for (const f of paginas) {
   for (const [img] of html.matchAll(/<img\b[^>]*>/g)) if (!/ alt="/.test(img)) mal('imagen sin texto alternativo');
   if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) mal('debe haber un único h1');
   if (!html.includes(`rel="canonical" href="${origen}${base}`)) mal('canonical incorrecta');
-  if (!tieneDominio && !html.includes('content="noindex"')) mal('falta noindex');
+  if (!configuracion.visibleEnGoogle && !html.includes('content="noindex"')) mal('falta noindex');
   for (const [, j] of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) JSON.parse(j);
 }
 if (fallos.length) { console.error(fallos.join('\n')); process.exit(1); }

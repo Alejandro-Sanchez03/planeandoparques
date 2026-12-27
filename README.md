@@ -66,7 +66,7 @@ Los enlaces de la barra de arriba están en `src/layouts/Base.astro`, en la list
 
 Hasta que no hagas el paso 3, no se publica nada.
 
-La web estará en `https://alejandro-sanchez03.github.io/planeandoparques/`. Google no la mostrará hasta que actives el dominio.
+La web estará en `https://alejandro-sanchez03.github.io/planeandoparques/`. Google no la mostrará hasta que lo actives en `configuracion.mjs` (`visibleEnGoogle`).
 
 ## Conectar el dominio planeandoparques.es
 
@@ -79,7 +79,9 @@ La web estará en `https://alejandro-sanchez03.github.io/planeandoparques/`. Goo
    dominio: 'planeandoparques.es',
    ```
 
-Con ese último cambio, las direcciones se actualizan y Google ya puede mostrar la web. Después, da de alta `https://planeandoparques.es/sitemap.xml` en Google Search Console.
+Con ese último cambio se actualizan las direcciones. Haz los pasos 3 y 4 seguidos: entre uno y otro la web se ve mal.
+
+Google seguirá sin mostrarla hasta que los textos legales estén completos y pongas `visibleEnGoogle: true` en el mismo archivo. Entonces, da de alta `https://planeandoparques.es/sitemap.xml` en Google Search Console.
 
 ## Antes de publicar: textos legales
 

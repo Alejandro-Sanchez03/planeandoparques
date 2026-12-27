@@ -10,9 +10,12 @@ export const configuracion = {
   usuarioGithub: 'Alejandro-Sanchez03',
   repositorio: 'planeandoparques',
 
-  // Déjalo vacío ('') mientras no tengas dominio.
-  // Cuando lo compres y lo conectes, escribe: 'planeandoparques.es'
-  dominio: '',
+  // Dominio propio. Vacío ('') para volver a la dirección de GitHub Pages.
+  dominio: 'planeandoparques.es',
+
+  // Google no muestra la web mientras diga false.
+  // Cámbialo a true cuando los textos legales estén completos y revisados.
+  visibleEnGoogle: false,
 
   // Tus datos para las páginas legales. Escríbelos aquí una sola vez.
   // Lo que siga diciendo [COMPLETAR] se verá resaltado en la web.
