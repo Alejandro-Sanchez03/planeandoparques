@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Foto from '../../components/Foto.astro';
+import bocadillos from '../../assets/fotos/bocadillos.jpg';
 import Calculadora from '../../components/Calculadora.astro';
 import BotonEntradas from '../../components/BotonEntradas.astro';
 import { configuracion as c, origen } from '../../../configuracion.mjs';
@@ -25,11 +27,14 @@ const datos = [
 ---
 <Base titulo={`${titulo} | ${c.nombre}`} descripcion={descripcion} datos={datos}>
   <section class="cabecera-pagina">
-    <div class="ancho">
+    <div class="ancho con-foto">
+      <div>
       <nav class="migas" aria-label="Estás en"><a href={ruta()}>Inicio</a><span aria-hidden="true">/</span><a href={ruta('guias/')}>Guías</a></nav>
       <p class="eyebrow">Guía · publicada el {fecha(dia)}</p>
       <h1>{titulo}</h1>
       <p class="lead">{descripcion}</p>
+      </div>
+      <Foto src={bocadillos} alt="Sándwiches variados sobre un fondo amarillo" />
     </div>
   </section>
   <article class="ancho guia-cuerpo">

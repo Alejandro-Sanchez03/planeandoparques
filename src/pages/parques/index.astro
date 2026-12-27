@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Foto from '../../components/Foto.astro';
+import montana from '../../assets/fotos/montana-rusa.jpg';
 import Tarjetas from '../../components/Tarjetas.astro';
 import Icono from '../../components/Icono.astro';
 import { configuracion as c } from '../../../configuracion.mjs';
@@ -30,13 +32,16 @@ const resumen = (a, b) => {
 ---
 <Base titulo={`Comparador de entradas de parques: dónde sale más barata | ${c.nombre}`} descripcion="Compara lo que cuesta la entrada de cada parque en su web oficial y en los vendedores, y mira dónde sale más barata.">
   <section class="cabecera-pagina">
-    <div class="ancho">
+    <div class="ancho con-foto">
+      <div>
       <nav class="migas" aria-label="Estás en">
         <a href={ruta()}>Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Comparador</span>
       </nav>
       <p class="eyebrow">Comparador de entradas</p>
       <h1>Dónde sale más barata la entrada de cada parque</h1>
       <p class="lead">Comparamos los precios «desde» de la entrada de un día en la web oficial y en los vendedores. Cada parque indica dónde está lo más barato y cuándo se revisó. Si no tenemos un precio fiable, lo decimos.</p>
+      </div>
+      <Foto src={montana} alt="Tren de una montaña rusa sobre un cielo azul" />
     </div>
   </section>
 

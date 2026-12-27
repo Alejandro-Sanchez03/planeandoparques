@@ -1,0 +1,10 @@
+---
+// Foto decorativa de cabecera. Astro genera los tamaños y el formato ligero al construir la web.
+import { Image } from 'astro:assets';
+const { src, alt } = Astro.props;
+---
+<Image class="foto" src={src} alt={alt} widths={[400, 640, 900, 1200].filter((w) => w <= src.width)} sizes="(min-width: 78rem) 28rem, (min-width: 56rem) 38vw, 92vw" loading="eager" fetchpriority="high" />
+<style>
+  .foto { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border: 2px solid var(--regla); border-radius: 6px; }
+  @media (min-width: 56rem) { .foto { aspect-ratio: 3 / 2; } }
+</style>

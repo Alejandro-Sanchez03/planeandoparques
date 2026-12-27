@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import noria from '../assets/fotos/noria.jpg';
 import Icono from '../components/Icono.astro';
 import FilaParque from '../components/FilaParque.astro';
 import { configuracion as c, origen, base } from '../../configuracion.mjs';
@@ -48,12 +50,15 @@ const tiles = [
           <li><Icono nombre="check" tamano={18} /> Web independiente</li>
         </ul>
       </div>
+      <div class="escena">
+      <Foto src={noria} alt="Noria a contraluz con el sol detrás" />
       <aside class="tique" aria-label="Ejemplo de cálculo">
         <p class="eyebrow">Ejemplo</p>
         <p class="tique-titulo">Solo entradas: 2 adultos en {ejemplo.nombre}</p>
         <p class="tique-total"><small>desde</small> {euros(ejemplo.precioAdulto * 2)}</p>
         <p class="tique-nota">{euros(ejemplo.precioAdulto)} por adulto, precio «desde». {origenPrecio(ejemplo)}.</p>
       </aside>
+      </div>
     </div>
   </section>
 
@@ -145,7 +150,8 @@ const tiles = [
   .sellos { list-style: none; margin: 1.75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; font-weight: 600; color: var(--tinta); }
   .sellos li { display: inline-flex; align-items: center; gap: .45rem; }
   .sellos :global(.icono) { color: var(--naranja); }
-  .tique { justify-self: start; width: min(100%, 26rem); padding: 1.5rem 1.6rem; background: var(--tarjeta); border: 2px solid var(--regla); border-radius: 6px; box-shadow: 8px 8px 0 var(--naranja); }
+  .escena { max-width: 34rem; }
+  .tique { position: relative; width: min(100% - 2rem, 24rem); margin: -3.5rem 0 0 1rem; padding: 1.5rem 1.6rem; background: var(--tarjeta); border: 2px solid var(--regla); border-radius: 6px; box-shadow: 8px 8px 0 var(--naranja); }
   .tique .eyebrow { margin-bottom: .4rem; }
   .tique-titulo { font-weight: 700; }
   .tique-total { font: 700 3.2rem/1 var(--titulos); margin-top: .35rem; color: var(--tinta); }

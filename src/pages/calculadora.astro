@@ -1,14 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import mapa from '../assets/fotos/mapa.jpg';
 import Calculadora from '../components/Calculadora.astro';
 import { configuracion as c } from '../../configuracion.mjs';
 ---
 <Base titulo={`Calculadora de tu día de parque | ${c.nombre}`} descripcion="Calcula el coste de tu día en un parque: entradas, parking, comida, transporte y hotel. Con total y precio por persona.">
   <section class="cabecera-pagina">
-    <div class="ancho">
+    <div class="ancho con-foto">
+      <div>
       <p class="eyebrow">Calculadora</p>
       <h1>Calcula cuánto cuesta tu día</h1>
       <p class="lead">Elige el parque, cuenta quién va y añade los gastos que tengas previstos. El total se actualiza según escribes.</p>
+      </div>
+      <Foto src={mapa} alt="Mapa antiguo abierto sobre una mesa, con una brújula" />
     </div>
   </section>
   <section class="seccion">
