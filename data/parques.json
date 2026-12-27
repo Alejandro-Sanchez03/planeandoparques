@@ -20,17 +20,17 @@
         "enlace": "https://www.portaventuraworld.com/entradas/portaventura",
         "precioAdulto": 50,
         "precioNino": 45,
-        "fecha": "2026-12-26",
+        "fecha": "2026-12-27",
         "nota": "Entrada de 1 día al parque, precio online. Niño: de 4 a 10 años y mayores de 60."
       },
       {
         "vendedor": "Taquilla.com",
         "tipo": "vendedor",
         "enlace": "https://www.taquilla.com/entradas/portaventura-park",
-        "precioAdulto": 26,
-        "precioNino": 22.75,
-        "fecha": "2026-12-26",
-        "nota": "Precio online «desde» de su tabla de 2026. En taquilla cuesta 68 €. Otra tarjeta suya, con fecha cerrada, marca 50,40 €."
+        "precioAdulto": 50.4,
+        "precioNino": 45,
+        "fecha": "2026-12-27",
+        "nota": "Entrada de 1 día con fecha cerrada, sin cambios ni anulaciones. Niño: de 4 a 10 años."
       }
     ],
     "comoLlegar": [
@@ -90,29 +90,29 @@
       {
         "vendedor": "Parque Warner",
         "tipo": "oficial",
-        "enlace": "https://www.parquewarner.com/comprar-entradas/entradas",
+        "enlace": "https://www.parquewarner.com/horarios-y-precios/precios",
         "precioAdulto": 32.9,
-        "precioNino": null,
-        "fecha": "2026-12-26",
-        "nota": "Muestra «Entrada online desde 32,90 €» y no indica precio de niño."
+        "precioNino": 32.9,
+        "fecha": "2026-12-27",
+        "nota": "Precio online más bajo con fecha elegida. Niño: de 100 a 140 cm. En taquilla: 62,90 € (adulto) y 56,90 € (niño)."
       },
       {
         "vendedor": "Taquilla.com",
         "tipo": "vendedor",
         "enlace": "https://www.taquilla.com/entradas/parque-warner-madrid",
-        "precioAdulto": 32.9,
-        "precioNino": 32.9,
-        "fecha": "2026-12-26",
-        "nota": "Adulto de más de 140 cm e infantil de 100 a 140 cm."
+        "precioAdulto": 42.9,
+        "precioNino": 37.9,
+        "fecha": "2026-12-27",
+        "nota": "Entrada de 1 día, oferta hasta el 31 de diciembre de 2026. Adulto de más de 140 cm y niño de 100 a 140 cm."
       },
       {
         "vendedor": "Carrefour Viajes",
         "tipo": "vendedor",
         "enlace": "https://www.viajes.carrefour.es/entradas/parque-warner",
-        "precioAdulto": 52.9,
-        "precioNino": 48.9,
-        "fecha": "2026-12-26",
-        "nota": "Tarifa según disponibilidad de fechas. Niño: entrada junior."
+        "precioAdulto": 32.9,
+        "precioNino": 32.9,
+        "fecha": "2026-12-27",
+        "nota": "Precio de los días más baratos, que son pocos. Muchos otros días cuesta 39,90 € (adulto) y 36,90 € (niño). Niño: entrada junior."
       }
     ],
     "comoLlegar": [
@@ -156,20 +156,20 @@
       {
         "vendedor": "Puy du Fou",
         "tipo": "oficial",
-        "enlace": "https://www.puydufou.com/espana/es",
-        "precioAdulto": null,
-        "precioNino": null,
-        "fecha": "2026-12-26",
-        "nota": "La web oficial anuncia «desde 27 €» sin detallar el tipo de entrada. No lo comparamos todavía."
+        "enlace": "https://entradas.puydufouespana.com/es",
+        "precioAdulto": 33,
+        "precioNino": 27,
+        "fecha": "2026-12-27",
+        "nota": "Entrada de 1 día al parque para la temporada 2027, en las fechas más baratas. No incluye el espectáculo nocturno. En otras fechas: 39 € (adulto) y 32 € (niño)."
       },
       {
         "vendedor": "Taquilla.com",
         "tipo": "vendedor",
         "enlace": "https://www.taquilla.com/entradas/puy-du-fou-espana",
-        "precioAdulto": 34,
-        "precioNino": 28,
-        "fecha": "2026-12-26",
-        "nota": "Compra con antelación. En taquilla del parque cuesta 42 € (adulto) y 34 € (niño de 3 a 13 años)."
+        "precioAdulto": 33,
+        "precioNino": 27,
+        "fecha": "2026-12-27",
+        "nota": "Entrada de 1 día al parque. No incluye el espectáculo nocturno. Niño: de 3 a 13 años."
       }
     ],
     "notaParking": "Varias webs hablan de aparcamiento gratuito en temporadas anteriores, pero no está confirmado.",
@@ -213,29 +213,29 @@
       {
         "vendedor": "Parque de Atracciones de Madrid",
         "tipo": "oficial",
-        "enlace": "https://www.parquedeatracciones.es/comprar-entradas/entradas",
-        "precioAdulto": null,
-        "precioNino": null,
-        "fecha": "2026-12-26",
-        "nota": "Anuncia entradas desde 22,90 € por Navidad, sin detallar el tipo de entrada. No lo comparamos."
+        "enlace": "https://www.parquedeatracciones.es/horarios-y-precios/precios",
+        "precioAdulto": 23.9,
+        "precioNino": 23.9,
+        "fecha": "2026-12-27",
+        "nota": "Precio online más bajo con fecha elegida. Niño: de 100 a 140 cm. En taquilla: 44,90 € (adulto) y 35,90 € (niño)."
       },
       {
         "vendedor": "Taquilla.com",
         "tipo": "vendedor",
         "enlace": "https://www.taquilla.com/entradas/parque-de-atracciones-de-madrid",
-        "precioAdulto": 26.34,
+        "precioAdulto": 23.9,
         "precioNino": 23.9,
-        "fecha": "2026-12-26",
-        "nota": "Precio online de la entrada general (+140 cm) e infantil (100 a 140 cm). Hasta el 31 de diciembre de 2026, una oferta deja la entrada de adulto en 23,90 €."
+        "fecha": "2026-12-27",
+        "nota": "Entrada de 1 día, oferta hasta el 31 de diciembre de 2026. Adulto de más de 140 cm y niño de 100 a 140 cm."
       },
       {
         "vendedor": "Carrefour Viajes",
         "tipo": "vendedor",
         "enlace": "https://www.viajes.carrefour.es/entradas/parque-de-atracciones-madrid",
-        "precioAdulto": 35.9,
-        "precioNino": 29.9,
-        "fecha": "2026-12-26",
-        "nota": "Tarifa según disponibilidad de fechas. Niño: entrada junior."
+        "precioAdulto": 24.9,
+        "precioNino": 23.9,
+        "fecha": "2026-12-27",
+        "nota": "Precio más bajo en las fechas que hemos mirado. Cambia según el día. Niño: entrada junior."
       }
     ],
     "notaParking": "Según Taquilla.com es gratuito y compartido con el Zoo, pero no está confirmado.",
@@ -287,17 +287,17 @@
         "enlace": "https://www.disneylandparis.com/es-es/",
         "precioAdulto": null,
         "precioNino": null,
-        "fecha": "2026-12-26",
+        "fecha": "2026-12-27",
         "nota": "No hemos podido verificar el precio en la web oficial."
       },
       {
         "vendedor": "Taquilla.com",
         "tipo": "vendedor",
         "enlace": "https://www.taquilla.com/entradas/disneyland-paris",
-        "precioAdulto": 84,
-        "precioNino": 79,
-        "fecha": "2026-12-26",
-        "nota": "Entrada de 1 día para los 2 parques. Adulto de 12 años o más y niño de 3 a 11. El precio cambia según la fecha y la temporada."
+        "precioAdulto": 90,
+        "precioNino": 86,
+        "fecha": "2026-12-27",
+        "nota": "Entrada de 1 día para los 2 parques, con fecha cerrada. Adulto de 12 años o más y niño de 3 a 11. El precio cambia según la fecha."
       }
     ],
     "comoLlegar": [
@@ -353,11 +353,11 @@
       {
         "vendedor": "Terra Mítica",
         "tipo": "oficial",
-        "enlace": "https://www.terramiticapark.com/",
-        "precioAdulto": null,
-        "precioNino": null,
-        "fecha": "2026-12-26",
-        "nota": "No hemos podido verificar el precio en la web oficial."
+        "enlace": "https://www.terramiticabenidorm.com/tarifas/",
+        "precioAdulto": 35,
+        "precioNino": 30,
+        "fecha": "2026-12-27",
+        "nota": "Precio online en tarifa baja. En tarifa media y alta sube hasta 45 € (adulto) y 39 € (niño). En taquilla, desde 41 € y 35 €."
       },
       {
         "vendedor": "Taquilla.com",
@@ -365,8 +365,8 @@
         "enlace": "https://www.taquilla.com/entradas/terra-mitica",
         "precioAdulto": 35,
         "precioNino": 30,
-        "fecha": "2026-12-26",
-        "nota": "Entrada de 1 día de la temporada 2026 (adulto de 13 a 64 años, niño de 4 a 12). Para 2027 no hemos podido leer el precio."
+        "fecha": "2026-12-27",
+        "nota": "Entrada de 1 día para 2027. Adulto de 13 a 64 años y niño de 4 a 12. Sin cambios ni anulaciones."
       }
     ],
     "comoLlegar": [
@@ -416,7 +416,7 @@
         "enlace": "https://www.aqualandiabenidorm.com/prepara-tu-visita/tarifas/",
         "precioAdulto": 35,
         "precioNino": 28,
-        "fecha": "2026-12-26",
+        "fecha": "2026-12-27",
         "nota": "Precio online de la entrada de 1 día. Junior de 4 a 12 años y senior a partir de 65. En taquilla: 41 € (adulto) y 33 € (junior o senior)."
       },
       {
@@ -425,8 +425,8 @@
         "enlace": "https://www.taquilla.com/entradas/aqualandia-benidorm",
         "precioAdulto": 35,
         "precioNino": 28,
-        "fecha": "2026-12-26",
-        "nota": "Entrada de 1 día de 2026. Junior de 5 a 12 años y senior de más de 65. No comparamos las entradas de tarde."
+        "fecha": "2026-12-27",
+        "nota": "Entrada de 1 día. Niño de 4 a 12 años. No comparamos las entradas de tarde."
       }
     ],
     "notaParking": "Según Taquilla.com es gratuito, pero no está confirmado.",
@@ -476,19 +476,19 @@
         "vendedor": "Oasys Mini Hollywood",
         "tipo": "oficial",
         "enlace": "https://minihollywoodoasys.com/precios/",
-        "precioAdulto": null,
-        "precioNino": null,
-        "fecha": "2026-12-26",
-        "nota": "No hemos podido verificar el precio en la web oficial."
+        "precioAdulto": 27,
+        "precioNino": 17,
+        "fecha": "2026-12-27",
+        "nota": "Entrada comprada en la web y sin reembolso. Con reembolso cuesta 30 € (adulto) y 20 € (niño). Niño: de 4 a 12 años."
       },
       {
         "vendedor": "Taquilla.com",
         "tipo": "vendedor",
         "enlace": "https://www.taquilla.com/entradas/oasys-parque-tematico-mini-hollywood",
-        "precioAdulto": 28,
-        "precioNino": 18,
-        "fecha": "2026-12-26",
-        "nota": "Entrada general sin buffet. Niño de 4 a 12 años."
+        "precioAdulto": 30,
+        "precioNino": 20,
+        "fecha": "2026-12-27",
+        "nota": "Entrada general sin buffet. Admite cambios y anulación hasta 24 horas antes. Niño de 4 a 12 años."
       }
     ],
     "comoLlegar": [
