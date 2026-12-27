@@ -20,9 +20,9 @@ export const configuracion = {
   // Tus datos para las páginas legales. Escríbelos aquí una sola vez.
   // Lo que siga diciendo [COMPLETAR] se verá resaltado en la web.
   titular: {
-    nombre: '[COMPLETAR: tu nombre y apellidos o empresa]',
-    nif: '[COMPLETAR: tu NIF]',
-    direccion: '[COMPLETAR: tu dirección]',
+    nombre: 'Alejandro Sánchez Navarro',
+    nif: '50387927X',
+    direccion: 'Calle Poeta Leopoldo Panero, Alicante',
     email: 'planeandoparques@gmail.com',
   },
 };
