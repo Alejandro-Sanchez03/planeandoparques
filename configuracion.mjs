@@ -22,7 +22,7 @@ export const configuracion = {
   titular: {
     nombre: 'Alejandro Sánchez Navarro',
     nif: '50387927X',
-    direccion: 'Calle Poeta Leopoldo Panero, Alicante',
+    direccion: 'Calle Poeta Leopoldo Panero, 03011 Alicante (Alacant)',
     email: 'planeandoparques@gmail.com',
   },
 };
