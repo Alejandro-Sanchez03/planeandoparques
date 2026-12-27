@@ -20,7 +20,7 @@ export const configuracion = {
     nombre: '[COMPLETAR: tu nombre y apellidos o empresa]',
     nif: '[COMPLETAR: tu NIF]',
     direccion: '[COMPLETAR: tu dirección]',
-    email: '[COMPLETAR: tu correo de contacto]',
+    email: 'planeandoparques@gmail.com',
   },
 };
 
