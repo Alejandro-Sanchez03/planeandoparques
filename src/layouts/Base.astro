@@ -2,7 +2,6 @@
 import '../styles/global.css';
 import letraTitulos from '@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2?url';
 import letraTexto from '@fontsource/barlow/files/barlow-latin-400-normal.woff2?url';
-import Icono from '../components/Icono.astro';
 import { configuracion as c, tieneDominio, origen } from '../../configuracion.mjs';
 import { ruta } from '../lib/parques.js';
 
@@ -25,7 +24,8 @@ const anio = new Date().getFullYear();
     <meta name="description" content={descripcion} />
     {(!tieneDominio || ocultar) && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonica} />
-    <link rel="icon" href={ruta('icono.svg')} type="image/svg+xml" />
+    <link rel="icon" href={ruta('icono.png')} type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href={ruta('icono.png')} />
     {[letraTitulos, letraTexto].map((l) => <link rel="preload" href={l} as="font" type="font/woff2" crossorigin />)}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
@@ -46,7 +46,7 @@ const anio = new Date().getFullYear();
     <header class="cabecera-web">
       <div class="ancho barra">
         <a class="marca" href={ruta()}>
-          <span class="logo" aria-hidden="true"><Icono nombre="noria" tamano={22} /></span>
+          <img class="logo" src={ruta('logo.png')} alt="" width="256" height="256" />
           <span>{c.nombre}</span>
         </a>
         <a class="boton chico oscuro cta" href={ruta('calculadora/')}>Calcular<span class="mi-dia"> mi día</span></a>
@@ -60,7 +60,7 @@ const anio = new Date().getFullYear();
     <footer class="pie">
       <div class="ancho rejilla-pie">
         <div>
-          <p class="marca-pie">{c.nombre}</p>
+          <p class="marca-pie"><img src={ruta('logo.png')} alt="" width="256" height="256" />{c.nombre}</p>
           <p class="suave">Calcula el coste real de tu día de parque: entradas, parking, comida, viaje y hotel, sumados en un solo total.</p>
           <p class="suave pequeno">Web independiente. No pertenece a ningún parque ni tiene su respaldo. Los nombres de los parques son de sus dueños.</p>
         </div>
@@ -96,8 +96,10 @@ const anio = new Date().getFullYear();
   .cabecera-web { position: sticky; top: 0; z-index: 40; background: light-dark(#ffffff, #100e22); }
   .barra { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .6rem 1rem; padding-top: .7rem; }
   .marca { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; font: 700 1.5rem/1 var(--titulos); color: var(--tinta); text-decoration: none; white-space: nowrap; }
-  .logo { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: var(--radio); background: var(--naranja); color: var(--navy); }
+  .logo { flex: none; width: 2.6rem; height: 2.6rem; }
   .cta { white-space: nowrap; gap: 0; }
+  /* El espacio de «Calcular mi día» va como margen: dentro del botón, un espacio al inicio se pierde. */
+  .mi-dia { margin-left: .3em; }
   .pestanas { grid-column: 1 / -1; display: flex; gap: .25rem 1.4rem; overflow-x: auto; padding-bottom: .15rem; scrollbar-width: none; }
   .pestanas::-webkit-scrollbar { display: none; }
   .pestanas a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-bottom: .15rem; border-bottom: 4px solid transparent; font: 700 1.3rem/1 var(--titulos); color: var(--tinta); text-decoration: none; white-space: nowrap; }
@@ -110,7 +112,8 @@ const anio = new Date().getFullYear();
   .rejilla-pie a { display: inline-flex; align-items: center; min-height: 2.5rem; color: var(--tinta); text-decoration: none; }
   .rejilla-pie a:hover { text-decoration: underline; }
   .rejilla-pie p { margin-bottom: .6rem; }
-  .marca-pie { font: 700 1.5rem/1 var(--titulos); color: var(--tinta); }
+  .marca-pie { display: flex; align-items: center; gap: .6rem; font: 700 1.5rem/1 var(--titulos); color: var(--tinta); }
+  .marca-pie img { flex: none; width: 3rem; height: 3rem; }
   .legal { display: grid; gap: .3rem; margin-top: 2.5rem; padding-block: 1.5rem; border-top: 1px solid var(--borde); font-size: .95rem; color: var(--suave); }
   @media (min-width: 48rem) { .rejilla-pie { grid-template-columns: 2fr 1fr 1fr; } }
   @media (min-width: 56rem) {
