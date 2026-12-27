@@ -1,17 +1,124 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Tarjetas from '../../components/Tarjetas.astro';
+import Icono from '../../components/Icono.astro';
 import { configuracion as c } from '../../../configuracion.mjs';
+import { parques, ruta, lugar, origenPrecio, TIPOS, CONSULTAR } from '../../lib/parques.js';
+import { euros } from '../../lib/calculo.js';
+
+const ordenados = [...parques].sort((a, b) => (a.precioAdulto ?? Infinity) - (b.precioAdulto ?? Infinity));
+const buscar = (id) => parques.find((p) => p.id === id);
+// Parejas que suele haber dudas en medio. Los datos salen de cada ficha; no hay texto escrito a mano sobre los parques.
+const pares = [
+  ['portaventura', 'parque-warner'],
+  ['parque-warner', 'parque-atracciones-madrid'],
+  ['puy-du-fou', 'terra-mitica'],
+  ['disneyland-paris', 'portaventura'],
+  ['aqualandia', 'terra-mitica'],
+].map(([a, b]) => [buscar(a), buscar(b)]).filter(([a, b]) => a && b);
+
+const resumen = (a, b) => {
+  if (a.precioAdulto == null || b.precioAdulto == null) {
+    const falta = a.precioAdulto == null ? a : b;
+    return `No hay un precio fiable para comparar: consulta ${falta.nombre} en su web oficial.`;
+  }
+  const diferencia = Math.round(Math.abs(a.precioAdulto - b.precioAdulto) * 100) / 100;
+  if (diferencia === 0) return `En su precio más bajo, los dos cuestan lo mismo por adulto: ${euros(a.precioAdulto)}.`;
+  const barato = a.precioAdulto < b.precioAdulto ? a : b;
+  return `En su precio más bajo, ${barato.nombre} cuesta ${euros(diferencia)} menos por adulto.`;
+};
 ---
 <Base titulo={`Comparador de entradas de parques: dónde sale más barata | ${c.nombre}`} descripcion="Compara lo que cuesta la entrada de cada parque en su web oficial y en los vendedores, y mira dónde sale más barata.">
   <section class="cabecera-pagina">
     <div class="ancho">
+      <nav class="migas" aria-label="Estás en">
+        <a href={ruta()}>Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Comparador</span>
+      </nav>
       <p class="eyebrow">Comparador de entradas</p>
       <h1>Dónde sale más barata la entrada de cada parque</h1>
       <p class="lead">Comparamos los precios «desde» de la entrada de un día en la web oficial y en los vendedores. Cada parque indica dónde está lo más barato y cuándo se revisó. Si no tenemos un precio fiable, lo decimos.</p>
     </div>
   </section>
-  <section class="seccion">
-    <div class="ancho"><Tarjetas /></div>
+
+  <section class="seccion" aria-labelledby="lista-titulo">
+    <div class="ancho">
+      <div class="encabezado">
+        <h2 id="lista-titulo">Todos los parques que comparamos</h2>
+        <p class="suave">Ordenados por el precio «desde» de la entrada de adulto. La barra compara cada precio con el más alto de la lista.</p>
+      </div>
+      <Tarjetas />
+    </div>
+  </section>
+
+  <section class="seccion alterna" aria-labelledby="fichas-titulo">
+    <div class="ancho">
+      <div class="encabezado">
+        <h2 id="fichas-titulo">Fichas lado a lado</h2>
+        <p class="suave">Cada precio indica de qué web sale y cuándo se revisó. Un precio «Consultar» significa que no tenemos una cifra que podamos confirmar.</p>
+      </div>
+      <div class="tabla" role="group" aria-labelledby="fichas-titulo" tabindex="0">
+        <table>
+          <thead>
+            <tr><th scope="col">Parque</th><th scope="col">Tipo</th><th scope="col">Entrada de adulto</th><th scope="col">Entrada de niño</th><th scope="col">Parking</th></tr>
+          </thead>
+          <tbody>
+            {ordenados.map((p) => (
+              <tr>
+                <th scope="row"><a href={ruta(`parques/${p.id}/`)}>{p.nombre}</a><small>{lugar(p)}</small></th>
+                <td>{TIPOS[p.tipo]}</td>
+                <td>
+                  {p.precioAdulto == null ? CONSULTAR : <><strong>desde {euros(p.precioAdulto)}</strong><small>{origenPrecio(p)}</small></>}
+                </td>
+                <td>
+                  {p.precioNino == null ? CONSULTAR : <><strong>desde {euros(p.precioNino)}</strong><small>{origenPrecio(p)}</small></>}
+                </td>
+                <td>
+                  {p.parking == null ? CONSULTAR : <><strong>desde {euros(p.parking)}</strong></>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="dudas" aria-labelledby="dudas-titulo">
+    <div class="ancho">
+      <div class="encabezado">
+        <h2 id="dudas-titulo">¿Dudas entre dos?</h2>
+        <p class="suave">Dos parques que la gente suele comparar. Solo comparamos el precio de adulto más bajo que tenemos; el total de tu día depende de quién vaya.</p>
+      </div>
+      <ul class="rejilla-dos pares">
+        {pares.map(([a, b]) => (
+          <li class="tarjeta par">
+            <div class="par-lados">
+              {[a, b].map((p) => (
+                <div>
+                  <p class="etiqueta">{TIPOS[p.tipo]}</p>
+                  <h3><a href={ruta(`parques/${p.id}/`)}>{p.nombre}</a></h3>
+                  <p class="pequeno suave">{p.precioAdulto == null ? CONSULTAR : `desde ${euros(p.precioAdulto)} adulto, ${origenPrecio(p)}`}</p>
+                </div>
+              ))}
+            </div>
+            <p class="par-resumen"><Icono nombre="check" tamano={18} /> {resumen(a, b)}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
   </section>
 </Base>
+<style>
+  .pares { list-style: none; margin: 0; padding: 0; }
+  .par { display: grid; gap: 1rem; align-content: start; }
+  .par-lados { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+  .par-lados > div { display: grid; gap: .25rem; align-content: start; min-width: 0; }
+  .par h3 { font-size: 1.5rem; }
+  .par h3 a { color: var(--tinta); text-decoration: none; }
+  .par h3 a:hover { text-decoration: underline; }
+  .etiqueta { font: 700 .85rem/1.2 var(--titulos); letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+  .par-resumen { display: flex; gap: .5rem; align-items: start; padding-top: .9rem; border-top: 1px solid var(--borde); font-weight: 600; }
+  .par-resumen :global(.icono) { flex: none; margin-top: .2rem; color: var(--ahorro); }
+  .tabla th small, .tabla td small { margin-top: .15rem; }
+  .tabla th[scope="row"] small { font-weight: 400; }
+</style>

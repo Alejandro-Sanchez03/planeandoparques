@@ -1,0 +1,52 @@
+---
+// Una fila del comparador: nombre, precio «desde» de adulto con su fuente y fecha, y una barra proporcional al precio más alto.
+import Icono from './Icono.astro';
+import { ruta, lugar, fecha, sinConfirmar, CONSULTAR, TIPOS } from '../lib/parques.js';
+import { euros } from '../lib/calculo.js';
+
+const { p, maximo = 1 } = Astro.props;
+const dibujo = { tematico: 'castillo', atracciones: 'noria', acuatico: 'ola' }[p.tipo];
+const porcentaje = p.precioAdulto == null ? 0 : Math.max(4, Math.round((p.precioAdulto / maximo) * 100));
+---
+<article class="fila">
+  <span class={`tipo-icono ${p.tipo}`} aria-hidden="true"><Icono nombre={dibujo} tamano={26} /></span>
+  <div class="fila-texto">
+    <p class="etiqueta">{TIPOS[p.tipo]}</p>
+    <h3><a href={ruta(`parques/${p.id}/`)}>{p.nombre}</a></h3>
+    <p class="suave pequeno">{lugar(p)}</p>
+  </div>
+  <div class="fila-precio">
+    {p.precioAdulto == null
+      ? <p class="sin-precio">{CONSULTAR}</p>
+      : (
+        <>
+          <p class="precio"><small>desde</small> <strong>{euros(p.precioAdulto)}</strong> <small>adulto</small></p>
+          <div class="cinta" style={`--pct:${porcentaje}%`} aria-hidden="true"><span></span></div>
+          <p class="pequeno suave">En {p.fuentePrecio}, revisado el {fecha(p.fechaRevision)}.{sinConfirmar(p) && ' Sin confirmar en la web oficial.'}</p>
+        </>
+      )}
+  </div>
+  <a class="boton chico secundario fila-accion" href={ruta(`parques/${p.id}/`)}>Ver precios<span class="oculto-visual"> de {p.nombre}</span></a>
+</article>
+<style>
+  .fila { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .8rem 1rem; align-items: center; padding-block: 1.2rem; }
+  .tipo-icono { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--radio); }
+  .tipo-icono.tematico { background: light-dark(#fff0e4, #3b2414); color: light-dark(#b84a00, #ffb27a); }
+  .tipo-icono.atracciones { background: light-dark(#fff6d6, #3a3010); color: light-dark(#7a5600, #ffd27a); }
+  .tipo-icono.acuatico { background: light-dark(#e3f3fc, #10303f); color: light-dark(#0b5a85, #8fd3f5); }
+  .fila-texto { min-width: 0; display: grid; gap: .1rem; }
+  .etiqueta { font: 700 .85rem/1.2 var(--titulos); letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+  .fila h3 a { color: var(--tinta); text-decoration: none; }
+  .fila h3 a:hover { text-decoration: underline; }
+  .fila-precio { grid-column: 1 / -1; display: grid; gap: .4rem; min-width: 0; }
+  .precio { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .4rem; font-family: var(--titulos); }
+  .precio small { font: 600 1rem var(--titulos); color: var(--suave); }
+  .precio strong { font: 700 2.1rem/1 var(--titulos); color: var(--tinta); }
+  .sin-precio { font-weight: 700; }
+  .fila-accion { grid-column: 1 / -1; justify-self: start; }
+  @media (min-width: 48rem) {
+    .fila { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.25fr) auto; }
+    .fila-precio { grid-column: auto; }
+    .fila-accion { grid-column: auto; }
+  }
+</style>

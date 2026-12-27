@@ -46,7 +46,7 @@ En la entrada de `ofertas` de esa web, añade `"afiliado": true` y pon el enlace
    - `ofertas`: una entrada por web de venta (ver «Cambiar un precio»). Pon siempre la web oficial, aunque no tenga precio.
    - `temporada`, `comoLlegar`, `consejos` y `preguntas`: los textos de la página. Pon solo lo que hayas comprobado.
 
-La tarjeta, la página y la calculadora se crean solas.
+La fila del comparador, la ficha del parque y la calculadora se crean solas.
 
 ## Añadir una guía
 
@@ -54,7 +54,7 @@ En la carpeta `src/guias`, copia la que hay y ponle otro nombre, que será su di
 
 ## Cambiar el menú
 
-Los botones del menú de arriba están en `src/layouts/Base.astro`, en la lista `menu`. Para cambiar un nombre, edita esa lista. Para añadir una pestaña, crea primero su página dentro de `src/pages` y después añádela a la lista.
+Los enlaces de la barra de arriba están en `src/layouts/Base.astro`, en la lista `menu` (ahora son Comparador, Guías y Sobre la web). El botón oscuro «Calcular mi día» está en la misma cabecera, en ese archivo. Para cambiar un nombre, edita esa lista. Para añadir un enlace, crea primero su página dentro de `src/pages` y después añádela a la lista. El pie tiene sus propios enlaces, en las listas «Explorar» e «Información» del mismo archivo.
 
 ## Publicar por primera vez
 

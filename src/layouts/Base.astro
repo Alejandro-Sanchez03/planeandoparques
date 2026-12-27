@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
-import letraTitulos from '@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2?url';
-import letraTexto from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
+import letraTitulos from '@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2?url';
+import letraTexto from '@fontsource/barlow/files/barlow-latin-400-normal.woff2?url';
 import Icono from '../components/Icono.astro';
 import { configuracion as c, tieneDominio, origen } from '../../configuracion.mjs';
 import { ruta } from '../lib/parques.js';
@@ -9,13 +9,11 @@ import { ruta } from '../lib/parques.js';
 const { titulo, descripcion, datos = [], ocultar = false } = Astro.props;
 const canonica = new URL(Astro.url.pathname, origen).href;
 const menu = [
-  { nombre: 'Inicio', destino: '', icono: 'casa' },
-  { nombre: 'Calculadora', destino: 'calculadora/', icono: 'calculadora' },
-  { nombre: 'Comparador', destino: 'parques/', icono: 'mapa' },
-  { nombre: 'Guías', destino: 'guias/', icono: 'libro' },
-  { nombre: 'Sobre la web', destino: 'sobre/', icono: 'info' },
+  { nombre: 'Comparador', destino: 'parques/' },
+  { nombre: 'Guías', destino: 'guias/' },
+  { nombre: 'Sobre la web', destino: 'sobre/' },
 ];
-const actual = (destino) => (destino === '' ? Astro.url.pathname === ruta() : Astro.url.pathname.startsWith(ruta(destino)));
+const actual = (destino) => Astro.url.pathname.startsWith(ruta(destino));
 const anio = new Date().getFullYear();
 ---
 <!doctype html>
@@ -51,24 +49,12 @@ const anio = new Date().getFullYear();
           <span class="logo" aria-hidden="true"><Icono nombre="noria" tamano={22} /></span>
           <span>{c.nombre}</span>
         </a>
+        <a class="boton chico oscuro cta" href={ruta('calculadora/')}>Calcular<span class="mi-dia"> mi día</span></a>
         <nav class="pestanas" aria-label="Principal">
           {menu.map((m) => <a href={ruta(m.destino)} aria-current={actual(m.destino) ? 'page' : undefined}>{m.nombre}</a>)}
         </nav>
-        <a class="boton chico escritorio" href={ruta('calculadora/')}>Calcular mi día</a>
-        <button type="button" class="boton chico secundario movil" id="menu-btn" aria-expanded="false" aria-controls="menu-movil">
-          <Icono nombre="menu" tamano={20} /><span>Menú</span>
-        </button>
       </div>
-      <div class="menu-movil" id="menu-movil" hidden>
-        <nav aria-label="Menú">
-          <ul>
-            {menu.map((m) => (
-              <li><a href={ruta(m.destino)} aria-current={actual(m.destino) ? 'page' : undefined}><Icono nombre={m.icono} tamano={22} />{m.nombre}</a></li>
-            ))}
-          </ul>
-        </nav>
-        <a class="boton bloque" href={ruta('calculadora/')}>Calcular mi día</a>
-      </div>
+      <div class="cinta-franja" aria-hidden="true"></div>
     </header>
     <main id="contenido"><slot /></main>
     <footer class="pie">
@@ -90,7 +76,7 @@ const anio = new Date().getFullYear();
         <nav aria-label="Información">
           <h2>Información</h2>
           <ul>
-            <li><a href={ruta('sobre/')}>Sobre la web</a></li>
+            <li><a href={ruta('sobre/')}>Cómo comparamos</a></li>
             <li><a href={ruta('aviso-legal/')}>Aviso legal</a></li>
             <li><a href={ruta('privacidad/')}>Privacidad</a></li>
             <li><a href={ruta('cookies/')}>Cookies</a></li>
@@ -102,53 +88,37 @@ const anio = new Date().getFullYear();
         <p>© {anio} {c.nombre}</p>
       </div>
     </footer>
-    <script>
-      const boton = document.getElementById('menu-btn');
-      const panel = document.getElementById('menu-movil');
-      const etiqueta = boton?.querySelector('span');
-      const abrir = (on) => {
-        if (!boton || !panel) return;
-        panel.hidden = !on;
-        boton.setAttribute('aria-expanded', String(on));
-        if (etiqueta) etiqueta.textContent = on ? 'Cerrar' : 'Menú';
-        if (on) panel.querySelector('a')?.focus();
-      };
-      boton?.addEventListener('click', () => abrir(panel?.hidden));
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && panel && !panel.hidden) { abrir(false); boton?.focus(); }
-      });
-      panel?.addEventListener('click', (e) => { if (e.target instanceof Element && e.target.closest('a')) abrir(false); });
-      matchMedia('(min-width: 56rem)').addEventListener('change', (m) => { if (m.matches) abrir(false); });
-    </script>
   </body>
 </html>
 <style>
-  .salto { position: absolute; left: 1rem; top: -5rem; z-index: 60; padding: .75rem 1rem; border-radius: 10px; background: var(--navy); color: #fff; font-weight: 700; text-decoration: none; }
+  .salto { position: absolute; left: 1rem; top: -5rem; z-index: 60; padding: .75rem 1rem; border-radius: var(--radio); background: var(--navy); color: #fff; font-weight: 700; text-decoration: none; }
   .salto:focus { top: 1rem; }
-  .cabecera-web { position: sticky; top: 0; z-index: 40; background: light-dark(rgb(255 255 255 / .97), rgb(16 14 34 / .97)); border-bottom: 1px solid var(--borde); }
-  .barra { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 4.25rem; }
-  .marca { display: inline-flex; align-items: center; gap: .65rem; min-height: 2.75rem; font: 800 1.2rem/1 var(--titulos); color: var(--tinta); text-decoration: none; white-space: nowrap; }
-  .logo { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 12px; background: var(--naranja); color: var(--navy); }
-  .pestanas { display: none; gap: .25rem; }
-  .pestanas a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .4rem .95rem; border-radius: 10px; color: var(--tinta); font-weight: 700; text-decoration: none; }
-  .pestanas a:hover { background: var(--fondo-suave); }
-  .pestanas a[aria-current="page"] { background: var(--navy); color: #fff; }
-  .menu-movil { border-top: 1px solid var(--borde); background: var(--fondo); padding: 1rem 1.25rem 1.5rem; }
-  .menu-movil ul { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: .35rem; }
-  .menu-movil a { display: flex; align-items: center; gap: .9rem; min-height: 3.25rem; padding: .5rem .9rem; border-radius: 12px; color: var(--tinta); font: 700 1.1rem var(--titulos); text-decoration: none; }
-  .menu-movil a:hover { background: var(--fondo-suave); }
-  .menu-movil a[aria-current="page"] { background: var(--fondo-suave); box-shadow: inset 4px 0 0 var(--naranja); }
-  .pie { background: var(--fondo-suave); border-top: 1px solid var(--borde); padding-top: clamp(2.5rem, 6vw, 4rem); }
+  .cabecera-web { position: sticky; top: 0; z-index: 40; background: light-dark(#ffffff, #100e22); }
+  .barra { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .6rem 1rem; padding-top: .7rem; }
+  .marca { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; font: 700 1.5rem/1 var(--titulos); color: var(--tinta); text-decoration: none; white-space: nowrap; }
+  .logo { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: var(--radio); background: var(--naranja); color: var(--navy); }
+  .cta { white-space: nowrap; gap: 0; }
+  .pestanas { grid-column: 1 / -1; display: flex; gap: .25rem 1.4rem; overflow-x: auto; padding-bottom: .15rem; scrollbar-width: none; }
+  .pestanas::-webkit-scrollbar { display: none; }
+  .pestanas a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-bottom: .15rem; border-bottom: 4px solid transparent; font: 700 1.3rem/1 var(--titulos); color: var(--tinta); text-decoration: none; white-space: nowrap; }
+  .pestanas a:hover { border-bottom-color: var(--borde); }
+  .pestanas a[aria-current="page"] { border-bottom-color: var(--naranja); }
+  .pie { background: var(--fondo-suave); border-top: 2px solid var(--regla); padding-top: clamp(2.5rem, 6vw, 4rem); }
   .rejilla-pie { display: grid; gap: 2rem; }
-  .rejilla-pie h2 { font: 800 .85rem/1.2 var(--titulos); letter-spacing: .12em; text-transform: uppercase; color: var(--suave); margin-bottom: .75rem; }
-  .rejilla-pie ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; }
+  .rejilla-pie h2 { font: 700 1rem/1.2 var(--titulos); letter-spacing: .08em; text-transform: uppercase; color: var(--suave); margin-bottom: .6rem; }
+  .rejilla-pie ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; }
   .rejilla-pie a { display: inline-flex; align-items: center; min-height: 2.5rem; color: var(--tinta); text-decoration: none; }
   .rejilla-pie a:hover { text-decoration: underline; }
   .rejilla-pie p { margin-bottom: .6rem; }
-  .marca-pie { font: 800 1.25rem/1 var(--titulos); color: var(--tinta); }
+  .marca-pie { font: 700 1.5rem/1 var(--titulos); color: var(--tinta); }
   .legal { display: grid; gap: .3rem; margin-top: 2.5rem; padding-block: 1.5rem; border-top: 1px solid var(--borde); font-size: .95rem; color: var(--suave); }
   @media (min-width: 48rem) { .rejilla-pie { grid-template-columns: 2fr 1fr 1fr; } }
-  @media (min-width: 56rem) { .pestanas { display: flex; } .movil, .menu-movil { display: none !important; } }
-  @media (max-width: 55.98rem) { .escritorio { display: none !important; } }
-  @media (max-width: 26rem) { .marca { white-space: normal; font-size: 1.05rem; min-width: 0; } .marca > span:last-child { line-height: 1.1; } .cabecera-web .boton.chico.movil { padding-inline: .75rem; } }
+  @media (min-width: 56rem) {
+    .barra { grid-template-columns: auto 1fr auto; }
+    .cta { grid-column: 3; grid-row: 1; }
+    .pestanas { grid-column: 2; grid-row: 1; justify-content: flex-end; margin-right: 1.5rem; }
+  }
+  @media (max-width: 26rem) { .marca { font-size: 1.25rem; } .cta { padding-inline: .7rem; font-size: .98rem; } }
+  /* En pantallas muy estrechas el botón dice solo «Calcular»; «mi día» sigue en el nombre accesible. */
+  @media (max-width: 23.99rem) { .marca { font-size: 1.05rem; } .mi-dia { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 </style>

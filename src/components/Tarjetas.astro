@@ -1,9 +1,10 @@
 ---
-import FichaParque from './FichaParque.astro';
-import { parques, TIPOS, CONSULTAR } from '../lib/parques.js';
+import FilaParque from './FilaParque.astro';
+import { parques, TIPOS } from '../lib/parques.js';
 import { normalizar } from '../lib/calculo.js';
 
 const ordenados = [...parques].sort((a, b) => (a.precioAdulto ?? Infinity) - (b.precioAdulto ?? Infinity));
+const maximo = Math.max(1, ...parques.map((p) => p.precioAdulto ?? 0));
 const buscable = (p) => normalizar(`${p.nombre} ${p.ciudad} ${p.zona} ${TIPOS[p.tipo]}`);
 ---
 <div class="filtros">
@@ -14,20 +15,23 @@ const buscable = (p) => normalizar(`${p.nombre} ${p.ciudad} ${p.zona} ${TIPOS[p.
   <div class="campo">
     <label for="orden">Ordenar por</label>
     <select id="orden">
-      <option value="precio">Precio, de menor a mayor</option>
+      <option value="precio">Precio de adulto, de menor a mayor</option>
       <option value="nombre">Nombre, de la A a la Z</option>
     </select>
   </div>
-  <div class="chips" role="group" aria-label="Tipo de parque">
-    <button type="button" class="chip" data-tipo="" aria-pressed="true">Todos</button>
-    {Object.entries(TIPOS).map(([k, v]) => <button type="button" class="chip" data-tipo={k} aria-pressed="false">{v}</button>)}
+  <div class="campo">
+    <span class="etiqueta-campo" id="tipos-titulo">Tipo de parque</span>
+    <div class="chips" role="group" aria-labelledby="tipos-titulo">
+      <button type="button" class="chip" data-tipo="" aria-pressed="true">Todos</button>
+      {Object.entries(TIPOS).map(([k, v]) => <button type="button" class="chip" data-tipo={k} aria-pressed="false">{v}</button>)}
+    </div>
   </div>
 </div>
 <p id="cuantos" class="suave" role="status" aria-live="polite"></p>
-<ul class="rejilla-fichas" id="lista">
+<ul class="filas" id="lista">
   {ordenados.map((p) => (
     <li data-nombre={p.nombre} data-tipo={p.tipo} data-precio={p.precioAdulto ?? ''} data-busca={buscable(p)}>
-      <FichaParque p={p} />
+      <FilaParque p={p} maximo={maximo} />
     </li>
   ))}
 </ul>
@@ -41,7 +45,9 @@ const buscable = (p) => normalizar(`${p.nombre} ${p.ciudad} ${p.zona} ${TIPOS[p.
   const $ = (id) => document.getElementById(id);
   const fichas = [...$('lista').children];
   const chips = [...document.querySelectorAll('.chip')];
-  let tipo = '';
+  // Si llegamos con ?tipo=..., dejamos ese tipo marcado desde el principio.
+  const pedido = new URLSearchParams(location.search).get('tipo') ?? '';
+  let tipo = chips.some((b) => b.dataset.tipo === pedido) ? pedido : '';
   function filtrar() {
     const texto = normalizar($('buscar').value);
     let n = 0;
@@ -66,13 +72,13 @@ const buscable = (p) => normalizar(`${p.nombre} ${p.ciudad} ${p.zona} ${TIPOS[p.
 </script>
 <style>
   .filtros { display: grid; gap: 1rem; margin-bottom: 1rem; }
-  .campo { display: grid; gap: .4rem; }
+  .etiqueta-campo { font-weight: 700; }
   .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .chip { min-height: 2.75rem; padding: .4rem 1.1rem; border-radius: 999px; border: 1.5px solid var(--borde-campo); background: transparent; color: var(--tinta); font: 700 .95rem var(--titulos); cursor: pointer; }
-  .chip:hover { background: var(--fondo-suave); }
+  .chip { min-height: 2.75rem; padding: .3rem 1rem; border-radius: var(--radio); border: 2px solid var(--linea); background: var(--tarjeta); color: var(--tinta); font: 700 1.1rem/1 var(--titulos); cursor: pointer; }
+  .chip:hover { border-color: var(--navy); }
   .chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
   #cuantos { margin-top: .25rem; }
   .vacio { display: grid; gap: 1rem; justify-items: start; padding-block: 2rem; }
-  @media (min-width: 40rem) { .filtros { grid-template-columns: 1fr 1fr; } .chips { grid-column: 1 / -1; } }
-  @media (min-width: 66rem) { .filtros { grid-template-columns: 1.4fr 1fr; } }
+  @media (min-width: 40rem) { .filtros { grid-template-columns: 1fr 1fr; } .filtros > .campo:last-child { grid-column: 1 / -1; } }
+  @media (min-width: 66rem) { .filtros { grid-template-columns: 1.4fr 1fr; } .filtros > .campo:last-child { grid-column: auto; } }
 </style>

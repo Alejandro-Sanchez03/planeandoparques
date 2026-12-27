@@ -20,73 +20,102 @@ const guiasDelParque = Object.values(import.meta.glob('../../guias/*.md', { eage
 const datos = [
   { '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Inicio', item: absoluta(ruta()) },
-    { '@type': 'ListItem', position: 2, name: 'Parques', item: absoluta(ruta('parques/')) },
+    { '@type': 'ListItem', position: 2, name: 'Comparador', item: absoluta(ruta('parques/')) },
     { '@type': 'ListItem', position: 3, name: p.nombre, item: absoluta(ruta(`parques/${p.id}/`)) }] },
   { '@type': 'AmusementPark', name: p.nombre, url: p.webOficial, address: lugar(p), ...(p.precioAdulto != null && { priceRange: `Desde ${euros(p.precioAdulto)}` }) },
   { '@type': 'FAQPage', mainEntity: faq.map((q) => ({ '@type': 'Question', name: q.pregunta, acceptedAnswer: { '@type': 'Answer', text: q.respuesta } })) },
 ];
+const webSinProtocolo = p.webOficial.replace(/^https?:\/\//, '').replace(/\/$/, '');
 ---
 <Base titulo={`${p.nombre}: cuánto cuesta un día | ${c.nombre}`} descripcion={descripcion} datos={datos}>
   <section class="cabecera-pagina">
     <div class="ancho cabecera-fila">
       <div>
         <nav class="migas" aria-label="Estás en">
-          <a href={ruta()}>Inicio</a><span aria-hidden="true">/</span><a href={ruta('parques/')}>Parques</a><span aria-hidden="true">/</span><span aria-current="page">{p.nombre}</span>
+          <a href={ruta()}>Inicio</a><span aria-hidden="true">/</span><a href={ruta('parques/')}>Comparador</a><span aria-hidden="true">/</span><span aria-current="page">{p.nombre}</span>
         </nav>
-        <p class="eyebrow">{TIPOS[p.tipo]}</p>
         <h1>{p.nombre}</h1>
-        <p class="lead">{lugar(p)}</p>
+        <p class="lead">{TIPOS[p.tipo]} · {lugar(p)}</p>
       </div>
       <span class="gran-dibujo" aria-hidden="true"><Dibujo tipo={p.tipo} /></span>
     </div>
   </section>
 
-  <div class="ancho">
-    <section class="datos-clave" aria-label="Precios y entradas">
-      <article class="tarjeta dato">
-        <p class="dato-titulo">Entrada de adulto</p>
-        {p.precioAdulto == null
-          ? <p class="dato-cifra sin">{CONSULTAR}</p>
-          : <p class="dato-cifra"><small>desde</small> {euros(p.precioAdulto)}</p>}
-        {p.precioAdulto != null && <p class="pequeno suave">{origenPrecio(p)}.{sinConfirmar(p) && ' Sin confirmar en la web oficial.'}</p>}
-      </article>
-      <article class="tarjeta dato">
-        <p class="dato-titulo">Entrada de niño</p>
-        {p.precioNino == null
-          ? <p class="dato-cifra sin">{CONSULTAR}</p>
-          : <p class="dato-cifra"><small>desde</small> {euros(p.precioNino)}</p>}
-        {p.edadesNino && <p class="pequeno suave">Niños {p.edadesNino}</p>}
-        {p.precioNino != null && <p class="pequeno suave">{origenPrecio(p)}</p>}
-      </article>
-      <article class="tarjeta dato">
-        <p class="dato-titulo">Parking</p>
-        {p.parking == null
-          ? <p class="dato-cifra sin">{CONSULTAR}</p>
-          : <p class="dato-cifra"><small>desde</small> {euros(p.parking)}</p>}
-        {p.notaParking && <p class="pequeno suave">{p.notaParking}</p>}
-      </article>
-      <article class="tarjeta dato accion">
-        <p class="dato-titulo">Entradas</p>
-        <BotonEntradas parque={p} />
-        <p class="pequeno">Compra siempre en la web oficial o en el vendedor, con su precio final.</p>
-      </article>
-    </section>
+  <div class="ancho ficha-rejilla">
+    <aside class="ficha-compra" id="comparar" aria-labelledby="comparar-titulo">
+      <div class="cinta-franja" aria-hidden="true"></div>
+      <h2 id="comparar-titulo">Dónde comprarlo</h2>
+      <p class="suave pequeno">Precios «desde» de una entrada de un día, por web. Cambia el grupo y verás el total de cada una.</p>
+      <Comparador parque={p} />
+      <p class="pequeno suave">Compra siempre en la web oficial o en el vendedor, con su precio final. <a href={ruta('sobre/')}>Cómo los comparamos</a>.</p>
+    </aside>
+
+    <div class="ficha-principal">
+      <section class="bloque" id="precios" aria-labelledby="precios-titulo">
+        <h2 id="precios-titulo">Precios y datos clave</h2>
+        <div class="tabla">
+          <table>
+            <tbody>
+              <tr>
+                <th scope="row">Entrada de adulto</th>
+                <td>{p.precioAdulto == null ? CONSULTAR : <><strong>desde {euros(p.precioAdulto)}</strong><small>{origenPrecio(p)}.{sinConfirmar(p) && ' Sin confirmar en la web oficial.'}</small></>}</td>
+              </tr>
+              <tr>
+                <th scope="row">Entrada de niño</th>
+                <td>{p.precioNino == null ? CONSULTAR : <><strong>desde {euros(p.precioNino)}</strong><small>{origenPrecio(p)}</small></>}</td>
+              </tr>
+              {p.edadesNino && (
+                <tr>
+                  <th scope="row">Edades de niño</th>
+                  <td>Niños {p.edadesNino}, según las webs de venta.</td>
+                </tr>
+              )}
+              <tr>
+                <th scope="row">Parking</th>
+                <td>{p.parking == null ? CONSULTAR : <strong>desde {euros(p.parking)}</strong>}{p.notaParking && <small>{p.notaParking}</small>}</td>
+              </tr>
+              <tr>
+                <th scope="row">Temporada</th>
+                <td>{p.temporada ? <>{p.temporada.texto}<small>Fuente: <a href={p.temporada.enlace} rel="noopener">{p.temporada.fuente}</a>.</small></> : 'Todavía no tenemos las fechas confirmadas.'}</td>
+              </tr>
+              <tr>
+                <th scope="row">Web oficial</th>
+                <td><a href={p.webOficial} rel="noopener">{webSinProtocolo}</a><small>Días y horarios cambian: confírmalos antes de ir.</small></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {p.consejos?.length > 0 && (
+        <section class="bloque" aria-labelledby="consejos-titulo">
+          <h2 id="consejos-titulo">Antes de ir</h2>
+          <ul class="checks">
+            {p.consejos.map((x) => (
+              <li>
+                <span class="marca-check" aria-hidden="true"><Icono nombre="check" tamano={20} /></span>
+                <div>
+                  <h3>{x.titulo}</h3>
+                  <p class="suave">{x.texto}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section class="bloque" aria-labelledby="llegar-titulo">
+        <h2 id="llegar-titulo">Cómo llegar</h2>
+        {p.comoLlegar
+          ? <dl class="llegar">{p.comoLlegar.map((m) => <div><dt>{m.medio}</dt><dd>{m.texto}</dd></div>)}</dl>
+          : <p>{CONSULTAR}.</p>}
+      </section>
+    </div>
   </div>
 
-  <section class="seccion" id="comparar" aria-labelledby="comparar-titulo">
+  <section class="seccion alterna" id="calcular" aria-labelledby="calc-titulo">
     <div class="ancho">
       <div class="encabezado">
-        <h2 id="comparar-titulo">Dónde comprar más barato</h2>
-        <p class="suave">Estos son los precios «desde» que muestra cada web para una entrada de un día. El precio final depende del día que elijas: confírmalo antes de pagar. <a href={ruta('sobre/')}>Cómo los comparamos</a>.</p>
-      </div>
-      <Comparador parque={p} />
-    </div>
-  </section>
-
-  <section class="seccion" id="calcular" aria-labelledby="calc-titulo">
-    <div class="ancho">
-      <div class="encabezado">
-        <p class="eyebrow">Calculadora</p>
         <h2 id="calc-titulo">Calcula vuestro día en {p.nombre}</h2>
         <p class="suave">El parque ya está elegido. Cambia el número de personas y añade los gastos que tengáis previstos.</p>
       </div>
@@ -94,51 +123,10 @@ const datos = [
     </div>
   </section>
 
-  <section class="seccion alterna">
-    <div class="ancho rejilla-dos">
-      <article class="tarjeta">
-        <p class="eyebrow">Temporada</p>
-        <h2>Cuándo abre</h2>
-        {p.temporada
-          ? <p>{p.temporada.texto} Fuente: <a href={p.temporada.enlace} rel="noopener">{p.temporada.fuente}</a>.</p>
-          : <p class="suave">Todavía no tenemos las fechas confirmadas.</p>}
-        <p class="pequeno suave">Días y horarios: <a href={p.webOficial} rel="noopener">{CONSULTAR.toLowerCase()}</a>.</p>
-      </article>
-      <article class="tarjeta">
-        <p class="eyebrow">Cómo llegar</p>
-        <h2>En coche, tren o avión</h2>
-        {p.comoLlegar
-          ? <dl class="llegar">{p.comoLlegar.map((m) => <div><dt>{m.medio}</dt><dd>{m.texto}</dd></div>)}</dl>
-          : <p>{CONSULTAR}.</p>}
-      </article>
-    </div>
-  </section>
-
-  {p.consejos?.length > 0 && (
-    <section class="seccion">
-      <div class="ancho">
-        <div class="encabezado">
-          <p class="eyebrow">Antes de ir</p>
-          <h2>Consejos para no llevarte sorpresas</h2>
-        </div>
-        <div class="rejilla-tres">
-          {p.consejos.map((x) => (
-            <article class="tarjeta">
-              <span class="icono-caja" aria-hidden="true"><Icono nombre="check" tamano={22} /></span>
-              <h3>{x.titulo}</h3>
-              <p class="suave">{x.texto}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
-
-  <section class="seccion alterna">
+  <section class="seccion" aria-labelledby="faq-titulo">
     <div class="ancho faq-caja">
       <div class="encabezado">
-        <p class="eyebrow">Dudas</p>
-        <h2>Preguntas frecuentes</h2>
+        <h2 id="faq-titulo">Preguntas frecuentes</h2>
       </div>
       <div class="faq">
         {faq.map((q) => <details><summary>{q.pregunta}</summary><p>{q.respuesta}</p></details>)}
@@ -147,15 +135,14 @@ const datos = [
   </section>
 
   {guiasDelParque.length > 0 && (
-    <section class="seccion">
+    <section class="seccion alterna" aria-labelledby="guias-parque-titulo">
       <div class="ancho">
         <div class="encabezado">
-          <p class="eyebrow">Guías</p>
-          <h2>Ejemplos para este parque</h2>
+          <h2 id="guias-parque-titulo">Ejemplos para este parque</h2>
         </div>
         <ul class="rejilla-dos lista-guias">
           {guiasDelParque.map((g) => (
-            <li><a class="tarjeta guia-enlace" href={ruta(`guias/${g.id}/`)}><h3>{g.titulo}</h3><span class="enlace-flecha">Leer la guía</span></a></li>
+            <li><a class="tarjeta guia-enlace" href={ruta(`guias/${g.id}/`)}><h3>{g.titulo}</h3><span class="enlace-flecha">Leer la guía <Icono nombre="flecha" tamano={18} /></span></a></li>
           ))}
         </ul>
       </div>
@@ -176,32 +163,41 @@ const datos = [
 </Base>
 <style>
   .cabecera-fila { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem; }
-  .gran-dibujo :global(svg) { width: clamp(72px, 12vw, 128px); height: auto; color: #fff; }
-  .datos-clave { position: relative; z-index: 2; display: grid; gap: 1rem; margin-top: -2rem; }
-  .dato { display: grid; gap: .4rem; align-content: start; }
-  .dato-titulo { font: 700 .85rem/1.3 var(--titulos); letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
-  .dato-cifra { font: 800 2.4rem/1.05 var(--titulos); color: var(--tinta); }
-  .dato-cifra small { margin-right: .35rem; font: 600 1rem var(--titulos); color: var(--suave); }
-  .dato-cifra.sin { font-size: 1.3rem; }
-  .accion { background: var(--navy); color: #fff; border-color: transparent; }
-  .accion .dato-titulo { color: #ffb27a; }
-  .accion .pequeno { color: rgb(255 255 255 / .85); }
+  .gran-dibujo :global(svg) { width: clamp(72px, 10vw, 112px); height: auto; color: var(--navy); }
+  .ficha-rejilla { display: grid; gap: 2.5rem; padding-block: clamp(2rem, 5vw, 3.5rem); }
+  .ficha-compra { display: grid; gap: .75rem; align-content: start; padding: 0 1.25rem 1.5rem; background: var(--tarjeta); border: 2px solid var(--regla); border-radius: 6px; }
+  .ficha-compra .cinta-franja { margin-inline: -1.25rem; border-radius: 4px 4px 0 0; }
+  .ficha-compra h2 { font-size: 2.1rem; margin-top: .25rem; }
+  .ficha-principal { display: grid; gap: 0; min-width: 0; }
+  .bloque { display: grid; gap: 1.1rem; padding-block: 1.75rem; border-top: 2px solid var(--regla); }
+  .bloque:first-child { padding-top: 1.25rem; }
+  .bloque h2 { font-size: clamp(1.8rem, 1.5rem + .8vw, 2.25rem); }
+  .bloque .tabla { border-top: 0; }
+  .tabla td strong { display: block; font: 700 1.6rem/1.1 var(--titulos); color: var(--tinta); }
+  .tabla td small { margin-top: .2rem; }
+  .tabla th[scope="row"] { width: 34%; }
+  .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+  .checks li { display: grid; grid-template-columns: auto 1fr; gap: .8rem; align-items: start; }
+  .checks h3 { font-size: 1.25rem; margin-bottom: .2rem; }
+  .marca-check { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: var(--radio); background: var(--ahorro-suave); color: var(--ahorro); }
   .llegar { display: grid; gap: .9rem; margin: 0; }
   .llegar div { display: grid; gap: .15rem; }
   .llegar dt { font-weight: 700; }
   .llegar dd { margin: 0; color: var(--suave); }
-  .icono-caja { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-bottom: .75rem; border-radius: 12px; background: var(--naranja); color: var(--navy); }
   .faq-caja { max-width: 60rem; }
-  .faq { border-top: 1px solid var(--borde); }
+  .faq { border-top: 2px solid var(--regla); }
   details { border-bottom: 1px solid var(--borde); }
-  summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; padding-block: .9rem; font: 700 1.15rem/1.35 var(--titulos); cursor: pointer; list-style: none; }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; padding-block: .9rem; font: 700 1.3rem/1.25 var(--titulos); cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: '+'; flex: none; font-size: 1.6rem; line-height: 1; color: var(--enlace); }
+  summary::after { content: '+'; flex: none; font-size: 1.8rem; line-height: 1; color: var(--enlace); }
   details[open] summary::after { content: '−'; }
   details p { padding-bottom: 1.25rem; color: var(--suave); }
   .lista-guias { margin: 0; padding: 0; list-style: none; }
   .guia-enlace { display: grid; gap: .6rem; height: 100%; color: var(--tinta); text-decoration: none; }
   .guia-enlace:hover h3 { text-decoration: underline; }
-  @media (min-width: 40rem) { .datos-clave { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 64rem) { .datos-clave { grid-template-columns: repeat(4, 1fr); margin-top: -3rem; } }
+  @media (min-width: 62rem) {
+    .ficha-rejilla { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); align-items: start; gap: 3rem; }
+    .ficha-compra { grid-column: 2; grid-row: 1; position: sticky; top: 6.5rem; }
+    .ficha-principal { grid-column: 1; grid-row: 1; }
+  }
 </style>
