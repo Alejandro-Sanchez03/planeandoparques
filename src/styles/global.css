@@ -49,6 +49,7 @@
   --error: light-dark(#b01030, #ff9aa8);
   --ahorro: light-dark(#1c6e42, #5fd093);
   --ahorro-suave: light-dark(#e3f2e9, #13301e);
+  --dibujo: light-dark(#1c1838, #ff9a3d);
   --cinta: light-dark(#ff7f1f, #ff9a3d);
   --sombra: none;
   --titulos: 'Barlow Condensed', 'Arial Narrow', sans-serif;
@@ -137,11 +138,14 @@ ul, ol { margin: 0; }
 /* Tarjetas para elegir: una rejilla de enlaces con icono. */
 .tiles { display: grid; gap: .75rem; list-style: none; margin: 0; padding: 0; }
 .tile { display: flex; align-items: center; gap: .85rem; min-height: 4.25rem; padding: .8rem 1rem; background: var(--tarjeta); border: 2px solid var(--linea); border-radius: var(--radio); color: var(--tinta); font: 700 1.25rem/1.15 var(--titulos); text-decoration: none; }
-.tile:hover { border-color: var(--navy); box-shadow: inset 0 -4px 0 var(--naranja); }
-.tile .icono { flex: none; color: var(--navy); }
+.tile:hover { border-color: var(--tinta); box-shadow: inset 0 -4px 0 var(--naranja); }
+.tile .icono { flex: none; color: var(--dibujo); }
 .tiles { grid-template-columns: 1fr 1fr; }
 @media (max-width: 21.99rem) { .tiles { grid-template-columns: 1fr; } }
 @media (min-width: 64rem) { .tiles { grid-template-columns: repeat(4, 1fr); } }
+
+/* Aviso de parque cerrado por temporada: listado, ficha y calculadora. */
+.cierre { justify-self: start; width: fit-content; margin-top: .5rem; padding: .35rem .7rem; border-left: 4px solid var(--error); background: light-dark(#fbe9ec, #3a1622); color: var(--tinta); font-size: .98rem; line-height: 1.35; }
 
 .campo { display: grid; gap: .4rem; }
 label, legend { font-weight: 700; }

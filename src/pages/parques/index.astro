@@ -3,9 +3,10 @@ import Base from '../../layouts/Base.astro';
 import Foto from '../../components/Foto.astro';
 import montana from '../../assets/fotos/montana-rusa.jpg';
 import Tarjetas from '../../components/Tarjetas.astro';
+import Segun from '../../components/Segun.astro';
 import Icono from '../../components/Icono.astro';
 import { configuracion as c } from '../../../configuracion.mjs';
-import { parques, ruta, lugar, origenPrecio, TIPOS, CONSULTAR } from '../../lib/parques.js';
+import { parques, ruta, lugar, origenPrecio, origenParking, textoParking, TIPOS, CONSULTAR } from '../../lib/parques.js';
 import { euros } from '../../lib/calculo.js';
 
 const ordenados = [...parques].sort((a, b) => (a.precioAdulto ?? Infinity) - (b.precioAdulto ?? Infinity));
@@ -64,7 +65,7 @@ const resumen = (a, b) => {
       <div class="tabla" role="group" aria-labelledby="fichas-titulo" tabindex="0">
         <table>
           <thead>
-            <tr><th scope="col">Parque</th><th scope="col">Tipo</th><th scope="col">Entrada de adulto</th><th scope="col">Entrada de niño</th><th scope="col">Parking</th></tr>
+            <tr><th scope="col">Parque</th><th scope="col">Tipo</th><th scope="col">Entrada de adulto</th><th scope="col">Entrada de niño</th><th scope="col">Parking (coche)</th></tr>
           </thead>
           <tbody>
             {ordenados.map((p) => (
@@ -72,13 +73,13 @@ const resumen = (a, b) => {
                 <th scope="row"><a href={ruta(`parques/${p.id}/`)}>{p.nombre}</a><small>{lugar(p)}</small></th>
                 <td>{TIPOS[p.tipo]}</td>
                 <td>
-                  {p.precioAdulto == null ? CONSULTAR : <><strong>desde {euros(p.precioAdulto)}</strong><small>{origenPrecio(p)}</small></>}
+                  <Segun de={[p]}>{(v) => (v.precioAdulto == null ? CONSULTAR : <><strong>desde {euros(v.precioAdulto)}</strong><small>{origenPrecio(v)}</small></>)}</Segun>
                 </td>
                 <td>
-                  {p.precioNino == null ? CONSULTAR : <><strong>desde {euros(p.precioNino)}</strong><small>{origenPrecio(p)}</small></>}
+                  <Segun de={[p]}>{(v) => (v.precioNino == null ? CONSULTAR : <><strong>desde {euros(v.precioNino)}</strong><small>{origenPrecio(v)}</small></>)}</Segun>
                 </td>
                 <td>
-                  {p.parking == null ? CONSULTAR : <><strong>desde {euros(p.parking)}</strong></>}
+                  {p.parking == null ? CONSULTAR : <><strong>{textoParking(p)}</strong><small>{origenParking(p)}</small></>}
                 </td>
               </tr>
             ))}
@@ -102,11 +103,11 @@ const resumen = (a, b) => {
                 <div>
                   <p class="etiqueta">{TIPOS[p.tipo]}</p>
                   <h3><a href={ruta(`parques/${p.id}/`)}>{p.nombre}</a></h3>
-                  <p class="pequeno suave">{p.precioAdulto == null ? CONSULTAR : `desde ${euros(p.precioAdulto)} adulto, ${origenPrecio(p)}`}</p>
+                  <p class="pequeno suave"><Segun de={[p]}>{(v) => (v.precioAdulto == null ? CONSULTAR : `desde ${euros(v.precioAdulto)} adulto, ${origenPrecio(v)}`)}</Segun></p>
                 </div>
               ))}
             </div>
-            <p class="par-resumen"><Icono nombre="check" tamano={18} /> {resumen(a, b)}</p>
+            <p class="par-resumen"><Icono nombre="check" tamano={18} /> <span><Segun de={[a, b]}>{(x, y) => resumen(x, y)}</Segun></span></p>
           </li>
         ))}
       </ul>

@@ -17,6 +17,34 @@ export function mejorOferta(ofertas = []) {
   });
 }
 
+/** Una oferta con fecha límite ("hasta") cuenta ese día incluido y deja de contar al siguiente. */
+export const terminada = (oferta, hoy) => !!oferta.hasta && hoy > oferta.hasta;
+
+/** Las mismas ofertas, sin precio en las que ya han terminado: así no pueden ganar ni sumar. */
+export const alDia = (ofertas, hoy) => ofertas.map((o) => (terminada(o, hoy) ? { ...o, precioAdulto: null, precioNino: null } : o));
+
+/** ¿Vale ese tramo hoy? */
+export const vigente = (tramo, hoy) => (!tramo.despues || hoy > tramo.despues) && (!tramo.hasta || hoy <= tramo.hasta);
+
+/**
+ * Qué oferta gana en cada parque ahora y cuál ganará cuando terminen las que tienen fecha límite.
+ * Recibe una lista de ofertas por parque y devuelve tramos { despues, hasta, mejores }, el primero ya vigente.
+ * Si ninguna fecha cambia al ganador, sale un único tramo. Así la web se actualiza sola sin volver a publicarse.
+ */
+export function tramos(listas, hoy) {
+  const cortes = [...new Set(listas.flat().map((o) => o.hasta).filter((d) => d && d >= hoy))].sort();
+  const lista = [];
+  let despues = null;
+  for (const hasta of [...cortes, null]) {
+    const mejores = listas.map((l) => mejorOferta(alDia(l, hasta ?? '9999-12-31')));
+    const ultimo = lista.at(-1);
+    if (ultimo && ultimo.mejores.every((m, i) => m === mejores[i])) ultimo.hasta = hasta;
+    else lista.push({ despues, hasta, mejores });
+    despues = hasta;
+  }
+  return lista;
+}
+
 /**
  * Cuánto cuesta el grupo en esa web, en céntimos.
  * Si falta un precio que el grupo necesita, devuelve el motivo: nunca un 0 por precio desconocido.

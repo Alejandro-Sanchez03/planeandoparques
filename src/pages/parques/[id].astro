@@ -3,18 +3,20 @@ import Base from '../../layouts/Base.astro';
 import Calculadora from '../../components/Calculadora.astro';
 import BotonEntradas from '../../components/BotonEntradas.astro';
 import AvisoCierre from '../../components/AvisoCierre.astro';
+import Segun from '../../components/Segun.astro';
 import Comparador from '../../components/Comparador.astro';
 import Dibujo from '../../components/Dibujo.astro';
 import Icono from '../../components/Icono.astro';
 import { configuracion as c, origen } from '../../../configuracion.mjs';
-import { parques, TIPOS, CONSULTAR, lugar, ruta, origenPrecio, preguntas, sinConfirmar } from '../../lib/parques.js';
+import { parques, TIPOS, CONSULTAR, fecha, lugar, ruta, origenPrecio, textoParking, duradero, preguntas, sinConfirmar } from '../../lib/parques.js';
 import { euros } from '../../lib/calculo.js';
 
 export const getStaticPaths = () => parques.map((p) => ({ params: { id: p.id }, props: { p } }));
 const { p } = Astro.props;
-const faq = preguntas(p);
+const fijo = duradero(p);
+const faq = preguntas(fijo);
 const absoluta = (r) => new URL(r, origen).href;
-const descripcion = `Calcula cuánto cuesta un día en ${p.nombre}: ${p.precioAdulto == null ? 'entradas, parking, comida y transporte' : `entradas desde ${euros(p.precioAdulto)}`}, con parking, comida, transporte y hotel. Consejos y cómo llegar.`;
+const descripcion = `Calcula cuánto cuesta un día en ${p.nombre}: ${fijo.precioAdulto == null ? 'entradas, parking, comida y transporte' : `entradas desde ${euros(fijo.precioAdulto)}`}, con parking, comida, transporte y hotel. Consejos y cómo llegar.`;
 const guiasDelParque = Object.values(import.meta.glob('../../guias/*.md', { eager: true }))
   .filter((g) => g.frontmatter.parque === p.id)
   .map((g) => ({ id: g.file.split('/').pop().replace('.md', ''), titulo: g.frontmatter.titulo }));
@@ -23,7 +25,7 @@ const datos = [
     { '@type': 'ListItem', position: 1, name: 'Inicio', item: absoluta(ruta()) },
     { '@type': 'ListItem', position: 2, name: 'Comparador', item: absoluta(ruta('parques/')) },
     { '@type': 'ListItem', position: 3, name: p.nombre, item: absoluta(ruta(`parques/${p.id}/`)) }] },
-  { '@type': 'AmusementPark', name: p.nombre, url: p.webOficial, address: lugar(p), ...(p.precioAdulto != null && { priceRange: `Desde ${euros(p.precioAdulto)}` }) },
+  { '@type': 'AmusementPark', name: p.nombre, url: p.webOficial, address: lugar(p), ...(fijo.precioAdulto != null && { priceRange: `Desde ${euros(fijo.precioAdulto)}` }) },
   { '@type': 'FAQPage', mainEntity: faq.map((q) => ({ '@type': 'Question', name: q.pregunta, acceptedAnswer: { '@type': 'Answer', text: q.respuesta } })) },
 ];
 const webSinProtocolo = p.webOficial.replace(/^https?:\/\//, '').replace(/\/$/, '');
@@ -60,11 +62,11 @@ const webSinProtocolo = p.webOficial.replace(/^https?:\/\//, '').replace(/\/$/, 
             <tbody>
               <tr>
                 <th scope="row">Entrada de adulto</th>
-                <td>{p.precioAdulto == null ? CONSULTAR : <><strong>desde {euros(p.precioAdulto)}</strong><small>{origenPrecio(p)}.{sinConfirmar(p) && ' Sin confirmar en la web oficial.'}</small></>}</td>
+                <td><Segun de={[p]}>{(v) => (v.precioAdulto == null ? CONSULTAR : <><strong>desde {euros(v.precioAdulto)}</strong><small>{origenPrecio(v)}.{sinConfirmar(v) && ' Sin confirmar en la web oficial.'}</small></>)}</Segun></td>
               </tr>
               <tr>
                 <th scope="row">Entrada de niño</th>
-                <td>{p.precioNino == null ? CONSULTAR : <><strong>desde {euros(p.precioNino)}</strong><small>{origenPrecio(p)}</small></>}</td>
+                <td><Segun de={[p]}>{(v) => (v.precioNino == null ? CONSULTAR : <><strong>desde {euros(v.precioNino)}</strong><small>{origenPrecio(v)}</small></>)}</Segun></td>
               </tr>
               {p.edadesNino && (
                 <tr>
@@ -73,8 +75,10 @@ const webSinProtocolo = p.webOficial.replace(/^https?:\/\//, '').replace(/\/$/, 
                 </tr>
               )}
               <tr>
-                <th scope="row">Parking</th>
-                <td>{p.parking == null ? CONSULTAR : <strong>desde {euros(p.parking)}</strong>}{p.notaParking && <small>{p.notaParking}</small>}</td>
+                <th scope="row">Parking (coche)</th>
+                <td>{p.parking == null
+                  ? <>{CONSULTAR}{p.notaParking && <small>{p.notaParking}</small>}</>
+                  : <><strong>{textoParking(p)}</strong><small><a href={p.parking.enlace} rel="noopener">{p.parking.fuente}</a>, {fecha(p.parking.fecha)}. {p.parking.nota}</small></>}</td>
               </tr>
               <tr>
                 <th scope="row">Temporada</th>
@@ -131,7 +135,7 @@ const webSinProtocolo = p.webOficial.replace(/^https?:\/\//, '').replace(/\/$/, 
         <h2 id="faq-titulo">Preguntas frecuentes</h2>
       </div>
       <div class="faq">
-        {faq.map((q) => <details><summary>{q.pregunta}</summary><p>{q.respuesta}</p></details>)}
+        <Segun de={[p]}>{(v) => preguntas(v).map((q) => <details><summary>{q.pregunta}</summary><p>{q.respuesta}</p></details>)}</Segun>
       </div>
     </div>
   </section>
@@ -176,7 +180,7 @@ const webSinProtocolo = p.webOficial.replace(/^https?:\/\//, '').replace(/\/$/, 
   .ir-calculadora { position: fixed; inset: auto 1rem calc(1rem + env(safe-area-inset-bottom)); z-index: 20; box-shadow: 0 4px 16px rgb(0 0 0 / .3); }
   .ir-calculadora.oculto { display: none; }
   .cabecera-fila { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem; }
-  .gran-dibujo :global(svg) { width: clamp(72px, 10vw, 112px); height: auto; color: var(--navy); }
+  .gran-dibujo :global(svg) { width: clamp(72px, 10vw, 112px); height: auto; color: var(--dibujo); }
   .ficha-rejilla { display: grid; gap: 2.5rem; padding-block: clamp(2rem, 5vw, 3.5rem); }
   .ficha-compra { display: grid; gap: .75rem; align-content: start; padding: 0 1.25rem 1.5rem; background: var(--tarjeta); border: 2px solid var(--regla); border-radius: 6px; }
   .ficha-compra .cinta-franja { margin-inline: -1.25rem; border-radius: 4px 4px 0 0; }

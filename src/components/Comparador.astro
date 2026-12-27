@@ -1,14 +1,14 @@
 ---
 // Comparador de un parque: cuánto cuesta tu grupo en cada web y dónde sale más barato.
 // Las cifras vienen de data/parques.json (campo ofertas). Al cambiar el grupo, el navegador recalcula el orden.
-import { ordenarOfertas } from '../lib/ofertas.js';
+import { ordenarOfertas, alDia, terminada } from '../lib/ofertas.js';
 import { euros } from '../lib/calculo.js';
-import { fecha } from '../lib/parques.js';
+import { fecha, HOY } from '../lib/parques.js';
 
 const { parque: p } = Astro.props;
 const ADULTOS = 2;
 const NINOS = 0;
-const filas = ordenarOfertas(p.ofertas, ADULTOS, NINOS);
+const filas = ordenarOfertas(alDia(p.ofertas, HOY), ADULTOS, NINOS);
 const primero = filas.find((f) => f.t.valor != null);
 const textoFalta = (t) => (t.falta === 'precioNino' ? 'Falta el precio de niño: no podemos calcular el total.' : 'Sin precio de adulto en esta web.');
 ---
@@ -26,19 +26,21 @@ const textoFalta = (t) => (t.falta === 'precioNino' ? 'Falta el precio de niño:
   <ol class="cmp-lista" data-lista>
     {filas.map(({ o, t }) => {
       const mejor = primero?.o === o;
+      const fin = terminada(o, HOY);
       return (
-        <li class:list={['cmp-oferta', { mejor }]} data-oferta data-vendedor={o.vendedor} data-oficial={o.tipo === 'oficial' ? '1' : '0'} data-adulto={o.precioAdulto ?? ''} data-nino={o.precioNino ?? ''}>
+        <li class:list={['cmp-oferta', { mejor }]} data-oferta data-vendedor={o.vendedor} data-oficial={o.tipo === 'oficial' ? '1' : '0'} data-adulto={o.precioAdulto ?? ''} data-nino={o.precioNino ?? ''} data-hasta={o.hasta}>
           <p class="cmp-cabeza">
             <strong>{o.vendedor}</strong>
             <span class="etiqueta">{o.tipo === 'oficial' ? 'Web oficial' : 'Vendedor'}</span>
             <span class="etiqueta destacada" data-mejor hidden={!mejor}>Más barato</span>
           </p>
-          <p class="cmp-precios">
+          <p class="cmp-precios" data-mientras hidden={fin}>
             <span>Adulto: <b>{o.precioAdulto != null ? euros(o.precioAdulto) : 'sin precio'}</b></span>
             <span>Niño: <b>{o.precioNino != null ? euros(o.precioNino) : 'sin precio'}</b></span>
           </p>
-          <p class="cmp-total" data-total>{t.valor != null ? `Tu grupo: ${euros(t.valor / 100)}` : textoFalta(t)}</p>
-          <p class="pequeno suave">{o.nota} Revisado el {fecha(o.fecha)}.</p>
+          <p class="cmp-total" data-total data-mientras hidden={fin}>{t.valor != null ? `Tu grupo: ${euros(t.valor / 100)}` : textoFalta(t)}</p>
+          <p class="pequeno suave" data-mientras hidden={fin}>{o.nota} Revisado el {fecha(o.fecha)}.</p>
+          {o.hasta && <p class="pequeno" data-fin hidden={!fin}>Esta oferta terminó el {fecha(o.hasta)}. Mira el precio actual en su web.</p>}
           {o.afiliado && <p class="pequeno">Enlace de afiliado: si compras, recibimos una comisión y a ti te cuesta lo mismo.</p>}
           <a class="boton chico" href={o.enlace} rel={o.afiliado ? 'sponsored noopener' : 'noopener'} target="_blank">
             Comprar en {o.vendedor}<span class="oculto-visual"> (se abre en otra web)</span>
@@ -50,18 +52,29 @@ const textoFalta = (t) => (t.falta === 'precioNino' ? 'Falta el precio de niño:
 </div>
 
 <script>
-  import { ordenarOfertas } from '../lib/ofertas.js';
+  import { ordenarOfertas, alDia, terminada } from '../lib/ofertas.js';
   import { euros, leerPersonas } from '../lib/calculo.js';
+  import { hoyMadrid } from '../lib/fechas.js';
+  const hoy = hoyMadrid();
 
   document.querySelectorAll('[data-comparador]').forEach((raiz) => {
     const lista = raiz.querySelector('[data-lista]');
     const entradas = [...lista.querySelectorAll('[data-oferta]')];
-    const ofertas = entradas.map((li) => ({
+    const publicadas = entradas.map((li) => ({
       vendedor: li.dataset.vendedor,
       tipo: li.dataset.oficial === '1' ? 'oficial' : 'vendedor',
       precioAdulto: li.dataset.adulto === '' ? null : Number(li.dataset.adulto),
       precioNino: li.dataset.nino === '' ? null : Number(li.dataset.nino),
+      hasta: li.dataset.hasta,
     }));
+    const ofertas = alDia(publicadas, hoy);
+    const acabadas = publicadas.map((o) => terminada(o, hoy));
+    // Al pasar la fecha límite, la oferta pierde su precio y deja de contar, aunque la web no se haya vuelto a publicar.
+    entradas.forEach((li, i) => {
+      li.querySelectorAll('[data-mientras]').forEach((e) => { e.hidden = acabadas[i]; });
+      const fin = li.querySelector('[data-fin]');
+      if (fin) fin.hidden = !acabadas[i];
+    });
     const adultos = raiz.querySelector('input[name="adultos"]');
     const ninos = raiz.querySelector('input[name="ninos"]');
     const error = raiz.querySelector('[data-error]');
@@ -107,6 +120,7 @@ const textoFalta = (t) => (t.falta === 'precioNino' ? 'Falta el precio de niño:
     adultos.addEventListener('input', enviar);
     ninos.addEventListener('input', enviar);
     document.addEventListener('grupo', (e) => recibir(e.detail));
+    if (acabadas.includes(true)) pintar();
     // Si la calculadora ya había cargado un enlace compartido, se empieza con su grupo.
     const calculadora = document.getElementById('calculadora');
     if (calculadora) recibir({ adultos: calculadora.querySelector('#adultos').value, ninos: calculadora.querySelector('#ninos').value });
@@ -127,6 +141,6 @@ const textoFalta = (t) => (t.falta === 'precioNino' ? 'Falta el precio de niño:
   .cmp-total { margin: 0; font-weight: 700; }
   .cmp-oferta .boton { justify-self: start; }
   .etiqueta { font-size: .8rem; font-weight: 700; padding: .15rem .6rem; border-radius: 999px; background: var(--fondo-suave); color: var(--tinta); }
-  .etiqueta.destacada { background: var(--ahorro); color: #fff; }
+  .etiqueta.destacada { background: var(--ahorro); color: light-dark(#fff, var(--navy)); }
   .error { margin: 0; font-weight: 700; color: var(--error); }
 </style>

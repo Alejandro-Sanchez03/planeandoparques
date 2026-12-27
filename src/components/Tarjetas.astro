@@ -1,10 +1,11 @@
 ---
 import FilaParque from './FilaParque.astro';
-import { parques, TIPOS } from '../lib/parques.js';
+import { parques, tramosDe, TIPOS } from '../lib/parques.js';
 import { normalizar } from '../lib/calculo.js';
 
 const ordenados = [...parques].sort((a, b) => (a.precioAdulto ?? Infinity) - (b.precioAdulto ?? Infinity));
 const maximo = Math.max(1, ...parques.map((p) => p.precioAdulto ?? 0));
+const precios = (p) => JSON.stringify(tramosDe([p]).map(({ despues, hasta, parques: [v] }) => ({ despues, hasta, precio: v.precioAdulto })));
 const buscable = (p) => normalizar(`${p.nombre} ${p.ciudad} ${p.zona} ${TIPOS[p.tipo]}`);
 ---
 <div class="filtros">
@@ -30,7 +31,7 @@ const buscable = (p) => normalizar(`${p.nombre} ${p.ciudad} ${p.zona} ${TIPOS[p.
 <p id="cuantos" class="suave" role="status" aria-live="polite"></p>
 <ul class="filas" id="lista">
   {ordenados.map((p) => (
-    <li data-nombre={p.nombre} data-tipo={p.tipo} data-precio={p.precioAdulto ?? ''} data-busca={buscable(p)}>
+    <li data-nombre={p.nombre} data-tipo={p.tipo} data-precios={precios(p)} data-busca={buscable(p)}>
       <FilaParque p={p} maximo={maximo} />
     </li>
   ))}
@@ -42,8 +43,12 @@ const buscable = (p) => normalizar(`${p.nombre} ${p.ciudad} ${p.zona} ${TIPOS[p.
 
 <script>
   import { normalizar } from '../lib/calculo.js';
+  import { vigente } from '../lib/ofertas.js';
+  import { hoyMadrid } from '../lib/fechas.js';
   const $ = (id) => document.getElementById(id);
   const fichas = [...$('lista').children];
+  const hoy = hoyMadrid();
+  const precioDe = new Map(fichas.map((f) => [f, JSON.parse(f.dataset.precios).find((t) => vigente(t, hoy))?.precio ?? Infinity]));
   const chips = [...document.querySelectorAll('.chip')];
   // Si llegamos con ?tipo=..., dejamos ese tipo marcado desde el principio.
   const pedido = new URLSearchParams(location.search).get('tipo') ?? '';
@@ -56,7 +61,7 @@ const buscable = (p) => normalizar(`${p.nombre} ${p.ciudad} ${p.zona} ${TIPOS[p.
       f.hidden = !visible;
       if (visible) n++;
     }
-    const precio = (f) => (f.dataset.precio === '' ? Infinity : Number(f.dataset.precio));
+    const precio = (f) => precioDe.get(f);
     const nombre = (a, b) => a.dataset.nombre.localeCompare(b.dataset.nombre, 'es');
     const criterio = $('orden').value === 'nombre' ? nombre : (a, b) => (precio(a) === precio(b) ? nombre(a, b) : precio(a) - precio(b));
     $('lista').append(...[...fichas].sort(criterio));
@@ -75,7 +80,7 @@ const buscable = (p) => normalizar(`${p.nombre} ${p.ciudad} ${p.zona} ${TIPOS[p.
   .etiqueta-campo { font-weight: 700; }
   .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
   .chip { min-height: 2.75rem; padding: .3rem 1rem; border-radius: var(--radio); border: 2px solid var(--linea); background: var(--tarjeta); color: var(--tinta); font: 700 1.1rem/1 var(--titulos); cursor: pointer; }
-  .chip:hover { border-color: var(--navy); }
+  .chip:hover { border-color: var(--tinta); }
   .chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
   #cuantos { margin-top: .25rem; }
   .vacio { display: grid; gap: 1rem; justify-items: start; padding-block: 2rem; }

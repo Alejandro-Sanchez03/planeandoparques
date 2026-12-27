@@ -1,0 +1,18 @@
+---
+// Enseña lo que depende del precio más barato. Si una oferta con fecha límite va a cambiarlo, deja preparada
+// también la versión siguiente y el navegador muestra la que toca cada día, sin volver a publicar la web.
+// Uso: <Segun de={[p]}>{(v) => <p>{v.precioAdulto}</p>}</Segun>
+import { tramosDe } from '../lib/parques.js';
+const { de } = Astro.props;
+const versiones = await Promise.all(tramosDe(de).map(async (t) => ({ ...t, html: await Astro.slots.render('default', t.parques) })));
+---
+{versiones.length === 1
+  ? <Fragment set:html={versiones[0].html} />
+  : versiones.map((v, i) => <div class="segun" data-tramo data-despues={v.despues ?? ''} data-hasta={v.hasta ?? ''} hidden={i > 0} set:html={v.html} />)}
+<script>
+  import { vigente } from '../lib/ofertas.js';
+  import { hoyMadrid } from '../lib/fechas.js';
+  const hoy = hoyMadrid();
+  document.querySelectorAll('[data-tramo]').forEach((e) => { e.hidden = !vigente(e.dataset, hoy); });
+</script>
+<style>.segun { display: contents; }</style>

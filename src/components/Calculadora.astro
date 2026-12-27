@@ -4,7 +4,7 @@ import { paraCampo } from '../lib/calculo.js';
 const { elegido = 'portaventura', adultos = 2, ninos = 0 } = Astro.props;
 const inicial = parques.find((p) => p.id === elegido);
 const otros = [
-  { id: 'parking', nombre: 'Parking', ayuda: 'Total del día', valor: paraCampo(inicial.parking) },
+  { id: 'parking', nombre: 'Parking', ayuda: 'Total del día', valor: paraCampo(inicial.parking?.precio) },
   { id: 'comida', nombre: 'Comida', ayuda: 'Por persona', valor: '' },
   { id: 'transporte', nombre: 'Transporte', ayuda: 'Total, ida y vuelta', valor: '' },
 ];
@@ -14,6 +14,7 @@ const otros = [
     <div class="campo">
       <label for="parque">¿A qué parque vais?</label>
       <select id="parque">{parques.map((p) => <option value={p.id} selected={p.id === elegido}>{p.nombre}</option>)}</select>
+      <p class="cierre" id="aviso-cierre" role="status" hidden></p>
     </div>
 
     <div class="grupos">

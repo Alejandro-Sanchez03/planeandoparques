@@ -1,13 +1,12 @@
 ---
-// Aviso de parque cerrado por temporada. Sale de "reapertura" en parques.json y se quita solo cuando llega ese día.
-import { fecha } from '../lib/parques.js';
+// Aviso de parque cerrado por temporada. Sale solo entre "cierre" (último día abierto) y "reapertura" de parques.json.
+import { fecha, HOY } from '../lib/parques.js';
+import { cerrado } from '../lib/fechas.js';
 const { p } = Astro.props;
 ---
-{p.reapertura && <p class="cierre" data-reapertura={p.reapertura}><strong>Cerrado por temporada.</strong> Abre el {fecha(p.reapertura)}.</p>}
+{p.reapertura && <p class="cierre" data-reapertura={p.reapertura} data-cierre={p.cierre} hidden={!cerrado(p, HOY)}><strong>Cerrado por temporada.</strong> Abre el {fecha(p.reapertura)}.</p>}
 <script>
-  const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
-  document.querySelectorAll('[data-reapertura]').forEach((a) => { a.hidden = hoy >= a.dataset.reapertura; });
+  import { cerrado, hoyMadrid } from '../lib/fechas.js';
+  const hoy = hoyMadrid();
+  document.querySelectorAll('[data-reapertura]').forEach((a) => { a.hidden = !cerrado(a.dataset, hoy); });
 </script>
-<style>
-  .cierre { justify-self: start; width: fit-content; margin-top: .5rem; padding: .35rem .7rem; border-left: 4px solid var(--error); background: light-dark(#fbe9ec, #3a1622); color: var(--tinta); font-size: .98rem; line-height: 1.35; }
-</style>

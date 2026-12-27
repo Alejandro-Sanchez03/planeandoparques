@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Foto from '../../components/Foto.astro';
 import bocadillos from '../../assets/fotos/bocadillos.jpg';
+import Segun from '../../components/Segun.astro';
 import Calculadora from '../../components/Calculadora.astro';
 import BotonEntradas from '../../components/BotonEntradas.astro';
 import { configuracion as c, origen } from '../../../configuracion.mjs';
@@ -16,9 +17,11 @@ const dia = String(g.frontmatter.fecha).slice(0, 10);
 const p = parques.find((x) => x.id === parque);
 if (!p) throw new Error(`La guía "${titulo}" nombra un parque que no existe: ${parque}`);
 const { Content } = g;
-const filas = [['Entradas de adulto', adultos, p.precioAdulto], ['Entradas de niño', ninos, p.precioNino]].filter(([, n]) => n > 0);
-const completo = filas.every(([, , x]) => x != null);
-const suma = filas.reduce((s, [, n, x]) => s + n * Math.round((x ?? 0) * 100), 0) / 100;
+const cuentas = (v) => {
+  const filas = [['Entradas de adulto', adultos, v.precioAdulto], ['Entradas de niño', ninos, v.precioNino]].filter(([, n]) => n > 0);
+  const suma = filas.reduce((s, [, n, x]) => s + n * Math.round((x ?? 0) * 100), 0) / 100;
+  return { filas, suma, completo: filas.every(([, , x]) => x != null) };
+};
 const absoluta = (r) => new URL(r, origen).href;
 const datos = [
   { '@type': 'Article', headline: titulo, description: descripcion, datePublished: dia, inLanguage: 'es', author: { '@type': 'Organization', name: c.nombre }, mainEntityOfPage: absoluta(Astro.url.pathname) },
@@ -40,19 +43,23 @@ const datos = [
   <article class="ancho guia-cuerpo">
     <section class="tarjeta resumen">
       <h2>Lo que cuestan las entradas</h2>
-      <table>
-        <tbody>
-          {filas.map(([nombre, n, x]) => (
-            <tr><th scope="row">{nombre} ({n})</th><td>{x == null ? CONSULTAR : `${n} × desde ${euros(x)}`}</td></tr>
-          ))}
-        </tbody>
-        {suma > 0 && (
-        <tfoot>
-          <tr><th scope="row">{completo ? 'Total de entradas' : 'Total sin lo que falta por consultar'}</th><td>desde {euros(suma)}</td></tr>
-        </tfoot>
-      )}
-      </table>
-      {p.fuentePrecio && <p class="pequeno suave">Fuente: {origenPrecio(p)}. Los demás gastos dependen de vosotros: súmalos en la calculadora.</p>}
+      <Segun de={[p]}>{(v) => { const { filas, suma, completo } = cuentas(v); return (
+        <>
+        <table>
+          <tbody>
+            {filas.map(([nombre, n, x]) => (
+              <tr><th scope="row">{nombre} ({n})</th><td>{x == null ? CONSULTAR : `${n} × desde ${euros(x)}`}</td></tr>
+            ))}
+          </tbody>
+          {suma > 0 && (
+          <tfoot>
+            <tr><th scope="row">{completo ? 'Total de entradas' : 'Total sin lo que falta por consultar'}</th><td>desde {euros(suma)}</td></tr>
+          </tfoot>
+        )}
+        </table>
+        {v.fuentePrecio && <p class="pequeno suave">Fuente: {origenPrecio(v)}. Los demás gastos dependen de vosotros: súmalos en la calculadora.</p>}
+        </>
+      ); }}</Segun>
     </section>
     <div class="texto"><Content /></div>
     <section class="bloque-calc">

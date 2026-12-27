@@ -5,13 +5,12 @@ import noria from '../assets/fotos/noria.jpg';
 import Icono from '../components/Icono.astro';
 import FilaParque from '../components/FilaParque.astro';
 import { configuracion as c, origen, base } from '../../configuracion.mjs';
-import { parques, ruta, origenPrecio } from '../lib/parques.js';
-import { euros } from '../lib/calculo.js';
+import { parques, ruta } from '../lib/parques.js';
+import { MAX_PERSONAS } from '../lib/calculo.js';
 
 const descripcion = 'Suma entradas, parking, comida, transporte y hotel y descubre cuánto os cuesta de verdad un día en un parque de España o Europa.';
 const destacados = ['portaventura', 'parque-warner', 'parque-atracciones-madrid'].map((id) => parques.find((p) => p.id === id)).filter(Boolean);
 const maximo = Math.max(1, ...parques.map((p) => p.precioAdulto ?? 0));
-const ejemplo = parques.find((p) => p.id === 'portaventura');
 const guias = Object.values(import.meta.glob('../guias/*.md', { eager: true }))
   .map((g) => ({ id: g.file.split('/').pop().replace('.md', ''), titulo: g.frontmatter.titulo, descripcion: g.frontmatter.descripcion }));
 const guia = guias[0];
@@ -37,13 +36,24 @@ const tiles = [
   <section class="inicio">
     <div class="ancho inicio-rejilla">
       <div>
-        <p class="eyebrow">Comparador de entradas de parques</p>
         <h1>{c.eslogan}</h1>
-        <p class="lead">Mira en qué web sale más barata la entrada de cada parque. Después suma comida, parking, viaje y hotel y ve el total de tu día.</p>
-        <div class="acciones">
-          <a class="boton" href={comparador}>Comparar entradas <Icono nombre="flecha" tamano={18} /></a>
-          <a class="boton secundario" href={calculadora}>Calcular mi día</a>
-        </div>
+        <p class="lead">Elige el parque y cuántos vais. Partimos del precio de las entradas y tú añades la comida, el viaje y el hotel.</p>
+        <form class="empezar" action={calculadora} method="get" aria-label="Calcular mi día de parque">
+          <div class="campo parque">
+            <label for="i-parque">Parque</label>
+            <select id="i-parque" name="parque">{parques.map((p) => <option value={p.id}>{p.nombre}</option>)}</select>
+          </div>
+          <div class="campo">
+            <label for="i-adultos">Adultos</label>
+            <input id="i-adultos" name="adultos" type="number" inputmode="numeric" min="0" max={MAX_PERSONAS} value="2" required />
+          </div>
+          <div class="campo">
+            <label for="i-ninos">Niños</label>
+            <input id="i-ninos" name="ninos" type="number" inputmode="numeric" min="0" max={MAX_PERSONAS} value="0" required />
+          </div>
+          <button class="boton" type="submit">Calcular mi día <Icono nombre="flecha" tamano={18} /></button>
+        </form>
+        <p class="alternativa">¿Solo quieres la entrada? <a href={comparador}>Compara dónde sale más barata</a></p>
         <ul class="sellos">
           <li><Icono nombre="check" tamano={18} /> Precios con fuente y fecha</li>
           <li><Icono nombre="check" tamano={18} /> Sin registro ni cuentas</li>
@@ -51,14 +61,33 @@ const tiles = [
         </ul>
       </div>
       <div class="escena">
-      <Foto src={noria} alt="Noria a contraluz con el sol detrás" />
-      <aside class="tique" aria-label="Ejemplo de cálculo">
-        <p class="eyebrow">Ejemplo</p>
-        <p class="tique-titulo">Solo entradas: 2 adultos en {ejemplo.nombre}</p>
-        <p class="tique-total"><small>desde</small> {euros(ejemplo.precioAdulto * 2)}</p>
-        <p class="tique-nota">{euros(ejemplo.precioAdulto)} por adulto, precio «desde». {origenPrecio(ejemplo)}.</p>
-      </aside>
+        <Foto src={noria} alt="Noria a contraluz con el sol detrás" />
       </div>
+    </div>
+  </section>
+
+  <section class="seccion alterna" aria-labelledby="pasos-titulo">
+    <div class="ancho">
+      <div class="encabezado">
+        <h2 id="pasos-titulo">Tres pasos para saber cuánto cuesta tu día</h2>
+      </div>
+      <ol class="pasos">
+        <li>
+          <span class="num" aria-hidden="true">1</span>
+          <h3>Elige el parque</h3>
+          <p class="suave">Verás el precio «desde» de la entrada de adulto, con su fuente y su fecha de revisión.</p>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">2</span>
+          <h3>Cuenta quién va</h3>
+          <p class="suave">Adultos y niños, más parking, comida, transporte u hotel. Lo que dejes vacío no se suma.</p>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">3</span>
+          <h3>Mira el total</h3>
+          <p class="suave">El total y lo que sale por persona, al momento. Puedes compartir el cálculo con un enlace.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -89,33 +118,8 @@ const tiles = [
     </div>
   </section>
 
-  <section class="seccion" aria-labelledby="pasos-titulo">
-    <div class="ancho">
-      <div class="encabezado">
-        <h2 id="pasos-titulo">Tres pasos para saber cuánto cuesta tu día</h2>
-      </div>
-      <ol class="pasos">
-        <li>
-          <span class="num" aria-hidden="true">1</span>
-          <h3>Elige el parque</h3>
-          <p class="suave">Verás el precio «desde» de la entrada de adulto, con su fuente y su fecha de revisión.</p>
-        </li>
-        <li>
-          <span class="num" aria-hidden="true">2</span>
-          <h3>Cuenta quién va</h3>
-          <p class="suave">Adultos y niños, más parking, comida, transporte u hotel. Lo que dejes vacío no se suma.</p>
-        </li>
-        <li>
-          <span class="num" aria-hidden="true">3</span>
-          <h3>Mira el total</h3>
-          <p class="suave">El total y lo que sale por persona, al momento. Puedes compartir el cálculo con un enlace.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
   {guia && (
-    <section class="seccion alterna" aria-labelledby="guias-titulo">
+    <section class="seccion" aria-labelledby="guias-titulo">
       <div class="ancho">
         <div class="encabezado">
           <h2 id="guias-titulo">Ejemplos para planificar</h2>
@@ -146,17 +150,15 @@ const tiles = [
   .inicio-rejilla { display: grid; gap: 2.5rem; align-items: center; }
   .inicio h1 { max-width: 16ch; }
   .inicio .lead { margin-top: 1.1rem; max-width: 36rem; }
-  .inicio .acciones { margin-top: 1.75rem; }
+  .empezar { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.75rem; padding: 1.25rem; background: var(--tarjeta); border: 2px solid var(--regla); border-radius: 6px; box-shadow: 8px 8px 0 var(--naranja); }
+  .empezar .campo { min-width: 0; align-content: start; }
+  .empezar .parque, .empezar .boton { grid-column: 1 / -1; }
+  .alternativa { margin-top: 1.5rem; }
+  .alternativa a { display: inline-block; padding-block: .4rem; font-weight: 700; }
   .sellos { list-style: none; margin: 1.75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; font-weight: 600; color: var(--tinta); }
   .sellos li { display: inline-flex; align-items: center; gap: .45rem; }
   .sellos :global(.icono) { color: var(--naranja); }
   .escena { max-width: 34rem; }
-  .tique { position: relative; width: min(100% - 2rem, 24rem); margin: -3.5rem 0 0 1rem; padding: 1.5rem 1.6rem; background: var(--tarjeta); border: 2px solid var(--regla); border-radius: 6px; box-shadow: 8px 8px 0 var(--naranja); }
-  .tique .eyebrow { margin-bottom: .4rem; }
-  .tique-titulo { font-weight: 700; }
-  .tique-total { font: 700 3.2rem/1 var(--titulos); margin-top: .35rem; color: var(--tinta); }
-  .tique-total small { margin-right: .3rem; font: 600 1.25rem var(--titulos); color: var(--suave); }
-  .tique-nota { margin-top: .4rem; font-size: .95rem; color: var(--suave); }
   .nota { margin-top: 1.5rem; max-width: 60ch; }
   .pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; }
   .pasos li { display: grid; gap: .4rem; align-content: start; }
@@ -165,5 +167,6 @@ const tiles = [
   .guia-destacada { display: grid; gap: .75rem; max-width: 52rem; align-content: start; color: var(--tinta); text-decoration: none; }
   .guia-destacada:hover h3 { text-decoration: underline; }
   @media (min-width: 48rem) { .pasos { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 40rem) { .empezar { grid-template-columns: 2fr 1fr 1fr; } .empezar .parque { grid-column: auto; } }
   @media (min-width: 56rem) { .inicio-rejilla { grid-template-columns: 1.15fr .85fr; } }
 </style>

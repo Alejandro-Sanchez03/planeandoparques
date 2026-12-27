@@ -1,7 +1,14 @@
 import { calcular, euros, paraCampo, aEnlace, deEnlace, leerPersonas, MAX_PERSONAS } from '../lib/calculo.js';
+import { vigente } from '../lib/ofertas.js';
+import { cerrado, fecha, hoyMadrid } from '../lib/fechas.js';
 
 const $ = (id) => document.getElementById(id);
-const parques = JSON.parse($('datos-parques').textContent);
+const hoy = hoyMadrid();
+// De cada parque se usa el precio que vale hoy: las ofertas con fecha límite dejan de contar al terminar.
+const parques = JSON.parse($('datos-parques').textContent).map((p) => {
+  const i = Math.max(0, p.tramos.findIndex((t) => vigente(t, hoy)));
+  return { ...p, ...p.tramos[i], cambiado: i > 0 };
+});
 const CAMPOS = ['adultos', 'ninos', 'precioAdulto', 'precioNino', 'parking', 'comida', 'transporte', 'hotel'];
 const formulario = $('calculadora');
 const parque = () => parques.find((p) => p.id === $('parque').value) ?? parques[0];
@@ -26,10 +33,14 @@ function pintar() {
     if (r.errores[c] || falta) $(c).setAttribute('aria-invalid', 'true');
     else $(c).removeAttribute('aria-invalid');
   }
-  const nota = (valor, texto) => (valor == null ? '' : texto === paraCampo(valor) ? `desde ${euros(valor)} · ${p.origen}` : 'Precio puesto por ti');
+  const nota = (valor, texto, origen = p.origen) => (valor == null ? '' : texto === paraCampo(valor) ? `desde ${euros(valor)} · ${origen}` : 'Precio puesto por ti');
   $('precioAdulto-nota').textContent = nota(p.adulto, campos.precioAdulto);
   $('precioNino-nota').textContent = [p.edades && `Niños ${p.edades}.`, nota(p.nino, campos.precioNino)].filter(Boolean).join(' ');
-  $('parking-nota').textContent = ['Total del día', nota(p.parking, campos.parking)].filter(Boolean).join('. ');
+  const parkingGratis = p.parkingGratis && campos.parking.trim() === '';
+  $('parking-nota').textContent = ['Total del día', parkingGratis ? `Gratuito · ${p.origenParking}` : nota(p.parking, campos.parking, p.origenParking)].filter(Boolean).join('. ');
+  const cierra = cerrado(p, hoy);
+  $('aviso-cierre').hidden = !cierra;
+  $('aviso-cierre').textContent = cierra ? `Cerrado por temporada. Abre el ${fecha(p.reapertura)}.` : '';
   $('caja-hotel').hidden = !campos.conHotel;
   const atajo = $('usar-adulto');
   atajo.hidden = !(r.faltan.includes('precioNino') && campos.precioNino.trim() === '' && !r.errores.precioAdulto && campos.precioAdulto.trim());
@@ -57,6 +68,7 @@ function pintar() {
       dt.append(s);
     }
     if (l.falta) { dd.textContent = 'Falta'; dd.className = 'falta'; }
+    else if (l.importe === null && l.id === 'parking' && parkingGratis) { dd.textContent = 'Gratuito'; dd.className = 'sin'; }
     else if (l.importe === null) { dd.textContent = 'Sin incluir'; dd.className = 'sin'; }
     else if (l.importe === 0) { dd.textContent = 'Sin coste, según tú'; dd.className = 'sin'; }
     else dd.textContent = euros(l.importe / 100);
@@ -64,7 +76,7 @@ function pintar() {
     return fila;
   }));
   $('r-origen').textContent = p.origen
-    ? `Precios «desde» orientativos. Fuente: ${p.origen}. Los que cambies tú sustituyen a esos.`
+    ? `Precios «desde» orientativos. Entradas: ${p.origen}.${p.origenParking ? ` Parking: ${p.origenParking}.` : ''} Los que cambies tú sustituyen a esos.`
     : 'De este parque no tenemos precio todavía. Consultar en la web oficial.';
 
   const boton = $('r-entradas');
@@ -120,7 +132,7 @@ $('fija').addEventListener('click', (e) => {
 $('usar-adulto').addEventListener('click', () => { $('precioNino').value = $('precioAdulto').value; pintar(); $('precioNino').focus(); });
 
 $('compartir').addEventListener('click', async () => {
-  const url = location.href.split('#')[0] + aEnlace($('parque').value, leer());
+  const url = location.href.split(/[?#]/)[0] + aEnlace($('parque').value, leer());
   const tactil = matchMedia('(pointer: coarse)').matches;
   if (tactil && navigator.share) {
     try { await navigator.share({ title: `Nuestro día en ${parque().nombre}`, url }); return; }
@@ -155,9 +167,12 @@ const vigia = new IntersectionObserver((es) => {
 vigia.observe($('resultado'));
 vigia.observe(formulario.querySelector('.datos'));
 
-const preseleccion = new URLSearchParams(location.search).get('parque');
-if (preseleccion && !location.hash && parques.some((p) => p.id === preseleccion)) {
-  $('parque').value = preseleccion;
-  ponerPrecios();
+// La portada abre la calculadora con ?parque=...&adultos=...&ninos=...
+const pedido = new URLSearchParams(location.search);
+if (!location.hash) {
+  const elegido = parques.some((p) => p.id === pedido.get('parque'));
+  if (elegido) $('parque').value = pedido.get('parque');
+  for (const c of ['adultos', 'ninos']) if (pedido.has(c)) $(c).value = pedido.get(c).slice(0, 3);
+  if (elegido || parque().cambiado) ponerPrecios();
 }
 if (!abrirEnlace()) pintar();

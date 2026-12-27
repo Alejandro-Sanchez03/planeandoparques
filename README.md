@@ -28,7 +28,25 @@ Reglas:
 - Si no sabes un precio, escribe `null`. La web aparecerá como "sin precio" y no contará como la más barata. No escribas 0.
 - Solo cuentan precios que hayas visto en la web. Para la comparación usamos la entrada general de un día, para adulto y para niño. Packs, bonos, combinados y entradas de tarde no van aquí.
 - En empate gana la web que tiene precio de niño y, si sigue el empate, la oficial.
-- El parking es un dato aparte (`parking`). Si no lo sabes, `null`; la web dirá "Consultar en la web oficial".
+- Si la oferta tiene fecha límite, añade `"hasta": "2026-12-31"`. Cuenta ese día incluido; al siguiente deja de contar sola, aunque no se vuelva a publicar la web.
+
+## Cambiar el parking
+
+El parking (precio por coche y día) lleva su propia fuente y su propia fecha:
+
+```json
+"parking": {
+  "precio": 16,
+  "fuente": "Parque Warner",
+  "enlace": "https://www.parquewarner.com/horarios-y-precios/precios",
+  "fecha": "2026-12-27",
+  "nota": "Turismo. Parking cubierto: 19 €."
+},
+```
+
+- `nota` es opcional.
+- Si la web oficial dice que es gratuito, cambia la línea de `precio` por `"gratis": true`. No escribas 0.
+- Si no lo sabes, `"parking": null`; la web dirá "Consultar en la web oficial".
 
 ## Enlace de afiliado
 
@@ -42,9 +60,9 @@ En la entrada de `ofertas` de esa web, añade `"afiliado": true` y pon el enlace
    - `zona`: provincia o país.
    - `tipo`: `tematico`, `atracciones` o `acuatico`.
    - `edadesNino`: por ejemplo `"de 4 a 10 años"`.
-   - `notaParking`: opcional, una frase sobre el parking si no tienes un precio fiable.
+   - `notaParking`: opcional, una frase sobre el parking si no tienes un precio fiable (con `parking` en `null`).
    - `ofertas`: una entrada por web de venta (ver «Cambiar un precio»). Pon siempre la web oficial, aunque no tenga precio.
-   - `reapertura`: solo si el parque está cerrado por temporada. Es el día en que abre (`2027-04-30`); el aviso se quita solo al llegar la fecha.
+   - `cierre` y `reapertura`: para el aviso «Cerrado por temporada». `cierre` es el último día abierto (`2027-01-06`) y `reapertura`, el día en que vuelve a abrir (`2027-02-19`). El aviso sale y se quita solo. Si el parque ya está cerrado, basta con `reapertura`.
    - `temporada`, `comoLlegar`, `consejos` y `preguntas`: los textos de la página. Pon solo lo que hayas comprobado.
 
 La fila del comparador, la ficha del parque y la calculadora se crean solas.

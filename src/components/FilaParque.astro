@@ -1,13 +1,14 @@
 ---
 // Una fila del comparador: nombre, precio «desde» de adulto con su fuente y fecha, y una barra proporcional al precio más alto.
 import Icono from './Icono.astro';
+import Segun from './Segun.astro';
 import AvisoCierre from './AvisoCierre.astro';
 import { ruta, lugar, fecha, sinConfirmar, CONSULTAR, TIPOS } from '../lib/parques.js';
 import { euros } from '../lib/calculo.js';
 
 const { p, maximo = 1 } = Astro.props;
 const dibujo = { tematico: 'castillo', atracciones: 'noria', acuatico: 'ola' }[p.tipo];
-const porcentaje = p.precioAdulto == null ? 0 : Math.max(4, Math.round((p.precioAdulto / maximo) * 100));
+const porcentaje = (precio) => Math.min(100, Math.max(4, Math.round((precio / maximo) * 100)));
 ---
 <article class="fila">
   <span class={`tipo-icono ${p.tipo}`} aria-hidden="true"><Icono nombre={dibujo} tamano={26} /></span>
@@ -18,15 +19,15 @@ const porcentaje = p.precioAdulto == null ? 0 : Math.max(4, Math.round((p.precio
     <AvisoCierre p={p} />
   </div>
   <div class="fila-precio">
-    {p.precioAdulto == null
+    <Segun de={[p]}>{(v) => (v.precioAdulto == null
       ? <p class="sin-precio">{CONSULTAR}</p>
       : (
         <>
-          <p class="precio"><small>desde</small> <strong>{euros(p.precioAdulto)}</strong> <small>adulto</small></p>
-          <div class="cinta" style={`--pct:${porcentaje}%`} aria-hidden="true"><span></span></div>
-          <p class="pequeno suave">En {p.fuentePrecio}, revisado el {fecha(p.fechaRevision)}.{sinConfirmar(p) && ' Sin confirmar en la web oficial.'}</p>
+          <p class="precio"><small>desde</small> <strong>{euros(v.precioAdulto)}</strong> <small>adulto</small></p>
+          <div class="cinta" style={`--pct:${porcentaje(v.precioAdulto)}%`} aria-hidden="true"><span></span></div>
+          <p class="pequeno suave">En {v.fuentePrecio}, revisado el {fecha(v.fechaRevision)}.{sinConfirmar(v) && ' Sin confirmar en la web oficial.'}</p>
         </>
-      )}
+      ))}</Segun>
   </div>
   <a class="boton chico secundario fila-accion" href={ruta(`parques/${p.id}/`)}>Ver precios<span class="oculto-visual"> de {p.nombre}</span></a>
 </article>

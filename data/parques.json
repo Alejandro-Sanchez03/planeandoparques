@@ -6,11 +6,19 @@
     "zona": "Tarragona",
     "tipo": "tematico",
     "edadesNino": "de 4 a 10 años",
-    "parking": null,
+    "parking": {
+      "precio": 15,
+      "fuente": "PortAventura World",
+      "enlace": "https://www.portaventuraworld.com/entradas/otros-extras",
+      "fecha": "2026-12-27",
+      "nota": "Turismo, por día y con un solo acceso. Por internet se compra junto con la entrada. Otra página oficial indica desde 16 €."
+    },
+    "cierre": "2027-01-06",
+    "reapertura": "2027-02-19",
     "temporada": {
-      "texto": "La temporada 2027 empieza el 19 de febrero de 2027, según la prensa local. El calendario de días y horarios puede cambiar.",
-      "fuente": "Diari de Tarragona",
-      "enlace": "https://www.diaridetarragona.com/costa/276620/portaventura-comenzara-temporada-2027-19-febrero.html"
+      "texto": "Abre hasta el 6 de enero de 2027 y vuelve a abrir el 19 de febrero. Después no abre todos los días. El calendario puede cambiar.",
+      "fuente": "calendario oficial de PortAventura",
+      "enlace": "https://www.portaventuraworld.com/horarios-calendario"
     },
     "webOficial": "https://www.portaventuraworld.com/",
     "ofertas": [
@@ -83,7 +91,13 @@
     "zona": "Madrid",
     "tipo": "tematico",
     "edadesNino": "de 100 a 140 cm de altura",
-    "parking": null,
+    "parking": {
+      "precio": 16,
+      "fuente": "Parque Warner",
+      "enlace": "https://www.parquewarner.com/horarios-y-precios/precios",
+      "fecha": "2026-12-27",
+      "nota": "Turismo. Parking cubierto: 19 €."
+    },
     "temporada": null,
     "webOficial": "https://www.parquewarner.com/",
     "ofertas": [
@@ -103,6 +117,7 @@
         "precioAdulto": 42.9,
         "precioNino": 37.9,
         "fecha": "2026-12-27",
+        "hasta": "2026-12-31",
         "nota": "Entrada de 1 día, oferta hasta el 31 de diciembre de 2026. Adulto de más de 140 cm y niño de 100 a 140 cm."
       },
       {
@@ -149,8 +164,20 @@
     "zona": "Toledo",
     "tipo": "tematico",
     "edadesNino": "de 3 a 13 años",
-    "parking": null,
-    "temporada": null,
+    "parking": {
+      "gratis": true,
+      "fuente": "Puy du Fou",
+      "enlace": "https://puydufouespana.com/espana/es/como-llegar",
+      "fecha": "2026-12-27",
+      "nota": "También hay un parking preferente aparte."
+    },
+    "cierre": "2027-01-05",
+    "reapertura": "2027-03-13",
+    "temporada": {
+      "texto": "La temporada de Navidad termina el 5 de enero de 2027 y el parque vuelve a abrir el 13 de marzo. No abre todos los días. El calendario puede cambiar.",
+      "fuente": "calendario oficial de Puy du Fou España",
+      "enlace": "https://puydufouespana.com/espana/es/calendario-horarios"
+    },
     "webOficial": "https://www.puydufou.com/espana/es",
     "ofertas": [
       {
@@ -172,7 +199,6 @@
         "nota": "Entrada de 1 día al parque. No incluye el espectáculo nocturno. Niño: de 3 a 13 años."
       }
     ],
-    "notaParking": "Varias webs hablan de aparcamiento gratuito en temporadas anteriores, pero no está confirmado.",
     "comoLlegar": [
       {
         "medio": "En coche",
@@ -226,6 +252,7 @@
         "precioAdulto": 23.9,
         "precioNino": 23.9,
         "fecha": "2026-12-27",
+        "hasta": "2026-12-31",
         "nota": "Entrada de 1 día, oferta hasta el 31 de diciembre de 2026. Adulto de más de 140 cm y niño de 100 a 140 cm."
       },
       {
@@ -238,7 +265,7 @@
         "nota": "Precio más bajo en las fechas que hemos mirado. Cambia según el día. Niño: entrada junior."
       }
     ],
-    "notaParking": "Según Taquilla.com es gratuito y compartido con el Zoo, pero no está confirmado.",
+    "notaParking": "Un artículo de 2022 de la web oficial dice que es gratuito, pero no hemos encontrado una confirmación más reciente.",
     "comoLlegar": [
       {
         "medio": "En metro",
@@ -277,7 +304,13 @@
     "zona": "Francia",
     "tipo": "tematico",
     "edadesNino": "de 3 a 11 años",
-    "parking": null,
+    "parking": {
+      "precio": 30,
+      "fuente": "Disneyland Paris",
+      "enlace": "https://www.disneylandparis.com/en-gb/guest-services/parking-fees",
+      "fecha": "2026-12-27",
+      "nota": "Coche de menos de 2 metros de alto, por día. Gratis para los clientes de los hoteles Disney."
+    },
     "temporada": null,
     "webOficial": "https://www.disneylandparis.com/es-es/",
     "ofertas": [
@@ -342,7 +375,13 @@
     "zona": "Alicante",
     "tipo": "tematico",
     "edadesNino": "de 4 a 12 años",
-    "parking": null,
+    "parking": {
+      "precio": 10,
+      "fuente": "Terra Mítica",
+      "enlace": "https://www.terramiticabenidorm.com/tarifas/",
+      "fecha": "2026-12-27",
+      "nota": "Turismo, precio en taquilla. Parking cubierto: 13 €."
+    },
     "reapertura": "2027-04-30",
     "temporada": {
       "texto": "Cierra en invierno. En 2027 abre del 30 de abril al 1 de noviembre, pero no todos los días. El calendario puede cambiar.",
@@ -403,7 +442,12 @@
     "zona": "Alicante",
     "tipo": "acuatico",
     "edadesNino": "de 4 a 12 años",
-    "parking": null,
+    "parking": {
+      "gratis": true,
+      "fuente": "Aqualandia",
+      "enlace": "https://www.aqualandiabenidorm.com/prepara-tu-visita/como-llegar/",
+      "fecha": "2026-12-27"
+    },
     "reapertura": "2027-05-22",
     "temporada": {
       "texto": "Cierra en invierno. En 2027 abre del 22 de mayo al 26 de septiembre. El calendario puede cambiar.",
@@ -431,7 +475,6 @@
         "nota": "Entrada de 1 día. Niño de 4 a 12 años. No comparamos las entradas de tarde."
       }
     ],
-    "notaParking": "Según Taquilla.com es gratuito, pero no está confirmado.",
     "comoLlegar": [
       {
         "medio": "En coche",
@@ -470,7 +513,13 @@
     "zona": "Almería",
     "tipo": "tematico",
     "edadesNino": "de 4 a 12 años",
-    "parking": null,
+    "parking": {
+      "gratis": true,
+      "fuente": "Oasys MiniHollywood",
+      "enlace": "https://minihollywoodoasys.com/circo-western-almeria-21-agosto/",
+      "fecha": "2026-12-27",
+      "nota": "Lo indica en la página de un evento de 2026."
+    },
     "temporada": null,
     "webOficial": "https://minihollywoodoasys.com/",
     "ofertas": [
