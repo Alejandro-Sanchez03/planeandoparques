@@ -54,7 +54,7 @@ En la carpeta `src/guias`, copia la que hay y ponle otro nombre, que será su di
 
 ## Cambiar el menú
 
-Los enlaces de la barra de arriba están en `src/layouts/Base.astro`, en la lista `menu` (ahora son Comparador, Guías y Sobre la web). El botón oscuro «Calcular mi día» está en la misma cabecera, en ese archivo. Para cambiar un nombre, edita esa lista. Para añadir un enlace, crea primero su página dentro de `src/pages` y después añádela a la lista. El pie tiene sus propios enlaces, en las listas «Explorar» e «Información» del mismo archivo.
+Los enlaces de la barra de arriba están en `src/layouts/Base.astro`, en la lista `menu` (ahora son Inicio, Comparador, Guías y Sobre la web). El botón oscuro «Calcular mi día» está en la misma cabecera, en ese archivo. Para cambiar un nombre, edita esa lista. Para añadir un enlace, crea primero su página dentro de `src/pages` y después añádela a la lista. El pie tiene sus propios enlaces, en las listas «Explorar» e «Información» del mismo archivo.
 
 ## Publicar por primera vez
 

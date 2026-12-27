@@ -8,11 +8,13 @@ import { ruta } from '../lib/parques.js';
 const { titulo, descripcion, datos = [], ocultar = false } = Astro.props;
 const canonica = new URL(Astro.url.pathname, origen).href;
 const menu = [
+  { nombre: 'Inicio', destino: '' },
   { nombre: 'Comparador', destino: 'parques/' },
   { nombre: 'Guías', destino: 'guias/' },
   { nombre: 'Sobre la web', destino: 'sobre/' },
 ];
-const actual = (destino) => Astro.url.pathname.startsWith(ruta(destino));
+// Inicio solo se marca en la portada: todas las direcciones empiezan por la suya.
+const actual = (destino) => (destino ? Astro.url.pathname.startsWith(ruta(destino)) : Astro.url.pathname === ruta());
 const anio = new Date().getFullYear();
 ---
 <!doctype html>
@@ -123,5 +125,5 @@ const anio = new Date().getFullYear();
   }
   @media (max-width: 26rem) { .marca { font-size: 1.25rem; } .cta { padding-inline: .7rem; font-size: .98rem; } }
   /* En pantallas muy estrechas el botón dice solo «Calcular»; «mi día» sigue en el nombre accesible. */
-  @media (max-width: 23.99rem) { .marca { font-size: 1.05rem; } .mi-dia { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+  @media (max-width: 23.99rem) { .marca { font-size: 1.05rem; } .pestanas { column-gap: .8rem; } .pestanas a { font-size: 1.1rem; } .mi-dia { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 </style>
