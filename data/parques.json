@@ -343,10 +343,11 @@
     "tipo": "tematico",
     "edadesNino": "de 4 a 12 años",
     "parking": null,
+    "reapertura": "2027-04-30",
     "temporada": {
-      "texto": "En 2026 abrió del 15 de mayo al 1 de noviembre. Sirve como referencia: las fechas de 2027 pueden ser otras.",
-      "fuente": "Taquilla.com",
-      "enlace": "https://www.taquilla.com/entradas/terra-mitica"
+      "texto": "Cierra en invierno. En 2027 abre del 30 de abril al 1 de noviembre, pero no todos los días. El calendario puede cambiar.",
+      "fuente": "calendario oficial de Terra Mítica",
+      "enlace": "https://www.terramiticabenidorm.com/calendario/"
     },
     "webOficial": "https://www.terramiticapark.com/",
     "ofertas": [
@@ -403,10 +404,11 @@
     "tipo": "acuatico",
     "edadesNino": "de 4 a 12 años",
     "parking": null,
+    "reapertura": "2027-05-22",
     "temporada": {
-      "texto": "En 2026 abrió del 23 de mayo al 27 de septiembre. Sirve como referencia: las fechas de 2027 pueden ser otras.",
-      "fuente": "Taquilla.com",
-      "enlace": "https://www.taquilla.com/entradas/aqualandia-benidorm"
+      "texto": "Cierra en invierno. En 2027 abre del 22 de mayo al 26 de septiembre. El calendario puede cambiar.",
+      "fuente": "calendario oficial de Aqualandia",
+      "enlace": "https://www.aqualandiabenidorm.com/prepara-tu-visita/calendario-y-horarios/"
     },
     "webOficial": "https://www.aqualandiabenidorm.com/",
     "ofertas": [

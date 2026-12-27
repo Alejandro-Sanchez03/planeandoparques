@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Calculadora from '../../components/Calculadora.astro';
 import BotonEntradas from '../../components/BotonEntradas.astro';
+import AvisoCierre from '../../components/AvisoCierre.astro';
 import Comparador from '../../components/Comparador.astro';
 import Dibujo from '../../components/Dibujo.astro';
 import Icono from '../../components/Icono.astro';
@@ -36,6 +37,7 @@ const webSinProtocolo = p.webOficial.replace(/^https?:\/\//, '').replace(/\/$/, 
         </nav>
         <h1>{p.nombre}</h1>
         <p class="lead">{TIPOS[p.tipo]} · {lugar(p)}</p>
+        <AvisoCierre p={p} />
       </div>
       <span class="gran-dibujo" aria-hidden="true"><Dibujo tipo={p.tipo} /></span>
     </div>

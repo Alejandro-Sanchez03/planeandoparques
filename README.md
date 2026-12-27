@@ -44,6 +44,7 @@ En la entrada de `ofertas` de esa web, añade `"afiliado": true` y pon el enlace
    - `edadesNino`: por ejemplo `"de 4 a 10 años"`.
    - `notaParking`: opcional, una frase sobre el parking si no tienes un precio fiable.
    - `ofertas`: una entrada por web de venta (ver «Cambiar un precio»). Pon siempre la web oficial, aunque no tenga precio.
+   - `reapertura`: solo si el parque está cerrado por temporada. Es el día en que abre (`2027-04-30`); el aviso se quita solo al llegar la fecha.
    - `temporada`, `comoLlegar`, `consejos` y `preguntas`: los textos de la página. Pon solo lo que hayas comprobado.
 
 La fila del comparador, la ficha del parque y la calculadora se crean solas.
