@@ -149,6 +149,8 @@ const webSinProtocolo = p.webOficial.replace(/^https?:\/\//, '').replace(/\/$/, 
     </section>
   )}
 
+  <a class="boton ir-calculadora" id="ir-calculadora" href="#calcular">Calcular el día completo <Icono nombre="flecha" tamano={18} /></a>
+
   <section class="seccion">
     <div class="ancho">
       <div class="banda">
@@ -161,7 +163,16 @@ const webSinProtocolo = p.webOficial.replace(/^https?:\/\//, '').replace(/\/$/, 
     </div>
   </section>
 </Base>
+<script>
+  // El botón del móvil se quita al llegar a la calculadora, para no taparla.
+  const boton = document.getElementById('ir-calculadora');
+  new IntersectionObserver(([e]) => {
+    boton.classList.toggle('oculto', e.isIntersecting || e.boundingClientRect.top < 0);
+  }).observe(document.getElementById('calcular'));
+</script>
 <style>
+  .ir-calculadora { position: fixed; inset: auto 1rem calc(1rem + env(safe-area-inset-bottom)); z-index: 20; box-shadow: 0 4px 16px rgb(0 0 0 / .3); }
+  .ir-calculadora.oculto { display: none; }
   .cabecera-fila { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem; }
   .gran-dibujo :global(svg) { width: clamp(72px, 10vw, 112px); height: auto; color: var(--navy); }
   .ficha-rejilla { display: grid; gap: 2.5rem; padding-block: clamp(2rem, 5vw, 3.5rem); }
@@ -196,6 +207,7 @@ const webSinProtocolo = p.webOficial.replace(/^https?:\/\//, '').replace(/\/$/, 
   .guia-enlace { display: grid; gap: .6rem; height: 100%; color: var(--tinta); text-decoration: none; }
   .guia-enlace:hover h3 { text-decoration: underline; }
   @media (min-width: 62rem) {
+    .ir-calculadora { display: none; }
     .ficha-rejilla { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); align-items: start; gap: 3rem; }
     .ficha-compra { grid-column: 2; grid-row: 1; position: sticky; top: 6.5rem; }
     .ficha-principal { grid-column: 1; grid-row: 1; }

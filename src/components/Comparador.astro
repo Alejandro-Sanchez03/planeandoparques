@@ -93,8 +93,23 @@ const textoFalta = (t) => (t.falta === 'precioNino' ? 'Falta el precio de niño:
         ? `Para tu grupo, lo más barato es ${primero.o.vendedor}: ${euros(primero.t.valor / 100)}.`
         : 'Ninguna de estas webs tiene precio para este grupo.';
     };
-    adultos.addEventListener('input', pintar);
-    ninos.addEventListener('input', pintar);
+    // El grupo es el mismo que en la calculadora de la ficha: cada uno avisa al otro con el evento "grupo".
+    const recibir = (grupo) => {
+      if (adultos.value === grupo.adultos && ninos.value === grupo.ninos) return;
+      adultos.value = grupo.adultos;
+      ninos.value = grupo.ninos;
+      pintar();
+    };
+    const enviar = () => {
+      pintar();
+      document.dispatchEvent(new CustomEvent('grupo', { detail: { adultos: adultos.value, ninos: ninos.value } }));
+    };
+    adultos.addEventListener('input', enviar);
+    ninos.addEventListener('input', enviar);
+    document.addEventListener('grupo', (e) => recibir(e.detail));
+    // Si la calculadora ya había cargado un enlace compartido, se empieza con su grupo.
+    const calculadora = document.getElementById('calculadora');
+    if (calculadora) recibir({ adultos: calculadora.querySelector('#adultos').value, ninos: calculadora.querySelector('#ninos').value });
   });
 </script>
 

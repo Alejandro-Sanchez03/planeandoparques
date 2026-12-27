@@ -74,7 +74,16 @@ function pintar() {
   $('r-aviso').hidden = !p.afiliado;
   $('r-compartido').textContent = '';
   $('r-enlace').hidden = true;
+  // En la ficha de un parque, el comparador usa el mismo grupo.
+  document.dispatchEvent(new CustomEvent('grupo', { detail: { adultos: campos.adultos, ninos: campos.ninos } }));
 }
+
+document.addEventListener('grupo', ({ detail }) => {
+  if ($('adultos').value === detail.adultos && $('ninos').value === detail.ninos) return;
+  $('adultos').value = detail.adultos;
+  $('ninos').value = detail.ninos;
+  pintar();
+});
 
 function abrirEnlace() {
   const guardado = deEnlace(location.hash);
