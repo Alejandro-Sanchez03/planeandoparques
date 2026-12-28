@@ -1,6 +1,6 @@
 ---
 // Vídeo de fondo de la portada, sin sonido y en bucle, con el título encima.
-// Si la persona ha pedido menos movimiento o ahorro de datos, se queda la imagen fija.
+// La imagen se ve mientras carga, o si el navegador no deja que arranque.
 import { getImage } from 'astro:assets';
 import video from '../assets/video/portada.mp4';
 import videoMovil from '../assets/video/portada-movil.mp4';
@@ -13,7 +13,7 @@ const [fija, fijaMovil] = await Promise.all([imagen, imagenMovil].map((src) => g
     <source srcset={fijaMovil.src} media="(max-width: 47.99rem)" />
     <img src={fija.src} width={imagen.width} height={imagen.height} alt="" fetchpriority="high" />
   </picture>
-  <video data-video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+  <video data-video autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
     <source src={videoMovil} type="video/mp4" media="(max-width: 47.99rem)" />
     <source src={video} type="video/mp4" />
   </video>
@@ -21,11 +21,15 @@ const [fija, fijaMovil] = await Promise.all([imagen, imagenMovil].map((src) => g
 </div>
 <script>
   const video = document.querySelector<HTMLVideoElement>('[data-video]')!;
-  const ahorro = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !ahorro) {
-    // Fuera de la pantalla se para, para no gastar batería. Si el navegador no lo deja arrancar, queda la imagen.
-    new IntersectionObserver(([e]) => { if (e.isIntersecting) video.play().catch(() => {}); else video.pause(); }).observe(video);
-  }
+  let visible = true;
+  video.muted = true;
+  const arrancar = () => { if (visible && video.paused) video.play().catch(() => {}); };
+  // Fuera de la pantalla se para, para no gastar batería, y sigue al volver.
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) arrancar(); else video.pause(); }).observe(video);
+  document.addEventListener('visibilitychange', arrancar);
+  // Con ahorro de batería el móvil no deja que arranque solo: empieza en cuanto se toca la página.
+  for (const gesto of ['touchend', 'click', 'keydown']) document.addEventListener(gesto, arrancar, { passive: true });
+  arrancar();
 </script>
 <style>
   .video-portada { position: relative; display: grid; height: clamp(24rem, 62svh, 40rem); overflow: hidden; background: var(--navy); }
