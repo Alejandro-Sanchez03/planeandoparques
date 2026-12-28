@@ -1,0 +1,35 @@
+---
+// Vídeo de la portada: sin sonido, en bucle y con botón de pausa.
+// Si la persona ha pedido menos movimiento o ahorro de datos, se queda la imagen fija hasta que pulse el botón.
+import { getImage } from 'astro:assets';
+import video from '../assets/video/portada.mp4';
+import imagen from '../assets/video/portada.jpg';
+const { texto } = Astro.props;
+const fija = await getImage({ src: imagen, format: 'webp' });
+---
+<div class="video-portada">
+  <video data-video src={video} poster={fija.src} width={imagen.width} height={imagen.height} aria-label={texto} muted loop playsinline preload="none"></video>
+  <button type="button" data-pausa hidden>Ver el vídeo</button>
+</div>
+<script>
+  const video = document.querySelector<HTMLVideoElement>('[data-video]')!;
+  const boton = document.querySelector<HTMLButtonElement>('[data-pausa]')!;
+  const ahorro = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  let quiere = !matchMedia('(prefers-reduced-motion: reduce)').matches && !ahorro;
+  let visible = false;
+  const pintar = () => { boton.textContent = video.paused ? 'Ver el vídeo' : 'Pausar'; };
+  // Si el navegador no deja que arranque solo, queda la imagen y el botón.
+  const ajustar = () => { if (quiere && visible) video.play().catch(pintar); else video.pause(); };
+  boton.hidden = false;
+  boton.addEventListener('click', () => { quiere = video.paused; ajustar(); });
+  video.addEventListener('play', pintar);
+  video.addEventListener('pause', pintar);
+  // Fuera de la pantalla se para, para no gastar batería.
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; ajustar(); }).observe(video);
+</script>
+<style>
+  .video-portada { position: relative; }
+  video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 2px solid var(--regla); border-radius: 6px; background: var(--navy); }
+  button { position: absolute; right: .75rem; bottom: .75rem; min-height: 2.75rem; padding: .4rem .9rem; border: 0; border-radius: var(--radio); background: rgb(28 24 56 / .85); color: #fff; font: 700 1rem/1 var(--texto); cursor: pointer; }
+  button:hover { background: var(--navy); }
+</style>

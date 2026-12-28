@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Foto from '../components/Foto.astro';
-import noria from '../assets/fotos/noria.jpg';
+import VideoPortada from '../components/VideoPortada.astro';
 import Icono from '../components/Icono.astro';
 import FilaParque from '../components/FilaParque.astro';
 import { configuracion as c, origen, base } from '../../configuracion.mjs';
@@ -61,7 +60,7 @@ const tiles = [
         </ul>
       </div>
       <div class="escena">
-        <Foto src={noria} alt="Noria a contraluz con el sol detrás" />
+        <VideoPortada texto="Un parque de atracciones imaginario junto al agua, del amanecer a la noche" />
       </div>
     </div>
   </section>
@@ -158,7 +157,6 @@ const tiles = [
   .sellos { list-style: none; margin: 1.75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; font-weight: 600; color: var(--tinta); }
   .sellos li { display: inline-flex; align-items: center; gap: .45rem; }
   .sellos :global(.icono) { color: var(--naranja); }
-  .escena { max-width: 34rem; }
   .nota { margin-top: 1.5rem; max-width: 60ch; }
   .pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; }
   .pasos li { display: grid; gap: .4rem; align-content: start; }
@@ -168,5 +166,5 @@ const tiles = [
   .guia-destacada:hover h3 { text-decoration: underline; }
   @media (min-width: 48rem) { .pasos { grid-template-columns: repeat(3, 1fr); } }
   @media (min-width: 40rem) { .empezar { grid-template-columns: 2fr 1fr 1fr; } .empezar .parque { grid-column: auto; } }
-  @media (min-width: 56rem) { .inicio-rejilla { grid-template-columns: 1.15fr .85fr; } }
+  @media (min-width: 56rem) { .inicio-rejilla { grid-template-columns: 1fr 1.1fr; } }
 </style>
