@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Foto from '../../components/Foto.astro';
-import bocadillos from '../../assets/fotos/bocadillos.jpg';
+import Ilustracion from '../../components/Ilustracion.astro';
 import Segun from '../../components/Segun.astro';
 import Calculadora from '../../components/Calculadora.astro';
 import BotonEntradas from '../../components/BotonEntradas.astro';
@@ -37,7 +36,7 @@ const datos = [
       <h1>{titulo}</h1>
       <p class="lead">{descripcion}</p>
       </div>
-      <Foto src={bocadillos} alt="Sándwiches variados sobre un fondo amarillo" />
+      <Ilustracion cual="comida" alt="Dibujo de una bandeja con un bocadillo, una bebida y una manzana" />
     </div>
   </section>
   <article class="ancho guia-cuerpo">

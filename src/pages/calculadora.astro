@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Foto from '../components/Foto.astro';
-import mapa from '../assets/fotos/mapa.jpg';
+import Ilustracion from '../components/Ilustracion.astro';
 import Calculadora from '../components/Calculadora.astro';
 import { configuracion as c } from '../../configuracion.mjs';
 ---
@@ -13,7 +12,7 @@ import { configuracion as c } from '../../configuracion.mjs';
       <h1>Calcula cuánto cuesta tu día</h1>
       <p class="lead">Elige el parque, cuenta quién va y añade los gastos que tengas previstos. El total se actualiza según escribes.</p>
       </div>
-      <Foto src={mapa} alt="Mapa antiguo abierto sobre una mesa, con una brújula" />
+      <Ilustracion cual="mapa" alt="Dibujo de un mapa con una ruta hasta el parque" />
     </div>
   </section>
   <section class="seccion">

@@ -1,0 +1,116 @@
+---
+// Dibujos propios de cabecera, hechos para esta web. De día en modo claro y de noche en modo oscuro.
+const { cual, alt } = Astro.props;
+
+// Montaña rusa: la vía sale de una curva, así los apoyos y el tren siempre quedan encima de ella.
+const altura = (x) => 205 - 95 * Math.cos((x - 150) / 62) * Math.exp(-(((x - 150) / 330) ** 2)) - 25 * Math.cos((x - 520) / 45) * Math.exp(-(((x - 520) / 90) ** 2));
+const tramo = (de, a) => Array.from({ length: Math.round((a - de) / 6) + 1 }, (_, i) => `${i ? 'L' : 'M'}${de + i * 6} ${altura(de + i * 6).toFixed(1)}`).join('');
+const via = tramo(-12, 612);
+const apoyos = Array.from({ length: 21 }, (_, i) => 6 + i * 30).map((x) => ({ x, y: altura(x) }));
+const vagones = [196, 226, 256].map((x) => ({ x, y: altura(x), giro: (Math.atan2(altura(x + 3) - altura(x - 3), 6) * 180) / Math.PI }));
+---
+<svg class="ilustracion" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label={alt}>
+  {cual === 'montana' && (
+    <>
+      <rect class="cielo" width="600" height="400" />
+      <circle class="astro" cx="430" cy="92" r="34" />
+      <g class="nube"><path d="M300 96a16 16 0 0 1 4-31 24 24 0 0 1 45-5 18 18 0 0 1 24 16 10 10 0 0 1-2 20z" /><path d="M500 150a12 12 0 0 1 3-23 18 18 0 0 1 34-4 14 14 0 0 1 18 12 8 8 0 0 1-2 15z" /></g>
+      <path class="lejos" d="M0 300c70-50 130-50 200-14s120-46 210-30 130 10 190-14v158H0z" />
+      <g class="apoyo">{apoyos.map(({ x, y }) => <path d={`M${x} ${y.toFixed(1)}V360`} />)}{apoyos.slice(1).map(({ x, y }, i) => <path d={`M${x} ${(y + 34).toFixed(1)}L${apoyos[i].x} 330`} />)}</g>
+      <path class="via-sombra" d={via} transform="translate(0 9)" />
+      <path class="via" d={via} />
+      {vagones.map(({ x, y, giro }) => (
+        <g transform={`translate(${x} ${y.toFixed(1)}) rotate(${giro.toFixed(1)})`}>
+          <circle class="piel" cx="-5" cy="-24" r="5" /><circle class="piel" cx="7" cy="-24" r="5" />
+          <path class="brazos" d="M-8-20l-4-15M10-20l4-15" />
+          <path class="vagon" d="M-14-20h28l-2 14q0 3-3 3h-18q-3 0-3-3z" />
+          <circle class="rueda" cx="-7" cy="-2" r="4" /><circle class="rueda" cx="7" cy="-2" r="4" />
+        </g>
+      ))}
+      <path class="suelo" d="M0 348c110-14 210 8 320 0s190-12 280 2v50H0z" />
+      <g class="copa"><circle cx="60" cy="334" r="22" /><circle cx="92" cy="342" r="16" /><circle cx="512" cy="336" r="22" /><circle cx="545" cy="344" r="15" /></g>
+      <path class="tronco" d="M60 350v14M92 352v10M512 352v14M545 354v10" />
+    </>
+  )}
+
+  {cual === 'mapa' && (
+    <>
+      <rect class="mesa" width="600" height="400" />
+      <g transform="rotate(-4 300 200)">
+        <path class="sombra" d="M72 92l152-26 152 26 152-26v252l-152 26-152-26-152 26z" transform="translate(9 10)" />
+        <path class="papel" d="M72 92l152-26v252l-152 26zM376 92l152-26v252l-152 26z" />
+        <path class="papel dos" d="M224 66l152 26v252l-152-26z" />
+        <path class="agua" d="M72 262c40-22 70 10 104-6s22-32 48-36v98l-152 26z" />
+        <path class="bosque" d="M376 92l152-26v82c-34 26-58 2-88 14s-40 2-64-6z" />
+        <path class="calle" d="M118 96c10 70 70 60 106 88s84-14 152 26 88 40 152 30M300 79c-14 60 24 90 0 130s-10 70 6 123" />
+        <path class="ruta" d="M132 214c24-50 80-10 116-34s70 40 112 32 58-20 84-52" />
+        <g class="pino"><path d="M410 134l11-24 11 24zM452 122l11-24 11 24zM486 138l11-24 11 24z" /></g>
+        <g class="noria"><circle cx="262" cy="258" r="25" /><path d="M262 233v50M237 258h50M244 240l36 36M280 240l-36 36M262 258l-15 40M262 258l15 40" /></g>
+        <g class="castillo"><path d="M404 292v-36h10v8h10v-8h10v8h10v-8h10v36z" /><path d="M400 256l9-18 9 18zM440 256l9-18 9 18z" /></g>
+        <circle class="salida" cx="132" cy="214" r="9" />
+        <g transform="translate(444 160)"><path class="pin" d="M0 0c-20-24-27-34-27-48a27 27 0 0 1 54 0c0 14-7 24-27 48z" /><circle class="pin-centro" cy="-48" r="10" /></g>
+      </g>
+    </>
+  )}
+
+  {cual === 'comida' && (
+    <>
+      <rect class="mesa" width="600" height="400" />
+      <path class="cuadros" d="M0 40h600M0 120h600M0 200h600M0 280h600M0 360h600M40 0v400M120 0v400M200 0v400M280 0v400M360 0v400M440 0v400M520 0v400" />
+      <rect class="sombra" x="77" y="98" width="462" height="232" rx="26" />
+      <rect class="bandeja" x="68" y="86" width="462" height="232" rx="26" /><rect class="bandeja-borde" x="82" y="100" width="434" height="204" rx="17" />
+      <ellipse class="plato" cx="222" cy="226" rx="116" ry="58" />
+      <g><path class="pan" d="M136 188c0-46 36-66 86-66s86 20 86 66z" /><path class="lechuga" d="M130 188q12 16 23 0t23 0 23 0 23 0 23 0 23 0 23 0 23 0v10H130z" /><rect class="tomate" x="138" y="198" width="168" height="10" rx="5" /><path class="queso" d="M134 208h176l-28 0-20 17-20-17z" /><rect class="queso" x="134" y="207" width="176" height="7" /><path class="pan" d="M138 214h168v12q0 16-16 16H154q-16 0-16-16z" />
+        <g class="semilla"><path d="M182 154l6-4M210 142l6 2M240 146l6-3M266 158l5 4M224 162l6 1" /></g></g>
+      <g><path class="pajita" d="M428 150l12-66 24-8" /><path class="vaso" d="M374 146h92l-11 122q-1 10-11 10h-48q-10 0-11-10z" /><path class="franja" d="M378 190h84l-4 40h-76z" /><rect class="tapa" x="366" y="134" width="108" height="16" rx="8" /></g>
+      <g><path class="manzana" d="M334 254c-14-12-34-2-32 20 2 18 15 32 32 26 17 6 30-8 32-26 2-22-18-32-32-20z" /><path class="tronco" d="M334 254q0-10 6-16" /><path class="copa" d="M338 246q8-14 22-12-4 14-22 12z" /></g>
+    </>
+  )}
+</svg>
+<style>
+  .ilustracion { display: block; width: 100%; aspect-ratio: 5 / 3; border: 2px solid var(--regla); border-radius: 6px; }
+  @media (min-width: 56rem) { .ilustracion { aspect-ratio: 3 / 2; } }
+  path, circle { stroke-linecap: round; stroke-linejoin: round; }
+  .cielo { fill: light-dark(#bfe3f4, #211d47); }
+  .astro { fill: light-dark(#ffd27a, #f3f1fb); }
+  .nube { fill: light-dark(#ffffff, #37326b); }
+  .lejos { fill: light-dark(#9ccfb2, #2b2859); }
+  .suelo { fill: light-dark(#4f9a6d, #16352a); }
+  .copa { fill: light-dark(#2f7a50, #24573f); }
+  .tronco { fill: none; stroke: light-dark(#6b4226, #a8754b); stroke-width: 6; }
+  .apoyo { fill: none; stroke: light-dark(#ffffff, #6f6a92); stroke-width: 3; }
+  .via { fill: none; stroke: #ff7f1f; stroke-width: 7; }
+  .via-sombra { fill: none; stroke: light-dark(#1c1838, #8a84ab); stroke-width: 3; }
+  .vagon { fill: light-dark(#1c1838, #f3f1fb); }
+  .rueda { fill: light-dark(#55506d, #bdb8d8); }
+  .piel { fill: #f2b48a; }
+  .brazos { fill: none; stroke: #f2b48a; stroke-width: 3; }
+  .mesa { fill: light-dark(#ffd9b8, #2a2450); }
+  .cuadros { fill: none; stroke: light-dark(#ffc797, #332c61); stroke-width: 40; }
+  .sombra { fill: rgb(28 24 56 / .25); }
+  .papel { fill: light-dark(#fffaf0, #f0e8d8); }
+  .papel.dos { fill: light-dark(#f1e8d6, #ddd2bd); }
+  .agua { fill: #8fd3f5; }
+  .bosque { fill: #a9d8ba; }
+  .calle { fill: none; stroke: #d3c7b0; stroke-width: 9; }
+  .ruta { fill: none; stroke: #ff7f1f; stroke-width: 6; stroke-dasharray: 3 13; }
+  .pino { fill: #2f7a50; }
+  .noria { fill: none; stroke: #1c1838; stroke-width: 4; }
+  .castillo { fill: #1c1838; }
+  .salida { fill: #ffffff; stroke: #1c1838; stroke-width: 5; }
+  .pin { fill: #ff7f1f; stroke: #1c1838; stroke-width: 4; }
+  .pin-centro { fill: #ffffff; }
+  .bandeja { fill: light-dark(#1c1838, #4a4488); }
+  .bandeja-borde { fill: light-dark(#2d2859, #39336f); }
+  .plato { fill: #ffffff; }
+  .pan { fill: #e9a556; }
+  .semilla { fill: none; stroke: #fff3dc; stroke-width: 4; }
+  .lechuga { fill: #5fb27d; }
+  .tomate { fill: #d8412f; }
+  .queso { fill: #ffcf4d; }
+  .vaso { fill: #ffffff; }
+  .franja, .pajita { fill: #ff7f1f; }
+  .pajita { fill: none; stroke: #ff7f1f; stroke-width: 8; }
+  .tapa { fill: #d9d4e8; }
+  .manzana { fill: #d8412f; }
+</style>
