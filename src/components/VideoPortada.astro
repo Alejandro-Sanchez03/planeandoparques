@@ -1,35 +1,42 @@
 ---
-// Vídeo de la portada: sin sonido, en bucle y con botón de pausa.
-// Si la persona ha pedido menos movimiento o ahorro de datos, se queda la imagen fija hasta que pulse el botón.
+// Vídeo de fondo de la portada, sin sonido y en bucle, con el título encima.
+// Si la persona ha pedido menos movimiento o ahorro de datos, se queda la imagen fija.
 import { getImage } from 'astro:assets';
 import video from '../assets/video/portada.mp4';
+import videoMovil from '../assets/video/portada-movil.mp4';
 import imagen from '../assets/video/portada.jpg';
-const { texto } = Astro.props;
-const fija = await getImage({ src: imagen, format: 'webp' });
+import imagenMovil from '../assets/video/portada-movil.jpg';
+const [fija, fijaMovil] = await Promise.all([imagen, imagenMovil].map((src) => getImage({ src, format: 'webp' })));
 ---
 <div class="video-portada">
-  <video data-video src={video} poster={fija.src} width={imagen.width} height={imagen.height} aria-label={texto} muted loop playsinline preload="none"></video>
-  <button type="button" data-pausa hidden>Ver el vídeo</button>
+  <picture>
+    <source srcset={fijaMovil.src} media="(max-width: 47.99rem)" />
+    <img src={fija.src} width={imagen.width} height={imagen.height} alt="" fetchpriority="high" />
+  </picture>
+  <video data-video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+    <source src={videoMovil} type="video/mp4" media="(max-width: 47.99rem)" />
+    <source src={video} type="video/mp4" />
+  </video>
+  <div class="ancho encima"><slot /></div>
 </div>
 <script>
   const video = document.querySelector<HTMLVideoElement>('[data-video]')!;
-  const boton = document.querySelector<HTMLButtonElement>('[data-pausa]')!;
   const ahorro = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-  let quiere = !matchMedia('(prefers-reduced-motion: reduce)').matches && !ahorro;
-  let visible = false;
-  const pintar = () => { boton.textContent = video.paused ? 'Ver el vídeo' : 'Pausar'; };
-  // Si el navegador no deja que arranque solo, queda la imagen y el botón.
-  const ajustar = () => { if (quiere && visible) video.play().catch(pintar); else video.pause(); };
-  boton.hidden = false;
-  boton.addEventListener('click', () => { quiere = video.paused; ajustar(); });
-  video.addEventListener('play', pintar);
-  video.addEventListener('pause', pintar);
-  // Fuera de la pantalla se para, para no gastar batería.
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; ajustar(); }).observe(video);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !ahorro) {
+    // Fuera de la pantalla se para, para no gastar batería. Si el navegador no lo deja arrancar, queda la imagen.
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) video.play().catch(() => {}); else video.pause(); }).observe(video);
+  }
 </script>
 <style>
-  .video-portada { position: relative; }
-  video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 2px solid var(--regla); border-radius: 6px; background: var(--navy); }
-  button { position: absolute; right: .75rem; bottom: .75rem; min-height: 2.75rem; padding: .4rem .9rem; border: 0; border-radius: var(--radio); background: rgb(28 24 56 / .85); color: #fff; font: 700 1rem/1 var(--texto); cursor: pointer; }
-  button:hover { background: var(--navy); }
+  .video-portada { position: relative; display: grid; height: clamp(24rem, 62svh, 40rem); overflow: hidden; background: var(--navy); }
+  picture { position: absolute; inset: 0; }
+  img, video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 100%; }
+  /* Sombra para que el título se lea igual de día que de noche. */
+  .video-portada::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(28 24 56 / .78), rgb(28 24 56 / .5) 45%, transparent 75%); }
+  .encima { position: relative; z-index: 1; padding-top: clamp(2rem, 7vh, 5rem); color: #fff; }
+  @media (min-width: 48rem) {
+    img, video { object-position: 50% 55%; }
+    .video-portada::after { background: linear-gradient(90deg, rgb(28 24 56 / .82), rgb(28 24 56 / .55) 38%, transparent 66%); }
+    .encima { align-self: center; padding-top: 0; }
+  }
 </style>
